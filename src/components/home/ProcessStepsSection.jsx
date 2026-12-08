@@ -82,16 +82,6 @@ export function ProcessStepsSection() {
         <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-text-secondary sm:text-base">
           A transparent, milestone-driven process from initial architecture to production launch.
         </p>
-
-        <div className="mt-6">
-          <Link
-            to="/process"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-primary px-6 py-2.5 text-sm font-semibold text-[#0b1014] shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-bright"
-          >
-            <span>See the Full Process</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
 
       {/* Desktop: Flowing Wavy Curved Timeline locked to 1881x721 aspect (lg+) */}
@@ -287,6 +277,17 @@ export function ProcessStepsSection() {
             </motion.div>
           );
         })}
+      </div>
+
+      {/* End-of-section CTA after the 4 steps */}
+      <div className="mt-10 text-center lg:mt-12">
+        <Link
+          to="/process"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-primary px-6 py-2.5 text-sm font-semibold text-[#0b1014] shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-bright"
+        >
+          <span>See the Full Process</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </Section>
   );
