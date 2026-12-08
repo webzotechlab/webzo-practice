@@ -95,7 +95,7 @@ function MarqueeRow({ items, rowKey }) {
           'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
       }}
     >
-      <div className="flex w-max animate-marquee gap-6 pr-6 group-hover/row:[animation-play-state:paused] group-focus-within/row:[animation-play-state:paused]">
+      <div className="flex w-max animate-marquee gap-6 pr-6 [animation-duration:70s] group-hover/row:[animation-play-state:paused] group-focus-within/row:[animation-play-state:paused]">
         {items.map((item) => (
           <TechTile key={`${rowKey}-${item.name}`} item={item} />
         ))}
@@ -174,13 +174,8 @@ export function TechStackSection() {
         </div>
       </div>
 
-      {/* Framed Marquee Showcase Stage */}
-      <div className="relative mt-10 rounded-3xl border border-border-subtle bg-bg-main/50 shadow-sm">
-        {/* Subtle ambient radial glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(9,202,219,0.07),transparent_70%)]"
-        />
+      {/* Borderless Marquee Showcase Stage */}
+      <div className="relative mt-6">
 
         {showMarquee ? (
           <div className="relative py-2">
