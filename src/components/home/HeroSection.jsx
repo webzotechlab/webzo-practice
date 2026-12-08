@@ -2,20 +2,18 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
-  CheckCircle2,
   Clock,
   Code2,
-  GitBranch,
   Layers,
   ShieldCheck,
   Sparkles,
-  Terminal,
 } from 'lucide-react';
 import { services } from '../../data/services';
 import { siteConfig } from '../../data/siteConfig';
 import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { CountUp } from '../animations/CountUp';
+import { InteractiveLogoParticles } from './InteractiveLogoParticles';
 
 const ROTATING_WORDS = ['websites', 'mobile apps', 'SaaS platforms', 'AI tools'];
 
@@ -166,84 +164,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right column: Floating engineering showcase */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md rounded-2xl bg-gradient-to-b from-border-cyan via-border-subtle to-border-subtle p-px shadow-card-elevated">
-              <div className="rounded-[15px] bg-bg-card/95 p-5 backdrop-blur sm:p-6">
-                {/* Top window bar */}
-                <div className="flex items-center justify-between border-b border-border-subtle pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-primary/10 text-brand-accessible">
-                      <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-xs font-medium text-text-secondary">
-                      production-pipeline.yml
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-status-success/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-status-success">
-                    <span className="h-1.5 w-1.5 rounded-full bg-status-success" aria-hidden="true" />
-                    Ready
-                  </span>
-                </div>
-
-                {/* Code/Pipeline preview lines */}
-                <div className="mt-4 space-y-2.5 font-mono text-xs text-text-secondary">
-                  <div className="flex items-center justify-between rounded-xl border border-border-subtle/70 bg-bg-secondary px-3.5 py-2.5">
-                    <span>01. lint &amp; typecheck</span>
-                    <span className="text-status-success">0 errors</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-xl border border-border-subtle/70 bg-bg-secondary px-3.5 py-2.5">
-                    <span>02. accessibility audit</span>
-                    <span className="text-brand-accessible">WCAG AA</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-xl border border-border-subtle/70 bg-bg-secondary px-3.5 py-2.5">
-                    <span>03. bundle &amp; edge deploy</span>
-                    <span className="text-text-primary">verified</span>
-                  </div>
-                </div>
-
-                {/* Floating cards: stacked cleanly on mobile, side-by-side on sm+ */}
-                <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:mt-6">
-                  <motion.div
-                    animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
-                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="rounded-xl border border-border-cyan bg-bg-elevated p-3.5 shadow-sm"
-                  >
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-status-success" aria-hidden="true" />
-                      <span className="text-xs font-semibold text-text-primary">Build passed</span>
-                    </div>
-                    <p className="mt-1.5 font-mono text-[11px] text-text-muted">
-                      main &bull; all checks green
-                    </p>
-                  </motion.div>
-
-                  <motion.div
-                    animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="rounded-xl border border-border-subtle bg-bg-elevated p-3.5 shadow-sm"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-primary">
-                        <GitBranch className="h-3.5 w-3.5 text-brand-accessible" aria-hidden="true" />
-                        Sprint 06
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold text-brand-accessible">
-                        85%
-                      </span>
-                    </div>
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-bg-secondary">
-                      <motion.div
-                        initial={{ width: prefersReducedMotion ? '85%' : '15%' }}
-                        animate={{ width: '85%' }}
-                        transition={{ duration: prefersReducedMotion ? 0 : 1.1, ease: 'easeOut' }}
-                        className="h-full rounded-full bg-gradient-to-r from-brand-primary to-brand-bright"
-                      />
-                    </div>
-                  </motion.div>
-                </div>
-              </div>
-            </div>
+          {/* Right column: Interactive Webzo particle logo */}
+          <div className="flex items-center justify-center lg:col-span-5">
+            <InteractiveLogoParticles />
           </div>
         </div>
 
