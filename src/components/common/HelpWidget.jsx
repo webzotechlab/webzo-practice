@@ -217,21 +217,31 @@ export function HelpWidget() {
           </button>
         )}
 
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-          aria-controls="may-i-help-you-panel"
-          aria-label={isOpen ? 'Close May I help you menu' : 'May I help you?'}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-brand-primary to-brand-bright px-4 py-2.5 text-sm font-semibold text-[#111419] shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 focus-visible:shadow-cyan-focus"
-        >
-          {isOpen ? (
-            <X className="h-4 w-4 shrink-0" aria-hidden="true" />
-          ) : (
-            <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <div className="group relative flex items-center">
+          {!isOpen && (
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg border border-border-cyan bg-bg-card/95 px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 shadow-card-elevated backdrop-blur-md transition-all duration-200 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
+            >
+              May I help you?
+            </span>
           )}
-          <span>May I help you?</span>
-        </button>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-controls="may-i-help-you-panel"
+            aria-label={isOpen ? 'Close May I help you menu' : 'May I help you?'}
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-brand-primary to-brand-bright text-[#111419] shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 focus-visible:shadow-cyan-focus"
+          >
+            {isOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <HelpCircle className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );
