@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
+  AppWindow,
   ArrowRight,
   Bot,
-  ChevronLeft,
-  ChevronRight,
   Cloud,
   Globe,
-  Layers,
+  Palette,
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
@@ -17,99 +14,81 @@ import { Section } from '../ui/Section';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Card } from '../ui/Card';
 import { Reveal } from '../animations/Reveal';
-import { CountUp } from '../animations/CountUp';
 
 const ICON_MAP = {
-  Globe,
+  Globe: AppWindow,
   Smartphone,
   Bot,
   Cloud,
-  Layers,
+  Layers: Palette,
   ShieldCheck,
 };
 
-function getVisibleCount() {
-  if (typeof window === 'undefined') return 3;
-  if (window.innerWidth >= 1024) return 3;
-  if (window.innerWidth >= 768) return 2;
-  return 1;
+const BENTO_SPAN_MAP = {
+  'web-saas-development': 'md:col-span-2 lg:col-span-2 lg:row-span-2',
+  'mobile-apps': 'md:col-span-1 lg:col-span-2',
+  'ai-automation': 'md:col-span-1 lg:col-span-1',
+  'cloud-devops': 'md:col-span-1 lg:col-span-1',
+  'ui-ux-design': 'md:col-span-1 lg:col-span-2',
+  'security-performance': 'md:col-span-2 lg:col-span-2',
+};
+
+const CHART_BAR_HEIGHTS = [24, 42, 28, 56, 38, 72, 48, 84];
+
+function SaasPreviewMockup() {
+  return (
+    <div
+      className="my-6 overflow-hidden rounded-xl border border-border-subtle bg-bg-secondary/80 shadow-sm"
+      aria-hidden="true"
+    >
+      {/* Browser top bar */}
+      <div className="flex items-center gap-3 border-b border-border-subtle/80 bg-bg-card/70 px-3.5 py-2.5">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-border-subtle" />
+          <span className="h-2 w-2 rounded-full bg-border-subtle" />
+          <span className="h-2 w-2 rounded-full bg-border-subtle" />
+        </div>
+        <div className="rounded-md border border-border-subtle/70 bg-bg-secondary px-2.5 py-0.5 font-mono text-[10px] text-text-muted">
+          app.yourproduct.com
+        </div>
+      </div>
+
+      {/* App body */}
+      <div className="flex gap-3 p-3 sm:gap-4 sm:p-4">
+        {/* Mini sidebar */}
+        <div className="hidden w-8 shrink-0 flex-col gap-2 pt-1 sm:flex">
+          <span className="h-1.5 w-full rounded-full bg-brand-primary" />
+          <span className="h-1.5 w-4/5 rounded-full bg-border-subtle" />
+          <span className="h-1.5 w-full rounded-full bg-border-subtle" />
+          <span className="h-1.5 w-3/4 rounded-full bg-border-subtle" />
+        </div>
+
+        {/* Main dashboard content */}
+        <div className="flex-1 space-y-4">
+          {/* 3 stat card placeholders */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+            <div className="h-7 rounded-lg border border-border-subtle/80 bg-bg-card sm:h-8" />
+            <div className="h-7 rounded-lg border border-border-subtle/80 bg-bg-card sm:h-8" />
+            <div className="h-7 rounded-lg border border-border-subtle/80 bg-bg-card sm:h-8" />
+          </div>
+
+          {/* Bar chart */}
+          <div className="flex h-20 items-end gap-2 pt-2 sm:h-24 sm:gap-2.5">
+            {CHART_BAR_HEIGHTS.map((height, idx) => (
+              <div
+                key={idx}
+                className="flex-1 rounded-t-md bg-gradient-to-t from-brand-primary/15 via-brand-primary/70 to-brand-primary transition-transform duration-300 group-hover:scale-y-105"
+                style={{ height: `${height}%`, transformOrigin: 'bottom' }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function WhatWeDoSection() {
-  const prefersReducedMotion = useReducedMotion();
-  const [visibleCount, setVisibleCount] = useState(getVisibleCount);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const touchStartX = useRef(null);
-
-  const maxIndex = Math.max(0, services.length - visibleCount);
-
-  useEffect(() => {
-    const handleResize = () => {
-      const nextVisible = getVisibleCount();
-      setVisibleCount(nextVisible);
-      const nextMax = Math.max(0, services.length - nextVisible);
-      setCurrentIndex((prev) => Math.min(prev, nextMax));
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      handlePrev();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleNext();
-    }
-  };
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(deltaX) < 40) return;
-    if (deltaX < 0) {
-      handleNext();
-    } else {
-      handlePrev();
-    }
-  };
-
-  const controls = (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={handlePrev}
-        aria-label="Previous capabilities slide"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-bg-card text-text-primary transition-colors hover:border-border-cyan hover:text-brand-accessible focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible"
-      >
-        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        onClick={handleNext}
-        aria-label="Next capabilities slide"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-bg-card text-text-primary transition-colors hover:border-border-cyan hover:text-brand-accessible focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible"
-      >
-        <ChevronRight className="h-5 w-5" aria-hidden="true" />
-      </button>
-    </div>
-  );
-
   return (
     <Section id="what-we-do" variant="secondary" ariaLabelledBy="what-we-do-heading">
       <SectionHeading
@@ -117,116 +96,64 @@ export function WhatWeDoSection() {
         eyebrow="Capabilities"
         title="What We Do"
         description="End-to-end product engineering across web, mobile, AI automation, and cloud infrastructure."
-        action={controls}
       />
 
-      <Reveal>
-        <div
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="What We Do capabilities"
-          tabIndex={0}
-          onKeyDown={handleKeyDown}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="focus-visible:outline-none"
-        >
-          <div className="-my-3 overflow-hidden py-3">
-            <motion.div
-              className="-mx-3 flex"
-              animate={{ x: `-${(currentIndex * 100) / visibleCount}%` }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.45,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {services.map((service, index) => {
-                const Icon = ICON_MAP[service.iconName] || Globe;
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {services.map((service, index) => {
+          const Icon = ICON_MAP[service.iconName] || Globe;
+          const isFeatured = service.id === 'web-saas-development';
+          const spanClass = BENTO_SPAN_MAP[service.id] || 'md:col-span-1 lg:col-span-2';
 
-                return (
+          return (
+            <Reveal
+              key={service.id}
+              delay={index * 0.05}
+              className={`h-full ${spanClass}`}
+            >
+              <Card
+                enableTilt
+                className="group relative flex h-full flex-col justify-between overflow-hidden p-6 shadow-card hover:border-border-cyan hover:shadow-card-elevated sm:p-7"
+              >
+                {isFeatured && (
                   <div
-                    key={service.id}
-                    className="w-full shrink-0 px-3 md:w-1/2 lg:w-1/3"
-                  >
-                    <Card
-                      enableTilt
-                      className="group flex h-full flex-col justify-between p-6 hover:border-border-cyan hover:shadow-card-elevated"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border-cyan bg-brand-primary/10 text-brand-accessible transition-transform duration-300 group-hover:scale-105 group-hover:bg-brand-primary/15">
-                            <Icon className="h-6 w-6" aria-hidden="true" />
-                          </div>
-                          <span className="font-mono text-sm font-bold text-text-muted transition-colors group-hover:text-brand-accessible">
-                            <CountUp
-                              end={index + 1}
-                              duration={900}
-                              delay={180 + (index % 3) * 120}
-                              padZero
-                            />
-                          </span>
-                        </div>
+                    className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-brand-primary/10 blur-3xl"
+                    aria-hidden="true"
+                  />
+                )}
 
-                        <h3 className="mt-5 text-xl font-bold text-text-primary">
-                          {service.title}
-                        </h3>
-
-                        <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-                          {service.shortDescription}
-                        </p>
-                      </div>
-
-                      <div className="mt-6 pt-2">
-                        <Link
-                          to={`/services#${service.id}`}
-                          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-accessible transition-colors hover:text-brand-bright"
-                        >
-                          <span>Learn More</span>
-                          <ArrowRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </div>
-                    </Card>
+                <div className="relative z-10 flex flex-1 flex-col">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-cyan/60 bg-brand-primary/10 text-brand-accessible transition-transform duration-300 group-hover:scale-105 group-hover:bg-brand-primary/15">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                );
-              })}
-            </motion.div>
-          </div>
 
-          {maxIndex > 0 && (
-            <div
-              className="mt-8 flex items-center justify-center gap-1.5"
-              role="tablist"
-              aria-label="Capabilities carousel pagination"
-            >
-              {Array.from({ length: maxIndex + 1 }, (_, idx) => {
-                const isActive = idx === currentIndex;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    onClick={() => setCurrentIndex(idx)}
-                    className="flex h-8 items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible"
+                  <h3 className="mt-5 text-lg font-bold text-text-primary sm:text-xl">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                    {service.shortDescription}
+                  </p>
+
+                  {isFeatured && <SaasPreviewMockup />}
+                </div>
+
+                <div className="relative z-10 mt-5 pt-1">
+                  <Link
+                    to={`/services#${service.id}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-accessible transition-colors hover:text-brand-bright"
                   >
-                    <span
-                      className={`block h-2 rounded-full transition-all duration-300 ${
-                        isActive
-                          ? 'w-7 bg-brand-accessible'
-                          : 'w-2 bg-border-subtle hover:bg-text-muted'
-                      }`}
+                    <span>Learn more</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
                     />
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </Reveal>
+                  </Link>
+                </div>
+              </Card>
+            </Reveal>
+          );
+        })}
+      </div>
     </Section>
   );
 }
