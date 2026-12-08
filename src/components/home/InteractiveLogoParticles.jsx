@@ -204,10 +204,6 @@ export function InteractiveLogoParticles({ className = '' }) {
         aria-label="Interactive Webzo particle logo"
         className="relative z-10 cursor-crosshair touch-none select-none"
       />
-
-      <p className="relative z-10 mt-1 font-mono text-[11px] uppercase tracking-widest text-text-muted">
-        Move cursor to interact
-      </p>
     </div>
   );
 }

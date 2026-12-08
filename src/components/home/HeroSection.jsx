@@ -6,7 +6,6 @@ import {
   Code2,
   Layers,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { services } from '../../data/services';
 import { siteConfig } from '../../data/siteConfig';
@@ -120,11 +119,6 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column: Copy & CTAs */}
           <div className="lg:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-cyan bg-bg-card/85 px-3.5 py-1.5 font-mono text-xs text-brand-accessible shadow-sm backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-brand-accessible" aria-hidden="true" />
-              <span>{siteConfig.location}</span>
-            </div>
-
             <h1 className="text-display-xl font-extrabold text-text-primary">
               <span className="sr-only">
                 We build websites, mobile apps, SaaS platforms, and AI tools, engineered to last.
@@ -178,7 +172,8 @@ export function HeroSection() {
               <motion.div
                 key={stat.label}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.4,
                   delay: prefersReducedMotion ? 0 : idx * 0.08,
@@ -204,7 +199,6 @@ export function HeroSection() {
                     duration={stat.duration}
                     delay={200 + idx * 160}
                     suffix={stat.suffix}
-                    triggerOnMount
                   />
                 </dd>
 
