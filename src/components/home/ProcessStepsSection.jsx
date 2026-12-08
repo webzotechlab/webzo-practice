@@ -2,11 +2,9 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   motion,
-  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from 'framer-motion';
 import { ArrowRight, Code2, Compass, Layers, Rocket } from 'lucide-react';
 import { processSteps } from '../../data/process';
@@ -14,214 +12,28 @@ import { Section } from '../ui/Section';
 
 const STEP_ICONS = [Compass, Layers, Code2, Rocket];
 
-function ProcessStepRow({
-  item,
-  idx,
-  isActive,
-  isReached,
-  prefersReducedMotion,
-  onHoverStart,
-  onHoverEnd,
-}) {
-  const rowRef = useRef(null);
-  const Icon = STEP_ICONS[idx % STEP_ICONS.length];
-  const isEven = idx % 2 === 1;
-
-  // Smooth per-row scroll reveal & subtle parallax settle
-  const { scrollYProgress: rowProgress } = useScroll({
-    target: rowRef,
-    offset: ['start 92%', 'center 58%'],
-  });
-
-  const smoothRow = useSpring(rowProgress, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.35,
-  });
-
-  const rowOpacity = useTransform(smoothRow, [0, 0.55, 1], [0.35, 0.85, 1]);
-  const rowY = useTransform(smoothRow, [0, 1], [22, 0]);
-  const rowScale = useTransform(smoothRow, [0, 1], [0.97, 1]);
-
-  const iconCluster = (
-    <div
-      className={`flex items-center gap-3.5 ${
-        isEven ? 'md:justify-start' : 'md:justify-end'
-      }`}
-    >
-      {isEven && (
-        <span
-          className={`hidden h-7 w-7 items-center justify-center rounded-full border font-mono text-[11px] font-semibold transition-all duration-500 md:inline-flex ${
-            isActive
-              ? 'border-border-cyan bg-brand-primary/15 text-brand-accessible'
-              : 'border-border-subtle bg-bg-card text-text-muted'
-          }`}
-        >
-          {item.step}
-        </span>
-      )}
-
-      <div
-        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-500 ease-out ${
-          isActive
-            ? 'scale-105 border-border-cyan bg-brand-primary text-[#0b1014] shadow-cyan-glow'
-            : isReached
-            ? 'border-border-cyan/50 bg-bg-elevated text-brand-accessible'
-            : 'border-border-subtle bg-bg-card text-text-secondary'
-        }`}
-      >
-        <Icon className="h-6 w-6" aria-hidden="true" />
-      </div>
-
-      {!isEven && (
-        <span
-          className={`hidden h-7 w-7 items-center justify-center rounded-full border font-mono text-[11px] font-semibold transition-all duration-500 md:inline-flex ${
-            isActive
-              ? 'border-border-cyan bg-brand-primary/15 text-brand-accessible'
-              : 'border-border-subtle bg-bg-card text-text-muted'
-          }`}
-        >
-          {item.step}
-        </span>
-      )}
-    </div>
-  );
-
-  const contentBlock = (
-    <div className={isEven ? 'md:text-right' : 'md:text-left'}>
-      <div
-        className={`mb-1 flex flex-wrap items-center gap-2 ${
-          isEven ? 'md:justify-end' : 'md:justify-start'
-        }`}
-      >
-        <span className="inline-flex items-center rounded-full border border-border-subtle bg-bg-main/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-accessible md:hidden">
-          Step {item.step}
-        </span>
-        <span className="font-mono text-xs text-brand-accessible">
-          {item.duration}
-        </span>
-      </div>
-
-      <h3 className="text-lg font-bold tracking-tight text-text-primary sm:text-xl">
-        {item.title}
-      </h3>
-
-      <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
-        {item.description}
-      </p>
-
-      <p className="mt-2.5 text-xs text-text-muted">
-        <span className="font-medium text-text-secondary">Deliverable: </span>
-        {item.deliverable}
-      </p>
-    </div>
-  );
-
-  return (
-    <motion.div
-      ref={rowRef}
-      style={
-        prefersReducedMotion
-          ? undefined
-          : {
-              opacity: rowOpacity,
-              y: rowY,
-              scale: rowScale,
-            }
-      }
-      onMouseEnter={onHoverStart}
-      onMouseLeave={onHoverEnd}
-      className="relative cursor-pointer rounded-3xl px-4 py-6 pl-14 md:grid md:grid-cols-[1fr_64px_1fr] md:items-center md:gap-4 md:px-8 md:py-7"
-    >
-      {/* Silky sliding active row highlight pill */}
-      {isActive && (
-        <motion.div
-          layoutId={prefersReducedMotion ? undefined : 'active-process-row'}
-          transition={{
-            type: 'spring',
-            stiffness: 220,
-            damping: 28,
-            mass: 0.8,
-          }}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-3xl border border-border-cyan/60 bg-bg-card/85 shadow-[0_14px_40px_-12px_rgba(9,202,219,0.22),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md"
-        />
-      )}
-
-      {/* Left side (desktop): Icon for odd rows, Content for even rows */}
-      <div className="relative z-10 hidden md:block">
-        {isEven ? contentBlock : iconCluster}
-      </div>
-
-      {/* Center timeline node */}
-      <div className="absolute left-6 top-10 z-10 flex -translate-x-1/2 items-center justify-center md:static md:translate-x-0">
-        <span
-          className={`relative flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all duration-500 ease-out ${
-            isActive
-              ? 'scale-110 border-brand-primary bg-bg-main shadow-[0_0_18px_rgba(9,202,219,0.75)]'
-              : isReached
-              ? 'border-brand-primary/70 bg-bg-card'
-              : 'border-border-subtle bg-bg-main'
-          }`}
-        >
-          <span
-            className={`h-2 w-2 rounded-full transition-colors duration-500 ${
-              isActive
-                ? 'bg-brand-primary'
-                : isReached
-                ? 'bg-brand-accessible/70'
-                : 'bg-border-subtle'
-            }`}
-          />
-        </span>
-      </div>
-
-      {/* Right side (desktop): Content for odd rows, Icon for even rows */}
-      <div className="relative z-10 hidden md:block">
-        {isEven ? iconCluster : contentBlock}
-      </div>
-
-      {/* Mobile layout: Icon + Content stacked cleanly */}
-      <div className="relative z-10 flex flex-col gap-4 md:hidden">
-        {iconCluster}
-        {contentBlock}
-      </div>
-    </motion.div>
-  );
-}
+// Wide-arch cubic-bezier wave flowing top-left to bottom-right:
+// Col 1 (150, 75), Col 2 (450, 335), Col 3 (750, 75), Col 4 (1050, 335)
+// Inflections sit cleanly in the column gaps (x=300, 600, 900) so text never touches the line.
+const WAVE_PATH =
+  'M 20 55 C 60 65, 100 75, 150 75 C 265 75, 315 335, 450 335 C 585 335, 635 75, 750 75 C 865 75, 915 335, 1050 335 C 1115 335, 1150 345, 1180 365';
 
 export function ProcessStepsSection() {
-  const containerRef = useRef(null);
+  const waveRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
-  const [scrollActiveIndex, setScrollActiveIndex] = useState(0);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 68%', 'end 62%'],
+    target: waveRef,
+    offset: ['start 85%', 'center 45%'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 24,
-    mass: 0.4,
+  const smoothPath = useSpring(scrollYProgress, {
+    stiffness: 95,
+    damping: 22,
+    mass: 0.45,
     restDelta: 0.001,
   });
-
-  const orbTop = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
-  const orbOpacity = useTransform(smoothProgress, [0, 0.04, 0.96, 1], [0, 1, 1, 0.35]);
-
-  useMotionValueEvent(smoothProgress, 'change', (latest) => {
-    if (prefersReducedMotion) return;
-    const count = processSteps.length;
-    const nextIndex = Math.min(
-      count - 1,
-      Math.max(0, Math.floor(latest * count))
-    );
-    setScrollActiveIndex(nextIndex);
-  });
-
-  const activeIndex = hoveredIndex !== null ? hoveredIndex : scrollActiveIndex;
 
   return (
     <Section
@@ -230,78 +42,224 @@ export function ProcessStepsSection() {
       ariaLabelledBy="process-steps-heading"
       className="relative overflow-hidden"
     >
-      {/* Centered Header */}
-      <div className="mx-auto mb-14 max-w-2xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-card/80 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-text-secondary backdrop-blur-sm">
-          <span className="text-text-muted">04</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
-          <span className="text-brand-accessible">Process</span>
-        </div>
+      {/* Centered Header + Pill CTA */}
+      <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
+        <span className="mb-4 inline-flex items-center rounded-full border border-border-cyan/70 bg-bg-card/80 px-4 py-1 text-xs font-medium text-brand-accessible backdrop-blur-sm">
+          How It Works
+        </span>
 
         <h2
           id="process-steps-heading"
-          className="text-display-md font-bold tracking-tight text-text-primary"
+          className="text-display-md font-bold tracking-tight text-text-primary sm:text-4xl"
         >
           Four Steps, No Surprises
         </h2>
 
-        <p className="mt-3 text-base leading-relaxed text-text-secondary sm:text-lg">
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-text-secondary sm:text-base">
           A transparent, milestone-driven process from initial architecture to production launch.
         </p>
+
+        <div className="mt-6">
+          <Link
+            to="/process"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-primary px-6 py-2.5 text-sm font-semibold text-[#0b1014] shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-bright"
+          >
+            <span>See the Full Process</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
-      {/* Alternating Vertical Timeline with Silky Scroll-Driven Beam & Traveling Orb */}
-      <div ref={containerRef} className="relative mx-auto max-w-4xl">
-        {/* Background vertical spine track */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-12 left-6 top-12 w-[2px] -translate-x-1/2 bg-border-subtle md:left-1/2"
-        >
-          {/* Scroll-driven glowing progress beam */}
-          <motion.div
-            style={{
-              scaleY: prefersReducedMotion ? 1 : smoothProgress,
-              transformOrigin: 'top',
-            }}
-            className="h-full w-full bg-gradient-to-b from-brand-primary via-brand-bright to-brand-soft shadow-[0_0_14px_rgba(9,202,219,0.65)]"
-          />
+      {/* Desktop: Flowing Wavy Curved Timeline (lg+) */}
+      <div ref={waveRef} className="relative mx-auto hidden max-w-6xl lg:block">
+        <div className="relative h-[440px]">
+          {/* Curved SVG Wave */}
+          <svg
+            viewBox="0 0 1200 440"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="process-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#087f8c" />
+                <stop offset="50%" stopColor="#09cadb" />
+                <stop offset="100%" stopColor="#32e5f2" />
+              </linearGradient>
+            </defs>
 
-          {/* Traveling luminous spark orb at the tip of the scroll beam */}
-          {!prefersReducedMotion && (
-            <motion.div
-              style={{ top: orbTop, opacity: orbOpacity }}
-              className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
-            >
-              <span className="block h-3.5 w-3.5 rounded-full bg-brand-bright shadow-[0_0_18px_4px_rgba(9,202,219,0.85)]" />
-            </motion.div>
-          )}
-        </div>
-
-        <div className="space-y-6 md:space-y-8">
-          {processSteps.map((item, idx) => (
-            <ProcessStepRow
-              key={item.step}
-              item={item}
-              idx={idx}
-              isActive={activeIndex === idx}
-              isReached={idx <= activeIndex}
-              prefersReducedMotion={prefersReducedMotion}
-              onHoverStart={() => setHoveredIndex(idx)}
-              onHoverEnd={() => setHoveredIndex(null)}
+            {/* Muted base track */}
+            <path
+              d={WAVE_PATH}
+              fill="none"
+              stroke="var(--border-subtle)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
             />
-          ))}
+
+            {/* Scroll-driven glowing cyan curve */}
+            <motion.path
+              d={WAVE_PATH}
+              fill="none"
+              stroke="url(#process-wave-grad)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              style={{
+                pathLength: prefersReducedMotion ? 1 : smoothPath,
+                filter: 'drop-shadow(0 0 8px rgba(9, 202, 219, 0.45))',
+              }}
+            />
+          </svg>
+
+          {/* 4 Columns aligned to the wave crests & troughs */}
+          <div className="relative z-10 grid h-full grid-cols-4 gap-8">
+            {processSteps.map((item, idx) => {
+              const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+              const isCrest = idx % 2 === 0; // Steps 1 & 3 sit on upper crest
+              const isHovered = hoveredIdx === idx;
+
+              // Alternate directional entrance:
+              // Odd steps (1, 3): left-to-right; Even steps (2, 4): top-to-bottom
+              const initialMotion = prefersReducedMotion
+                ? false
+                : isCrest
+                ? { opacity: 0, y: -28 }
+                : { opacity: 0, x: -32 };
+
+              return (
+                <motion.div
+                  key={item.step}
+                  initial={initialMotion}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.55,
+                    delay: prefersReducedMotion ? 0 : idx * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  className="group relative h-full"
+                >
+                  {/* Floating Icon Card anchored directly onto the wave */}
+                  <div
+                    className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ${
+                      isCrest ? 'top-[17%]' : 'top-[76.1%]'
+                    } ${isHovered ? 'scale-110' : ''}`}
+                  >
+                    <div
+                      className={`flex h-14 w-14 items-center justify-center rounded-2xl border bg-bg-card transition-all duration-300 ${
+                        isHovered
+                          ? 'border-brand-primary text-brand-primary shadow-cyan-glow'
+                          : 'border-border-cyan/60 text-brand-accessible shadow-card-elevated'
+                      }`}
+                    >
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                  {/* Step Content + Soft Watermark Number (well clear of the wave) */}
+                  <div
+                    className={`relative px-3 ${
+                      isCrest ? 'pt-[168px]' : 'pt-2'
+                    }`}
+                  >
+                    {/* Subtle watermark numeral */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute right-3 select-none font-sans text-[88px] font-black leading-none tracking-tighter transition-all duration-300 ${
+                        isCrest ? 'top-[146px]' : '-top-2'
+                      } ${
+                        isHovered
+                          ? 'text-brand-primary opacity-25'
+                          : 'text-text-primary opacity-[0.07]'
+                      }`}
+                    >
+                      {idx + 1}
+                    </span>
+
+                    <div className="relative z-10">
+                      <p className="mb-1 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-accessible">
+                        {item.duration}
+                      </p>
+                      <h3 className="text-lg font-bold tracking-tight text-text-primary">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-text-secondary">
+                        {item.description}
+                      </p>
+                      <p className="mt-2.5 text-[11px] text-text-muted">
+                        <span className="font-semibold text-text-secondary">
+                          Deliverable:{' '}
+                        </span>
+                        {item.deliverable}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Bottom CTA link */}
-      <div className="mt-12 text-center">
-        <Link
-          to="/process"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border-cyan/60 bg-bg-card/70 px-6 py-2.5 text-sm font-semibold text-brand-accessible backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-primary/10 hover:text-brand-bright"
-        >
-          <span>See the full process</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+      {/* Mobile & Tablet: Clean Responsive Step Cards (< lg) */}
+      <div className="mx-auto grid max-w-2xl gap-5 lg:hidden">
+        {processSteps.map((item, idx) => {
+          const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+          const isEven = idx % 2 === 1;
+          return (
+            <motion.div
+              key={item.step}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : isEven
+                  ? { opacity: 0, y: -20 }
+                  : { opacity: 0, x: -24 }
+              }
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.45,
+                delay: prefersReducedMotion ? 0 : idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-card p-6 shadow-sm"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-4 top-2 select-none text-7xl font-black leading-none text-text-primary opacity-[0.07]"
+              >
+                {idx + 1}
+              </span>
+
+              <div className="relative z-10 flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-cyan/60 bg-bg-elevated text-brand-accessible shadow-sm">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-brand-accessible">
+                    {item.duration}
+                  </p>
+                  <h3 className="mt-0.5 text-lg font-bold text-text-primary">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                    {item.description}
+                  </p>
+                  <p className="mt-2.5 text-xs text-text-muted">
+                    <span className="font-semibold text-text-secondary">
+                      Deliverable:{' '}
+                    </span>
+                    {item.deliverable}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </Section>
   );
