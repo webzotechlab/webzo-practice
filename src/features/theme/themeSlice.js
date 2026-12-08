@@ -3,19 +3,16 @@ import { createSlice } from '@reduxjs/toolkit';
 const THEME_STORAGE_KEY = 'studio_theme';
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') {
       return saved;
     }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      return 'light';
-    }
   } catch {
     // Ignore storage errors
   }
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDom(mode) {
