@@ -12,11 +12,35 @@ import { Section } from '../ui/Section';
 
 const STEP_ICONS = [Compass, Layers, Code2, Rocket];
 
-// Wide-arch cubic-bezier wave flowing top-left to bottom-right:
-// Col 1 (150, 75), Col 2 (450, 335), Col 3 (750, 75), Col 4 (1050, 335)
-// Inflections sit cleanly in the column gaps (x=300, 600, 900) so text never touches the line.
+// 1881x721 coordinate space:
+// Start (75, 15) -> Step 1 Compass (250, 135) -> Step 2 Layers (685, 410)
+// -> Step 3 Code (1160, 322) -> Step 4 Rocket (1610, 618) -> End (1815, 678)
 const WAVE_PATH =
-  'M 20 55 C 60 65, 100 75, 150 75 C 265 75, 315 335, 450 335 C 585 335, 635 75, 750 75 C 865 75, 915 335, 1050 335 C 1115 335, 1150 345, 1180 365';
+  'M 75 15 C 130 55, 190 105, 250 135 C 390 205, 545 410, 685 410 C 845 410, 1000 322, 1160 322 C 1330 322, 1460 574, 1610 618 C 1680 639, 1755 662, 1815 678';
+
+// Exact percentage coordinates locked to viewBox="0 0 1881 721"
+const DESKTOP_NODES = [
+  {
+    iconPos: 'left-[13.29%] top-[18.72%]',
+    textPos: 'left-[2%] top-[46%] w-[21%]',
+    watermarkPos: '-top-3 right-0',
+  },
+  {
+    iconPos: 'left-[36.42%] top-[56.87%]',
+    textPos: 'left-[26.5%] top-[4%] w-[23%]',
+    watermarkPos: '-top-3 right-0',
+  },
+  {
+    iconPos: 'left-[61.67%] top-[44.66%]',
+    textPos: 'left-[49%] top-[59%] w-[23%]',
+    watermarkPos: '-top-3 right-0',
+  },
+  {
+    iconPos: 'left-[85.59%] top-[85.71%]',
+    textPos: 'left-[74.5%] top-[14%] w-[23%]',
+    watermarkPos: '-top-3 right-0',
+  },
+];
 
 export function ProcessStepsSection() {
   const waveRef = useRef(null);
@@ -40,10 +64,10 @@ export function ProcessStepsSection() {
       id="process-steps"
       variant="secondary"
       ariaLabelledBy="process-steps-heading"
-      className="relative overflow-hidden"
+      className="relative overflow-x-clip"
     >
       {/* Centered Header + Pill CTA */}
-      <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
+      <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-10">
         <span className="mb-4 inline-flex items-center rounded-full border border-border-cyan/70 bg-bg-card/80 px-4 py-1 text-xs font-medium text-brand-accessible backdrop-blur-sm">
           How It Works
         </span>
@@ -70,137 +94,140 @@ export function ProcessStepsSection() {
         </div>
       </div>
 
-      {/* Desktop: Flowing Wavy Curved Timeline (lg+) */}
-      <div ref={waveRef} className="relative mx-auto hidden max-w-6xl lg:block">
-        <div className="relative h-[440px]">
-          {/* Curved SVG Wave */}
-          <svg
-            viewBox="0 0 1200 440"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="process-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#087f8c" />
-                <stop offset="50%" stopColor="#09cadb" />
-                <stop offset="100%" stopColor="#32e5f2" />
-              </linearGradient>
-            </defs>
+      {/* Desktop: Flowing Wavy Curved Timeline locked to 1881x721 aspect (lg+) */}
+      <div
+        ref={waveRef}
+        className="relative mx-auto hidden aspect-[1881/721] w-full max-w-6xl lg:block"
+      >
+        {/* Curved SVG Wave */}
+        <svg
+          viewBox="0 0 1881 721"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="process-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#087f8c" />
+              <stop offset="50%" stopColor="#09cadb" />
+              <stop offset="88%" stopColor="#32e5f2" stopOpacity="1" />
+              <stop offset="100%" stopColor="#32e5f2" stopOpacity="0.12" />
+            </linearGradient>
+          </defs>
 
-            {/* Muted base track */}
-            <path
-              d={WAVE_PATH}
-              fill="none"
-              stroke="var(--border-subtle)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
+          {/* Muted base track */}
+          <path
+            d={WAVE_PATH}
+            fill="none"
+            stroke="var(--border-subtle)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
 
-            {/* Scroll-driven glowing cyan curve */}
-            <motion.path
-              d={WAVE_PATH}
-              fill="none"
-              stroke="url(#process-wave-grad)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              style={{
-                pathLength: prefersReducedMotion ? 1 : smoothPath,
-                filter: 'drop-shadow(0 0 8px rgba(9, 202, 219, 0.45))',
-              }}
-            />
-          </svg>
+          {/* Scroll-driven glowing cyan curve */}
+          <motion.path
+            d={WAVE_PATH}
+            fill="none"
+            stroke="url(#process-wave-grad)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            style={{
+              pathLength: prefersReducedMotion ? 1 : smoothPath,
+              filter: 'drop-shadow(0 0 10px rgba(9, 202, 219, 0.45))',
+            }}
+          />
+        </svg>
 
-          {/* 4 Columns aligned to the wave crests & troughs */}
-          <div className="relative z-10 grid h-full grid-cols-4 gap-8">
-            {processSteps.map((item, idx) => {
-              const Icon = STEP_ICONS[idx % STEP_ICONS.length];
-              const isCrest = idx % 2 === 0; // Steps 1 & 3 sit on upper crest
-              const isHovered = hoveredIdx === idx;
+        {/* 4 Nodes & Text Blocks positioned on the exact 1881x721 coordinates */}
+        {processSteps.map((item, idx) => {
+          const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+          const node = DESKTOP_NODES[idx];
+          const isHovered = hoveredIdx === idx;
+          const isEven = idx % 2 === 1;
 
-              // Alternate directional entrance:
-              // Odd steps (1, 3): left-to-right; Even steps (2, 4): top-to-bottom
-              const initialMotion = prefersReducedMotion
-                ? false
-                : isCrest
-                ? { opacity: 0, y: -28 }
-                : { opacity: 0, x: -32 };
+          const initialMotion = prefersReducedMotion
+            ? false
+            : isEven
+            ? { opacity: 0, y: -24 }
+            : { opacity: 0, x: -28 };
 
-              return (
+          return (
+            <div
+              key={item.step}
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              className="group"
+            >
+              {/* Floating Icon Card anchored dead-center on the curve */}
+              <div
+                className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 ${node.iconPos}`}
+              >
                 <motion.div
-                  key={item.step}
-                  initial={initialMotion}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{
-                    duration: prefersReducedMotion ? 0 : 0.55,
-                    delay: prefersReducedMotion ? 0 : idx * 0.12,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: prefersReducedMotion ? 0 : 0.45,
+                    delay: prefersReducedMotion ? 0 : idx * 0.1,
                   }}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onMouseLeave={() => setHoveredIdx(null)}
-                  className="group relative h-full"
                 >
-                  {/* Floating Icon Card anchored directly onto the wave */}
                   <div
-                    className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ${
-                      isCrest ? 'top-[17%]' : 'top-[76.1%]'
-                    } ${isHovered ? 'scale-110' : ''}`}
-                  >
-                    <div
-                      className={`flex h-14 w-14 items-center justify-center rounded-2xl border bg-bg-card transition-all duration-300 ${
-                        isHovered
-                          ? 'border-brand-primary text-brand-primary shadow-cyan-glow'
-                          : 'border-border-cyan/60 text-brand-accessible shadow-card-elevated'
-                      }`}
-                    >
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                  </div>
-
-                  {/* Step Content + Soft Watermark Number (well clear of the wave) */}
-                  <div
-                    className={`relative px-3 ${
-                      isCrest ? 'pt-[168px]' : 'pt-2'
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl border bg-bg-card transition-all duration-300 ${
+                      isHovered
+                        ? 'scale-110 border-brand-primary text-brand-primary shadow-cyan-glow'
+                        : 'border-border-cyan/60 text-brand-accessible shadow-card-elevated'
                     }`}
                   >
-                    {/* Subtle watermark numeral */}
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute right-3 select-none font-sans text-[88px] font-black leading-none tracking-tighter transition-all duration-300 ${
-                        isCrest ? 'top-[146px]' : '-top-2'
-                      } ${
-                        isHovered
-                          ? 'text-brand-primary opacity-25'
-                          : 'text-text-primary opacity-[0.07]'
-                      }`}
-                    >
-                      {idx + 1}
-                    </span>
-
-                    <div className="relative z-10">
-                      <p className="mb-1 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-accessible">
-                        {item.duration}
-                      </p>
-                      <h3 className="text-lg font-bold tracking-tight text-text-primary">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-                        {item.description}
-                      </p>
-                      <p className="mt-2.5 text-[11px] text-text-muted">
-                        <span className="font-semibold text-text-secondary">
-                          Deliverable:{' '}
-                        </span>
-                        {item.deliverable}
-                      </p>
-                    </div>
+                    <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                 </motion.div>
-              );
-            })}
-          </div>
-        </div>
+              </div>
+
+              {/* Step Text Block */}
+              <motion.div
+                initial={initialMotion}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.5,
+                  delay: prefersReducedMotion ? 0 : idx * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`absolute z-10 ${node.textPos}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute select-none font-sans text-[80px] font-black leading-none tracking-tighter transition-all duration-300 ${
+                    node.watermarkPos
+                  } ${
+                    isHovered
+                      ? 'text-brand-primary opacity-25'
+                      : 'text-text-primary opacity-[0.07]'
+                  }`}
+                >
+                  {idx + 1}
+                </span>
+
+                <div className="relative z-10">
+                  <p className="mb-1 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-accessible">
+                    {item.duration}
+                  </p>
+                  <h3 className="text-lg font-bold tracking-tight text-text-primary">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
+                    {item.description}
+                  </p>
+                  <p className="mt-2 text-[11px] text-text-muted">
+                    <span className="font-semibold text-text-secondary">
+                      Deliverable:{' '}
+                    </span>
+                    {item.deliverable}
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          );
+        })}
       </div>
 
       {/* Mobile & Tablet: Clean Responsive Step Cards (< lg) */}
