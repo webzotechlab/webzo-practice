@@ -1,9 +1,7 @@
-import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Github, Linkedin, Mail, MessageCircle, Phone, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, Twitter } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { services } from '../../data/services';
-import { selectShowBackToTop } from '../../features/ui/uiSlice';
 import { LogoMark } from '../common/LogoMark';
 import { Container } from '../ui/Container';
 
@@ -15,17 +13,11 @@ const COMPANY_LINKS = [
 ];
 
 export function Footer() {
-  const showBackToTop = useSelector(selectShowBackToTop);
-
   const socialEntries = [
     { key: 'github', label: 'GitHub', url: siteConfig.socialLinks.github, icon: Github },
     { key: 'linkedin', label: 'LinkedIn', url: siteConfig.socialLinks.linkedin, icon: Linkedin },
     { key: 'x', label: 'X (Twitter)', url: siteConfig.socialLinks.x, icon: Twitter },
   ].filter((item) => Boolean(item.url));
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="border-t border-border-subtle bg-bg-secondary">
@@ -149,32 +141,6 @@ export function Footer() {
           </div>
         </div>
       </Container>
-
-      {/* Floating utility buttons */}
-      <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3">
-        {siteConfig.whatsappNumber && (
-          <a
-            href={`https://wa.me/${siteConfig.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-status-success text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          </a>
-        )}
-
-        {showBackToTop && (
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-cyan bg-bg-card/95 text-brand-accessible shadow-lg backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-bg-elevated"
-          >
-            <ArrowUp className="h-4 w-4" aria-hidden="true" />
-          </button>
-        )}
-      </div>
     </footer>
   );
 }

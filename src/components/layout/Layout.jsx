@@ -5,6 +5,7 @@ import { setHeaderScrolled, setShowBackToTop } from '../../features/ui/uiSlice';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { NavigationOverlay } from '../navigation/NavigationOverlay';
+import { HelpWidget } from '../common/HelpWidget';
 
 export function Layout({ children }) {
   const dispatch = useDispatch();
@@ -70,6 +71,7 @@ export function Layout({ children }) {
       </main>
 
       <Footer />
+      <HelpWidget />
     </div>
   );
 }
