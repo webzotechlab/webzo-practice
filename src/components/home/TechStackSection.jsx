@@ -127,7 +127,7 @@ export function TechStackSection() {
 
   return (
     <Section id="tech-stack" variant="secondary" ariaLabelledBy="tech-stack-heading">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col items-start ">
         <SectionHeading
           id="tech-stack-heading"
           eyebrow="Tools &amp; Ecosystem"

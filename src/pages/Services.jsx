@@ -178,33 +178,59 @@ export default function Services() {
           <div className="grid gap-6 lg:grid-cols-2">
             {services.map((service, index) => {
               const isExpanded = expandedId === service.id;
+              const CardIcon = SERVICE_NAV_ICONS[service.iconName] || Globe;
               return (
                 <Reveal key={service.id} delay={index * 0.05} className="h-full">
                   <article
                     id={service.id}
                     aria-labelledby={`heading-${service.id}`}
-                    className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border bg-bg-card/75 p-6 shadow-sm backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+                    className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border bg-bg-card/80 p-6 shadow-sm ring-1 ring-inset ring-white/10 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
                       isExpanded
-                        ? 'border-brand-primary shadow-md'
-                        : 'border-border-cyan/40 hover:-translate-y-1 hover:border-border-cyan hover:shadow-md'
+                        ? 'border-brand-primary shadow-[0_8px_24px_-8px_rgba(9,202,219,0.24)]'
+                        : 'border-border-cyan/40 hover:-translate-y-1 hover:border-brand-primary/70 hover:shadow-[0_8px_24px_-8px_rgba(9,202,219,0.2)]'
                     }`}
                   >
-                    {/* Subtle frosted gradient sheen */}
+                    {/* Top subtle gradient accent line */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-primary/[0.07] via-transparent to-brand-bright/[0.04]"
+                      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand-bright/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                     />
+
+                    {/* Subtle frosted gradient sheen & hover corner glow */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-primary/[0.06] via-transparent to-brand-bright/[0.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-35"
+                      style={{
+                        background:
+                          'radial-gradient(circle, rgba(9, 202, 219, 0.45) 0%, rgba(9, 202, 219, 0) 70%)',
+                      }}
+                    />
+
+                    {/* Large subtle watermark number */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-6 top-4 select-none font-mono text-6xl font-black leading-none tracking-tighter text-text-primary opacity-[0.04] transition-all duration-300 group-hover:text-brand-primary group-hover:opacity-[0.1]"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
 
                     <div className="relative z-10 grid flex-1 items-center gap-6 sm:grid-cols-12">
                       <div className="flex h-full flex-col justify-between sm:col-span-7">
                         <div>
-                          <p className="font-mono text-2xl font-bold tracking-tight text-text-muted/70">
-                            <CountUp end={index + 1} duration={800} delay={100 + index * 70} padZero />
-                          </p>
+                          <div className="inline-flex items-center gap-2 rounded-full border border-border-cyan/50 bg-brand-primary/10 px-3 py-1 text-xs font-semibold text-brand-accessible">
+                            <CardIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span className="font-mono">
+                              <CountUp end={index + 1} duration={800} delay={100 + index * 70} padZero />
+                            </span>
+                          </div>
 
                           <h2
                             id={`heading-${service.id}`}
-                            className="mt-2 text-xl font-bold tracking-tight text-text-primary sm:text-2xl"
+                            className="mt-3.5 text-xl font-bold tracking-tight text-text-primary transition-colors duration-200 group-hover:text-brand-accessible sm:text-2xl"
                           >
                             {service.title}
                           </h2>
@@ -217,7 +243,7 @@ export default function Services() {
                             {service.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-full border border-border-subtle bg-bg-elevated/80 px-2.5 py-0.5 font-mono text-[11px] text-text-secondary"
+                                className="rounded-full border border-border-subtle bg-bg-elevated/85 px-2.5 py-0.5 font-mono text-[11px] text-text-secondary transition-colors duration-200 group-hover:border-border-cyan/50"
                               >
                                 {tech}
                               </span>
@@ -225,14 +251,18 @@ export default function Services() {
                           </div>
                         </div>
 
-                        <div className="mt-5">
+                        <div className="mt-6">
                           <button
                             type="button"
                             onClick={() =>
                               setExpandedId((prev) => (prev === service.id ? null : service.id))
                             }
                             aria-expanded={isExpanded}
-                            className="inline-flex items-center gap-2 rounded-full border border-border-cyan/60 bg-bg-elevated/90 px-4 py-2 text-xs font-semibold text-text-primary transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary hover:text-[#111419]"
+                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                              isExpanded
+                                ? 'border-brand-primary bg-brand-primary text-[#111419]'
+                                : 'border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 to-brand-bright/10 text-text-primary hover:border-brand-primary hover:from-brand-primary hover:to-brand-bright hover:text-[#111419]'
+                            }`}
                           >
                             <span>{isExpanded ? 'Hide details' : 'What we build'}</span>
                             {isExpanded ? (
@@ -245,7 +275,9 @@ export default function Services() {
                       </div>
 
                       <div className="sm:col-span-5">
-                        <Service3DIllustration type={service.illustrationType} />
+                        <div className="rounded-2xl border border-border-cyan/25 bg-gradient-to-br from-brand-primary/[0.08] via-bg-elevated/40 to-brand-bright/[0.05] p-2 transition-transform duration-300 group-hover:scale-[1.03]">
+                          <Service3DIllustration type={service.illustrationType} />
+                        </div>
                       </div>
                     </div>
 
