@@ -30,8 +30,6 @@ export default function App() {
           <BrowserRouter>
             <Layout>
               <Suspense fallback={<PageSkeleton />}>
-              <h1>this is  testing
-              </h1>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/services" element={<Services />} />
