@@ -28,7 +28,7 @@ const DESKTOP_NODES = [
   },
   {
     iconPos: 'left-[36.42%] top-[56.87%]',
-    textPos: 'left-[26.5%] top-[33%] w-[23%]',
+    textPos: 'left-[28.5%] top-[26%] w-[23%]',
     watermarkPos: '-top-3 right-0',
   },
   {
