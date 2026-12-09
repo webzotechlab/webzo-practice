@@ -164,208 +164,244 @@ export default function Services() {
       </section>
 
       {/* 6 Services Frosted-Glass Cards Grid */}
-      <section className="relative py-14 sm:py-20">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-24 mx-auto h-[520px] max-w-5xl rounded-full opacity-15 blur-3xl"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(9, 202, 219, 0.3) 0%, rgba(9, 202, 219, 0) 70%)',
-          }}
-          aria-hidden="true"
-        />
+      {/* 6 Services – one per row, alternating layout */}
+<section className="relative py-14 sm:py-20">
+  <div
+    className="pointer-events-none absolute inset-x-0 top-24 mx-auto h-[520px] max-w-5xl rounded-full opacity-15 blur-3xl"
+    style={{
+      background:
+        'radial-gradient(circle, rgba(9, 202, 219, 0.3) 0%, rgba(9, 202, 219, 0) 70%)',
+    }}
+    aria-hidden="true"
+  />
 
-        <Container className="relative">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {services.map((service, index) => {
-              const isExpanded = expandedId === service.id;
-              const CardIcon = SERVICE_NAV_ICONS[service.iconName] || Globe;
-              return (
-                <Reveal key={service.id} delay={index * 0.05} className="h-full">
-                  <article
-                    id={service.id}
-                    aria-labelledby={`heading-${service.id}`}
-                    className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border bg-bg-card/80 p-6 shadow-sm ring-1 ring-inset ring-white/10 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
-                      isExpanded
-                        ? 'border-brand-primary shadow-[0_8px_24px_-8px_rgba(9,202,219,0.24)]'
-                        : 'border-border-cyan/40 hover:-translate-y-1 hover:border-brand-primary/70 hover:shadow-[0_8px_24px_-8px_rgba(9,202,219,0.2)]'
-                    }`}
-                  >
-                    {/* Top subtle gradient accent line */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand-bright/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
-                    />
+  <Container className="relative">
+    <div className="mx-auto flex max-w-6xl flex-col gap-8">
+      {services.map((service, index) => {
+        const isExpanded = expandedId === service.id;
+        const isEven = index % 2 === 0;
+        const CardIcon = SERVICE_NAV_ICONS[service.iconName] || Globe;
 
-                    {/* Subtle frosted gradient sheen & hover corner glow */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-primary/[0.06] via-transparent to-brand-bright/[0.04]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-35"
-                      style={{
-                        background:
-                          'radial-gradient(circle, rgba(9, 202, 219, 0.45) 0%, rgba(9, 202, 219, 0) 70%)',
-                      }}
-                    />
+        return (
+          <Reveal key={service.id} delay={index * 0.05}>
+            <article
+              id={service.id}
+              aria-labelledby={`heading-${service.id}`}
+              className={`group relative overflow-hidden rounded-[2rem] border bg-bg-card/80 p-6 shadow-sm ring-1 ring-inset ring-white/10 backdrop-blur-xl transition-all duration-300 sm:p-8 lg:p-10 ${
+                isExpanded
+                  ? 'border-brand-primary shadow-[0_16px_40px_-12px_rgba(9,202,219,0.3)]'
+                  : 'border-border-cyan/40 hover:-translate-y-1 hover:border-brand-primary/70 hover:shadow-[0_16px_40px_-12px_rgba(9,202,219,0.25)]'
+              }`}
+            >
+              {/* Left/right accent bar */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-8 bottom-8 w-1 rounded-full bg-gradient-to-b from-brand-primary via-brand-bright to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100 ${
+                  isEven ? 'left-0' : 'right-0'
+                }`}
+              />
 
-                    {/* Large subtle watermark number */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-6 top-4 select-none font-mono text-6xl font-black leading-none tracking-tighter text-text-primary opacity-[0.04] transition-all duration-300 group-hover:text-brand-primary group-hover:opacity-[0.1]"
-                    >
-                      {String(index + 1).padStart(2, '0')}
+              {/* Top accent line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-bright/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+              />
+
+              {/* Frosted sheen */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 ${
+                  isEven
+                    ? 'bg-gradient-to-br from-brand-primary/[0.07] via-transparent to-brand-bright/[0.04]'
+                    : 'bg-gradient-to-bl from-brand-primary/[0.07] via-transparent to-brand-bright/[0.04]'
+                }`}
+              />
+
+              {/* Corner glow */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute -top-16 h-56 w-56 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-40 ${
+                  isEven ? '-right-16' : '-left-16'
+                }`}
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(9, 202, 219, 0.5) 0%, rgba(9, 202, 219, 0) 70%)',
+                }}
+              />
+
+              {/* Big watermark number */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute bottom-2 select-none font-mono text-[9rem] font-black leading-none tracking-tighter text-text-primary opacity-[0.035] transition-all duration-300 group-hover:text-brand-primary group-hover:opacity-[0.08] sm:text-[11rem] ${
+                  isEven ? 'right-6' : 'left-6'
+                }`}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              {/* Main row */}
+              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                {/* Text side */}
+                <div
+                  className={`flex flex-col lg:col-span-7 ${
+                    isEven ? 'lg:order-1' : 'lg:order-2'
+                  }`}
+                >
+                  <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border-cyan/50 bg-brand-primary/10 px-3.5 py-1.5 text-xs font-semibold text-brand-accessible">
+                    <CardIcon className="h-4 w-4" aria-hidden="true" />
+                    <span className="font-mono">
+                      Service{' '}
+                      <CountUp end={index + 1} duration={800} delay={100 + index * 70} padZero />
                     </span>
+                  </div>
 
-                    <div className="relative z-10 grid flex-1 items-center gap-6 sm:grid-cols-12">
-                      <div className="flex h-full flex-col justify-between sm:col-span-7">
+                  <h2
+                    id={`heading-${service.id}`}
+                    className="mt-4 text-2xl font-extrabold tracking-tight text-text-primary transition-colors duration-200 group-hover:text-brand-accessible sm:text-3xl lg:text-4xl"
+                  >
+                    {service.title}
+                  </h2>
+
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
+                    {service.shortDescription}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {service.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-border-subtle bg-bg-elevated/85 px-3 py-1 font-mono text-xs text-text-secondary transition-colors duration-200 group-hover:border-border-cyan/60 group-hover:text-text-primary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedId((prev) => (prev === service.id ? null : service.id))
+                      }
+                      aria-expanded={isExpanded}
+                      className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                        isExpanded
+                          ? 'border-brand-primary bg-brand-primary text-[#111419] shadow-[0_6px_20px_-6px_rgba(9,202,219,0.6)]'
+                          : 'border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 to-brand-bright/10 text-text-primary hover:border-brand-primary hover:from-brand-primary hover:to-brand-bright hover:text-[#111419]'
+                      }`}
+                    >
+                      <span>{isExpanded ? 'Hide details' : 'What we build'}</span>
+                      {isExpanded ? (
+                        <ChevronDown className="h-4 w-4 rotate-180 transition-transform" aria-hidden="true" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Illustration side */}
+                <div
+                  className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
+                >
+                  <div className="relative mx-auto w-full max-w-sm">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-6 rounded-full bg-brand-primary/20 blur-3xl transition-opacity duration-300 group-hover:bg-brand-primary/30"
+                    />
+                    <div className="relative rounded-3xl border border-border-cyan/30 bg-gradient-to-br from-brand-primary/[0.1] via-bg-elevated/40 to-brand-bright/[0.06] p-4 shadow-inner transition-transform duration-500 group-hover:scale-[1.04] group-hover:-rotate-1">
+                      <Service3DIllustration type={service.illustrationType} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Expandable details */}
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    initial={
+                      prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }
+                    }
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={
+                      prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+                    }
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.28,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="relative z-10 overflow-hidden"
+                  >
+                    <div className="mt-8 border-t border-border-subtle pt-7">
+                      <div className="grid gap-8 lg:grid-cols-3">
                         <div>
-                          <div className="inline-flex items-center gap-2 rounded-full border border-border-cyan/50 bg-brand-primary/10 px-3 py-1 text-xs font-semibold text-brand-accessible">
-                            <CardIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span className="font-mono">
-                              <CountUp end={index + 1} duration={800} delay={100 + index * 70} padZero />
-                            </span>
-                          </div>
-
-                          <h2
-                            id={`heading-${service.id}`}
-                            className="mt-3.5 text-xl font-bold tracking-tight text-text-primary transition-colors duration-200 group-hover:text-brand-accessible sm:text-2xl"
-                          >
-                            {service.title}
-                          </h2>
-
-                          <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                            {service.shortDescription}
+                          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-text-primary">
+                            Overview
+                          </h3>
+                          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                            {service.fullDescription}
                           </p>
-
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {service.technologies.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-full border border-border-subtle bg-bg-elevated/85 px-2.5 py-0.5 font-mono text-[11px] text-text-secondary transition-colors duration-200 group-hover:border-border-cyan/50"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
                         </div>
 
-                        <div className="mt-6">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedId((prev) => (prev === service.id ? null : service.id))
-                            }
-                            aria-expanded={isExpanded}
-                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-                              isExpanded
-                                ? 'border-brand-primary bg-brand-primary text-[#111419]'
-                                : 'border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 to-brand-bright/10 text-text-primary hover:border-brand-primary hover:from-brand-primary hover:to-brand-bright hover:text-[#111419]'
-                            }`}
-                          >
-                            <span>{isExpanded ? 'Hide details' : 'What we build'}</span>
-                            {isExpanded ? (
-                              <ChevronDown className="h-3.5 w-3.5 rotate-180 transition-transform" aria-hidden="true" />
-                            ) : (
-                              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                            )}
-                          </button>
+                        <div>
+                          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-text-primary">
+                            What&apos;s Included
+                          </h3>
+                          <ul className="mt-3 space-y-2.5">
+                            {service.features.map((feature) => (
+                              <li
+                                key={feature}
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary"
+                              >
+                                <Check
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-brand-accessible"
+                                  aria-hidden="true"
+                                />
+                                <span>{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div>
+                          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-text-primary">
+                            Deliverables
+                          </h3>
+                          <ul className="mt-3 space-y-2.5">
+                            {service.deliverables.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary"
+                              >
+                                <span
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary"
+                                  aria-hidden="true"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
 
-                      <div className="sm:col-span-5">
-                        <div className="rounded-2xl border border-border-cyan/25 bg-gradient-to-br from-brand-primary/[0.08] via-bg-elevated/40 to-brand-bright/[0.05] p-2 transition-transform duration-300 group-hover:scale-[1.03]">
-                          <Service3DIllustration type={service.illustrationType} />
-                        </div>
+                      <div className="mt-8">
+                        <Button to="/start-project" size="md">
+                          <span>Discuss {service.title}</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Button>
                       </div>
                     </div>
-
-                    {/* Smooth expandable details */}
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          initial={
-                            prefersReducedMotion
-                              ? { opacity: 1 }
-                              : { opacity: 0, height: 0 }
-                          }
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={
-                            prefersReducedMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0, height: 0 }
-                          }
-                          transition={{
-                            duration: prefersReducedMotion ? 0 : 0.28,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="relative z-10 overflow-hidden"
-                        >
-                          <div className="mt-6 border-t border-border-subtle pt-5">
-                            <p className="text-sm leading-relaxed text-text-secondary">
-                              {service.fullDescription}
-                            </p>
-
-                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                              <div>
-                                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-text-primary">
-                                  What&apos;s Included
-                                </h3>
-                                <ul className="mt-2.5 space-y-2">
-                                  {service.features.map((feature) => (
-                                    <li
-                                      key={feature}
-                                      className="flex items-start gap-2 text-xs leading-relaxed text-text-secondary"
-                                    >
-                                      <Check
-                                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-accessible"
-                                        aria-hidden="true"
-                                      />
-                                      <span>{feature}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-
-                              <div>
-                                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-text-primary">
-                                  Deliverables
-                                </h3>
-                                <ul className="mt-2.5 space-y-2">
-                                  {service.deliverables.map((item) => (
-                                    <li
-                                      key={item}
-                                      className="flex items-start gap-2 text-xs leading-relaxed text-text-secondary"
-                                    >
-                                      <span
-                                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary"
-                                        aria-hidden="true"
-                                      />
-                                      <span>{item}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-
-                            <div className="mt-6">
-                              <Button to="/start-project" size="sm">
-                                <span>Discuss {service.title}</span>
-                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                              </Button>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </article>
+          </Reveal>
+        );
+      })}
+    </div>
+  </Container>
+</section>
 
       {/* Ways to Work With Us */}
       <section className="border-t border-border-subtle bg-bg-secondary/60 py-14 sm:py-20">
