@@ -1,19 +1,20 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 
 function FloatingOrbs({ prefersReducedMotion }) {
   return (
     <>
-      <motion.span
+      <span
         aria-hidden="true"
-        animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
-        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute left-3 top-4 h-3 w-3 rounded-full bg-gradient-to-br from-brand-bright to-brand-dark shadow-[0_2px_6px_rgba(9,202,219,0.28)]"
+        className={`pointer-events-none absolute left-3 top-4 h-3 w-3 rounded-full bg-gradient-to-br from-brand-bright to-brand-dark shadow-[0_2px_6px_rgba(9,202,219,0.28)] ${
+          prefersReducedMotion ? '' : 'animate-float-gpu-slow'
+        }`}
       />
-      <motion.span
+      <span
         aria-hidden="true"
-        animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
-        transition={{ duration: 4.1, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-        className="pointer-events-none absolute bottom-5 right-3 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-brand-soft to-brand-primary opacity-80 shadow-[0_2px_6px_rgba(50,229,242,0.24)]"
+        style={prefersReducedMotion ? undefined : { animationDelay: '0.6s' }}
+        className={`pointer-events-none absolute bottom-5 right-3 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-brand-soft to-brand-primary opacity-80 shadow-[0_2px_6px_rgba(50,229,242,0.24)] ${
+          prefersReducedMotion ? '' : 'animate-float-gpu-slow'
+        }`}
       />
     </>
   );
@@ -27,22 +28,22 @@ export function Service3DIllustration({ type }) {
 
   return (
     <div className="relative flex h-44 w-full items-center justify-center sm:h-48">
-      {/* Soft radial cyan glow behind 3D object */}
+      {/* Soft radial cyan glow behind 3D object (pure gradient, zero blur filter) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-full opacity-25 blur-2xl"
+        className="pointer-events-none absolute inset-2 rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(9, 202, 219, 0.32) 0%, rgba(9, 202, 219, 0) 70%)',
+            'radial-gradient(circle, rgba(9, 202, 219, 0.2) 0%, rgba(9, 202, 219, 0) 68%)',
         }}
       />
 
       <FloatingOrbs prefersReducedMotion={prefersReducedMotion} />
 
-      <motion.div
-        animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
-        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative z-10 h-full w-full max-w-[200px]"
+      <div
+        className={`relative z-10 h-full w-full max-w-[200px] ${
+          prefersReducedMotion ? '' : 'animate-float-gpu'
+        }`}
       >
         {type === 'web' && (
           <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
@@ -281,7 +282,7 @@ export function Service3DIllustration({ type }) {
             <rect x="108.5" y="98" width="3" height="8" rx="1.5" fill="#087f8c" />
           </svg>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

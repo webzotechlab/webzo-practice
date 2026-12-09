@@ -1,32 +1,39 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowRight,
   CalendarCheck,
   Check,
   ChevronDown,
-  Clock,
+  Code2,
+  Compass,
   FileText,
   Home,
+  Layers,
   MessageSquareMore,
   Play,
   RefreshCw,
+  Rocket,
 } from 'lucide-react';
 import { processFaqs, processSteps, sprintCadence } from '../data/process';
 import { Seo } from '../components/common/Seo';
 import { PageTransition } from '../components/animations/PageTransition';
 import { Container } from '../components/ui/Container';
-// import { Button } from '../components/ui/Button';
 import { Button } from '../components/ui/Button';
 import { Reveal } from '../components/animations/Reveal';
-import {
-  MistyLakeBackdrop,
-  Stage3DIllustration,
-} from '../components/process/ProcessVisuals';
+import { MistyLakeBackdrop } from '../components/process/ProcessVisuals';
 import { InteractiveLogoParticles } from '../components/home/InteractiveLogoParticles';
 
 const SPRINT_ICONS = [CalendarCheck, RefreshCw, FileText, Play];
+const STAGE_ICONS = [Compass, Layers, Code2, Rocket];
 
 export default function Process() {
   // Default to step 04 (Deployment & Scaling) as active
@@ -34,9 +41,22 @@ export default function Process() {
   // Default to first FAQ ("How much does a project cost?") open
   const [openFaqId, setOpenFaqId] = useState(processFaqs[0]?.id || 'cost');
   const prefersReducedMotion = useReducedMotion();
+  const timelineRef = useRef(null);
 
-  const activeStage = processSteps[activeIndex] || processSteps[3];
-  const progressPercent = (activeIndex / (processSteps.length - 1)) * 100;
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 72%', 'end 68%'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  const logoPathLength = useTransform(smoothProgress, [0, 1], [0.22, 1]);
+  const logoRingRotate = useTransform(smoothProgress, [0, 1], [-25, 110]);
+  const logoDotRotate = useTransform(smoothProgress, [0, 1], [0, 300]);
 
   const handleSelectStage = (idx) => {
     setActiveIndex(idx);
@@ -134,165 +154,206 @@ export default function Process() {
         </Container>
       </section>
 
-      {/* Process Stepper + Stage Detail Card */}
-      <section id="process-stepper" className="relative py-14 sm:py-20">
+      {/* 4-Stage Sticky Scroll-Logo + Vertical Timeline */}
+      <section
+        id="process-stepper"
+        ref={timelineRef}
+        className="relative py-16 sm:py-24"
+      >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-12 h-72 w-72 rounded-full bg-brand-primary/10 blur-[100px]"
+          className="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full bg-brand-primary/10 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-16 left-0 h-80 w-80 rounded-full bg-brand-bright/10 blur-[110px]"
         />
 
         <Container className="relative">
-          {/* 4-Step Connected Stepper */}
-          <div className="relative mx-auto max-w-4xl">
-            {/* Desktop connecting track */}
-            <div
-              aria-hidden="true"
-              className="absolute left-[12.5%] right-[12.5%] top-6 hidden h-0.5 bg-border-subtle sm:block"
-            >
-              <motion.div
-                className="h-full origin-left bg-gradient-to-r from-brand-dark via-brand-primary to-brand-bright"
-                initial={false}
-                animate={{ width: `${progressPercent}%` }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeOut' }}
-              />
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* Left Sticky Column: Scroll-Driven Webzo Logo on top + Heading below */}
+            <div className="lg:sticky lg:top-28 lg:col-span-5">
+              {/* Scroll-Reactive Webzo Logo Ring + Orbiting Dot */}
+              <div className="mb-10 flex items-center justify-center lg:justify-start">
+                <div className="relative flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
+                  {/* Soft radial cyan glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-4 rounded-full opacity-30 blur-3xl"
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(9, 202, 219, 0.4) 0%, rgba(9, 202, 219, 0) 70%)',
+                    }}
+                  />
+
+                  {/* Scroll-driven Webzo Outer Ring */}
+                  <motion.svg
+                    viewBox="0 0 240 240"
+                    className="h-full w-full overflow-visible"
+                    style={{ rotate: prefersReducedMotion ? 0 : logoRingRotate }}
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="96"
+                      fill="none"
+                      stroke="var(--border-subtle)"
+                      strokeWidth="2.5"
+                      strokeOpacity="0.65"
+                    />
+                    <motion.circle
+                      cx="120"
+                      cy="120"
+                      r="96"
+                      fill="none"
+                      stroke="#09cadb"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      style={{
+                        pathLength: prefersReducedMotion ? 1 : logoPathLength,
+                        filter: 'drop-shadow(0 0 10px rgba(9, 202, 219, 0.55))',
+                      }}
+                    />
+                  </motion.svg>
+
+                  {/* Scroll-driven Inner Webzo Dot */}
+                  <motion.div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{ rotate: prefersReducedMotion ? 0 : logoDotRotate }}
+                  >
+                    <span className="absolute left-[29%] top-[29%] h-8 w-8 rounded-full bg-gradient-to-br from-brand-bright to-brand-primary shadow-[0_0_24px_rgba(9,202,219,0.75)]" />
+                  </motion.div>
+
+                  {/* Active stage pill in bottom-right of ring */}
+                  <div className="absolute -bottom-1 right-2 rounded-full border border-border-cyan/60 bg-bg-card/90 px-3 py-1 font-mono text-xs font-semibold text-brand-accessible shadow-sm backdrop-blur-md">
+                    Stage {processSteps[activeIndex]?.step} / 04
+                  </div>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center gap-2 rounded-full border border-border-cyan/60 bg-bg-card/80 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-brand-accessible shadow-sm backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
+                04 • Process
+              </span>
+
+              <h2 className="mt-4 text-display-md font-extrabold tracking-tight text-text-primary sm:text-4xl">
+                Four stages.
+                <span className="block text-gradient-cyan">Clear sign-off.</span>
+              </h2>
+
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-text-secondary sm:text-base">
+                You see progress every sprint on a live preview link, and sign off each stage before we move on.
+              </p>
             </div>
 
+            {/* Right Column: Vertical 4-Step Spine Timeline */}
             <div
               role="tablist"
               aria-label="Process stages"
-              className="relative grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-2"
+              className="relative pl-8 sm:pl-10 lg:col-span-7"
             >
-              {processSteps.map((stage, idx) => {
-                const isActive = idx === activeIndex;
-                const isCompleted = idx < activeIndex;
+              {/* Vertical base track + scroll-driven cyan fill */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-10 left-3 top-6 w-0.5 overflow-hidden bg-border-subtle sm:left-4"
+              >
+                <motion.div
+                  className="h-full w-full origin-top rounded-full bg-gradient-to-b from-brand-bright via-brand-primary to-brand-dark shadow-[0_0_12px_rgba(9,202,219,0.55)]"
+                  style={{ scaleY: prefersReducedMotion ? 1 : smoothProgress }}
+                />
+              </div>
 
-                return (
-                  <button
-                    key={stage.step}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls={`stage-panel-${stage.step}`}
-                    onClick={() => handleSelectStage(idx)}
-                    className="group flex flex-col items-center text-center focus:outline-none"
-                  >
-                    <div className="relative flex h-12 w-12 items-center justify-center">
-                      {isActive && !prefersReducedMotion && (
-                        <motion.span
-                          layoutId="stepper-active-halo"
-                          className="absolute -inset-1.5 rounded-full bg-brand-primary/25 blur-sm"
-                          transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                        />
-                      )}
+              <div className="space-y-6">
+                {processSteps.map((stage, idx) => {
+                  const isActive = idx === activeIndex;
+                  const isPassed = idx <= activeIndex;
+                  const StageIcon = STAGE_ICONS[idx] || Compass;
+
+                  return (
+                    <motion.button
+                      key={stage.step}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleSelectStage(idx)}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeOut' }}
+                      onViewportEnter={() => {
+                        if (!prefersReducedMotion) setActiveIndex(idx);
+                      }}
+                      className="group relative block w-full text-left focus:outline-none"
+                    >
+                      {/* Timeline node dot on the left spine */}
                       <span
-                        className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border font-mono text-sm font-bold transition-all duration-200 ${
+                        aria-hidden="true"
+                        className={`absolute -left-[25px] top-8 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 sm:-left-[30px] ${
                           isActive
-                            ? 'border-brand-primary bg-gradient-to-br from-brand-bright to-brand-primary text-[#0b1014] shadow-cyan-glow'
-                            : isCompleted
-                              ? 'border-brand-primary/70 bg-bg-card text-brand-accessible shadow-sm group-hover:border-brand-primary'
-                              : 'border-border-cyan/50 bg-bg-card/80 text-text-secondary backdrop-blur-md group-hover:border-brand-primary group-hover:text-brand-accessible'
+                            ? 'scale-125 border-brand-bright bg-[#0b1014] shadow-[0_0_14px_rgba(9,202,219,0.8)]'
+                            : isPassed
+                              ? 'border-brand-primary bg-brand-primary/35'
+                              : 'border-border-subtle bg-bg-card group-hover:border-brand-primary/70'
                         }`}
                       >
-                        {stage.step}
-                      </span>
-                    </div>
-
-                    <span
-                      className={`mt-3 text-xs font-semibold leading-snug transition-colors sm:text-sm ${
-                        isActive
-                          ? 'text-text-primary'
-                          : 'text-text-secondary group-hover:text-text-primary'
-                      }`}
-                    >
-                      {stage.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Stage Detail Card */}
-          <div className="mx-auto mt-10 max-w-5xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeStage.step}
-                id={`stage-panel-${activeStage.step}`}
-                role="tabpanel"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: 'easeOut' }}
-                className="relative overflow-hidden rounded-3xl border border-border-cyan/60 bg-bg-card/80 p-6 shadow-card-elevated backdrop-blur-xl sm:p-9"
-              >
-                {/* Top specular glass highlight */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand-bright/60 to-transparent"
-                />
-
-                <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-                  {/* Left: Stage description + 3D visual */}
-                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center lg:col-span-6">
-                    <Stage3DIllustration step={activeStage.step} />
-
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-border-cyan/60 bg-brand-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-accessible">
-                        Stage {activeStage.step}
-                      </span>
-                      <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-text-primary sm:text-[1.65rem]">
-                        {activeStage.title}
-                      </h2>
-                      <p className="mt-2.5 text-sm leading-relaxed text-text-secondary sm:text-base">
-                        {activeStage.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Right: "You receive" checklist + duration tag */}
-                  <div className="rounded-2xl border border-border-cyan/40 bg-bg-secondary/70 p-5 backdrop-blur-md sm:p-6 lg:col-span-6">
-                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-text-muted">
-                      You receive
-                    </p>
-
-                    <ul className="mt-4 space-y-3">
-                      {activeStage.receives.map((item, idx) => (
-                        <motion.li
-                          key={item}
-                          initial={prefersReducedMotion ? false : { opacity: 0, x: -6 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{
-                            duration: prefersReducedMotion ? 0 : 0.22,
-                            delay: prefersReducedMotion ? 0 : idx * 0.05,
-                          }}
-                          className="flex items-start gap-3 text-sm font-medium text-text-primary sm:text-[15px]"
-                        >
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border-cyan bg-brand-primary/15 text-brand-accessible">
-                            <Check className="h-3 w-3" aria-hidden="true" />
-                          </span>
-                          <span>{item}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle/80 pt-4">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-border-cyan/60 bg-bg-card/85 px-3 py-1 font-mono text-xs font-medium text-brand-accessible shadow-sm">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{activeStage.durationTag}</span>
+                        {isActive && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
+                        )}
                       </span>
 
-                      <Link
-                        to="/start-project"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accessible transition-colors hover:text-brand-primary"
+                      {/* Frosted-Glass Stage Card */}
+                      <div
+                        className={`relative overflow-hidden rounded-3xl border p-6 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+                          isActive
+                            ? 'border-border-cyan/80 bg-bg-card/90 shadow-[0_16px_40px_-14px_rgba(9,202,219,0.24)]'
+                            : 'border-border-subtle/80 bg-bg-card/55 hover:border-border-cyan/50 hover:bg-bg-card/80'
+                        }`}
                       >
-                        <span>Start with discovery</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 ${
+                                isActive
+                                  ? 'border-brand-primary/80 bg-gradient-to-br from-[#0f2537] to-[#087f8c] text-brand-bright shadow-cyan-glow'
+                                  : 'border-border-cyan/40 bg-bg-secondary/80 text-brand-accessible group-hover:border-brand-primary/60'
+                              }`}
+                            >
+                              <StageIcon className="h-5 w-5" aria-hidden="true" />
+                            </span>
+
+                            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-accessible">
+                              {stage.step} • {stage.durationTag}
+                            </span>
+                          </div>
+                        </div>
+
+                        <h3 className="mt-4 text-xl font-bold tracking-tight text-text-primary sm:text-2xl">
+                          {stage.title}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">
+                          {stage.description}
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {stage.receives.map((item) => (
+                            <span
+                              key={item}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle/80 bg-bg-secondary/75 px-3 py-1 text-xs text-text-secondary"
+                            >
+                              <Check className="h-3 w-3 text-brand-accessible" aria-hidden="true" />
+                              <span>{item}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </Container>
       </section>

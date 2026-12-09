@@ -167,10 +167,10 @@ export default function Services() {
       {/* 6 Services – one per row, alternating layout */}
 <section className="relative py-14 sm:py-20">
   <div
-    className="pointer-events-none absolute inset-x-0 top-24 mx-auto h-[520px] max-w-5xl rounded-full opacity-15 blur-3xl"
+    className="pointer-events-none absolute inset-x-0 top-24 mx-auto h-[520px] max-w-5xl rounded-full opacity-25"
     style={{
       background:
-        'radial-gradient(circle, rgba(9, 202, 219, 0.3) 0%, rgba(9, 202, 219, 0) 70%)',
+        'radial-gradient(circle, rgba(9, 202, 219, 0.22) 0%, rgba(9, 202, 219, 0) 68%)',
     }}
     aria-hidden="true"
   />
@@ -183,14 +183,14 @@ export default function Services() {
         const CardIcon = SERVICE_NAV_ICONS[service.iconName] || Globe;
 
         return (
-          <Reveal key={service.id} delay={index * 0.05}>
+          <Reveal key={service.id} y={16}>
             <article
               id={service.id}
               aria-labelledby={`heading-${service.id}`}
-              className={`group relative overflow-hidden rounded-[2rem] border bg-bg-card/80 p-6 shadow-sm ring-1 ring-inset ring-white/10 backdrop-blur-xl transition-all duration-300 sm:p-8 lg:p-10 ${
+              className={`group relative overflow-hidden rounded-[2rem] border bg-bg-card/95 p-6 shadow-sm ring-1 ring-inset ring-white/10 transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform sm:p-8 lg:p-10 ${
                 isExpanded
-                  ? 'border-brand-primary shadow-[0_16px_40px_-12px_rgba(9,202,219,0.3)]'
-                  : 'border-border-cyan/40 hover:-translate-y-1 hover:border-brand-primary/70 hover:shadow-[0_16px_40px_-12px_rgba(9,202,219,0.25)]'
+                  ? 'border-brand-primary shadow-[0_16px_40px_-12px_rgba(9,202,219,0.28)]'
+                  : 'border-border-cyan/40 hover:-translate-y-1 hover:border-brand-primary/70 hover:shadow-[0_16px_40px_-12px_rgba(9,202,219,0.22)]'
               }`}
             >
               {/* Left/right accent bar */}
@@ -217,15 +217,15 @@ export default function Services() {
                 }`}
               />
 
-              {/* Corner glow */}
+              {/* Corner glow (pure radial gradient, no blur filter) */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute -top-16 h-56 w-56 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-40 ${
+                className={`pointer-events-none absolute -top-16 h-56 w-56 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-55 ${
                   isEven ? '-right-16' : '-left-16'
                 }`}
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(9, 202, 219, 0.5) 0%, rgba(9, 202, 219, 0) 70%)',
+                    'radial-gradient(circle, rgba(9, 202, 219, 0.28) 0%, rgba(9, 202, 219, 0) 68%)',
                 }}
               />
 
@@ -305,11 +305,7 @@ export default function Services() {
                   className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
                 >
                   <div className="relative mx-auto w-full max-w-sm">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-6 rounded-full bg-brand-primary/20 blur-3xl transition-opacity duration-300 group-hover:bg-brand-primary/30"
-                    />
-                    <div className="relative rounded-3xl border border-border-cyan/30 bg-gradient-to-br from-brand-primary/[0.1] via-bg-elevated/40 to-brand-bright/[0.06] p-4 shadow-inner transition-transform duration-500 group-hover:scale-[1.04] group-hover:-rotate-1">
+                    <div className="relative rounded-3xl border border-border-cyan/30 bg-gradient-to-br from-brand-primary/[0.1] via-bg-elevated/40 to-brand-bright/[0.06] p-4 shadow-inner transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.03] group-hover:-rotate-1">
                       <Service3DIllustration type={service.illustrationType} />
                     </div>
                   </div>
@@ -421,7 +417,7 @@ export default function Services() {
               {ENGAGEMENT_MODELS.map(({ title, description, icon: Icon }) => (
                 <div
                   key={title}
-                  className="h-full rounded-2xl border border-border-cyan/40 bg-bg-card/75 p-6 shadow-sm backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-border-cyan hover:shadow-md"
+                  className="h-full rounded-2xl border border-border-cyan/40 bg-bg-card/90 p-6 shadow-sm backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-cyan hover:shadow-md"
                 >
                   <div className="flex items-start gap-4">
                     <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-cyan/50 bg-gradient-to-br from-brand-primary/20 to-brand-bright/10 text-brand-accessible shadow-sm">
@@ -439,7 +435,7 @@ export default function Services() {
             </div>
 
             {/* Bottom Frosted-Glass Gradient Banner */}
-            <div className="relative mt-10 overflow-hidden rounded-3xl border border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 via-bg-card/85 to-brand-bright/20 p-7 shadow-sm backdrop-blur-xl sm:p-9">
+            <div className="relative mt-10 overflow-hidden rounded-3xl border border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 via-bg-card/90 to-brand-bright/20 p-7 shadow-sm backdrop-blur-md sm:p-9">
               <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
                 <div>
                   <h2 className="text-xl font-bold text-text-primary sm:text-2xl">

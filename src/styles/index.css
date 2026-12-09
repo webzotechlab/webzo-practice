@@ -129,6 +129,26 @@
   background-size: 48px 48px;
 }
 
+@keyframes float-gpu {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-gpu {
+  animation: float-gpu 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-gpu-slow {
+  animation: float-gpu 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
