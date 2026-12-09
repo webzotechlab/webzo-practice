@@ -179,14 +179,14 @@ export default function Services() {
             {services.map((service, index) => {
               const isExpanded = expandedId === service.id;
               return (
-                <Reveal key={service.id} delay={index * 0.05}>
+                <Reveal key={service.id} delay={index * 0.05} className="h-full">
                   <article
                     id={service.id}
                     aria-labelledby={`heading-${service.id}`}
-                    className={`group relative overflow-hidden rounded-3xl border bg-bg-card/75 p-6 shadow-card-elevated backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+                    className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border bg-bg-card/75 p-6 shadow-sm backdrop-blur-xl transition-all duration-300 sm:p-7 ${
                       isExpanded
-                        ? 'border-brand-primary shadow-cyan-glow'
-                        : 'border-border-cyan/40 hover:-translate-y-1 hover:border-border-cyan hover:shadow-cyan-glow'
+                        ? 'border-brand-primary shadow-md'
+                        : 'border-border-cyan/40 hover:-translate-y-1 hover:border-border-cyan hover:shadow-md'
                     }`}
                   >
                     {/* Subtle frosted gradient sheen */}
@@ -195,32 +195,34 @@ export default function Services() {
                       className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-primary/[0.07] via-transparent to-brand-bright/[0.04]"
                     />
 
-                    <div className="relative z-10 grid items-center gap-6 sm:grid-cols-12">
-                      <div className="sm:col-span-7">
-                        <p className="font-mono text-2xl font-bold tracking-tight text-text-muted/70">
-                          <CountUp end={index + 1} duration={800} delay={100 + index * 70} padZero />
-                        </p>
+                    <div className="relative z-10 grid flex-1 items-center gap-6 sm:grid-cols-12">
+                      <div className="flex h-full flex-col justify-between sm:col-span-7">
+                        <div>
+                          <p className="font-mono text-2xl font-bold tracking-tight text-text-muted/70">
+                            <CountUp end={index + 1} duration={800} delay={100 + index * 70} padZero />
+                          </p>
 
-                        <h2
-                          id={`heading-${service.id}`}
-                          className="mt-2 text-xl font-bold tracking-tight text-text-primary sm:text-2xl"
-                        >
-                          {service.title}
-                        </h2>
+                          <h2
+                            id={`heading-${service.id}`}
+                            className="mt-2 text-xl font-bold tracking-tight text-text-primary sm:text-2xl"
+                          >
+                            {service.title}
+                          </h2>
 
-                        <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                          {service.shortDescription}
-                        </p>
+                          <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                            {service.shortDescription}
+                          </p>
 
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {service.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-full border border-border-subtle bg-bg-elevated/80 px-2.5 py-0.5 font-mono text-[11px] text-text-secondary"
-                            >
-                              {tech}
-                            </span>
-                          ))}
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {service.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-full border border-border-subtle bg-bg-elevated/80 px-2.5 py-0.5 font-mono text-[11px] text-text-secondary"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
                         </div>
 
                         <div className="mt-5">
@@ -351,7 +353,7 @@ export default function Services() {
               {ENGAGEMENT_MODELS.map(({ title, description, icon: Icon }) => (
                 <div
                   key={title}
-                  className="rounded-2xl border border-border-cyan/40 bg-bg-card/75 p-6 shadow-card-elevated backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-border-cyan"
+                  className="h-full rounded-2xl border border-border-cyan/40 bg-bg-card/75 p-6 shadow-sm backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-border-cyan hover:shadow-md"
                 >
                   <div className="flex items-start gap-4">
                     <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-cyan/50 bg-gradient-to-br from-brand-primary/20 to-brand-bright/10 text-brand-accessible shadow-sm">
@@ -369,7 +371,7 @@ export default function Services() {
             </div>
 
             {/* Bottom Frosted-Glass Gradient Banner */}
-            <div className="relative mt-10 overflow-hidden rounded-3xl border border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 via-bg-card/85 to-brand-bright/20 p-7 shadow-card-elevated backdrop-blur-xl sm:p-9">
+            <div className="relative mt-10 overflow-hidden rounded-3xl border border-border-cyan/60 bg-gradient-to-r from-brand-primary/15 via-bg-card/85 to-brand-bright/20 p-7 shadow-sm backdrop-blur-xl sm:p-9">
               <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
                 <div>
                   <h2 className="text-xl font-bold text-text-primary sm:text-2xl">

@@ -7,13 +7,13 @@ function FloatingOrbs({ prefersReducedMotion }) {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
         transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute left-3 top-4 h-3 w-3 rounded-full bg-gradient-to-br from-brand-bright to-brand-dark shadow-[0_4px_12px_rgba(9,202,219,0.5)]"
+        className="pointer-events-none absolute left-3 top-4 h-3 w-3 rounded-full bg-gradient-to-br from-brand-bright to-brand-dark shadow-[0_2px_6px_rgba(9,202,219,0.28)]"
       />
       <motion.span
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
         transition={{ duration: 4.1, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-        className="pointer-events-none absolute bottom-5 right-3 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-brand-soft to-brand-primary opacity-80 shadow-[0_4px_10px_rgba(50,229,242,0.45)]"
+        className="pointer-events-none absolute bottom-5 right-3 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-brand-soft to-brand-primary opacity-80 shadow-[0_2px_6px_rgba(50,229,242,0.24)]"
       />
     </>
   );
@@ -30,7 +30,7 @@ export function Service3DIllustration({ type }) {
       {/* Soft radial cyan glow behind 3D object */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-full opacity-45 blur-2xl"
+        className="pointer-events-none absolute inset-4 rounded-full opacity-25 blur-2xl"
         style={{
           background:
             'radial-gradient(circle, rgba(9, 202, 219, 0.32) 0%, rgba(9, 202, 219, 0) 70%)',
@@ -45,7 +45,7 @@ export function Service3DIllustration({ type }) {
         className="relative z-10 h-full w-full max-w-[200px]"
       >
         {type === 'web' && (
-          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_14px_20px_rgba(8,127,140,0.22)]" aria-hidden="true">
+          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
             <defs>
               <linearGradient id="laptop-screen" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#0f2537" />
@@ -95,7 +95,7 @@ export function Service3DIllustration({ type }) {
         )}
 
         {type === 'mobile' && (
-          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_14px_20px_rgba(8,127,140,0.22)]" aria-hidden="true">
+          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
             <defs>
               <linearGradient id="phone-body-1" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#1e293b" />
@@ -133,7 +133,7 @@ export function Service3DIllustration({ type }) {
         )}
 
         {type === 'ai' && (
-          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_14px_20px_rgba(8,127,140,0.22)]" aria-hidden="true">
+          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
             <defs>
               <linearGradient id="robot-shell" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#ffffff" />
@@ -177,7 +177,7 @@ export function Service3DIllustration({ type }) {
         )}
 
         {type === 'cloud' && (
-          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_14px_20px_rgba(8,127,140,0.22)]" aria-hidden="true">
+          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
             <defs>
               <linearGradient id="cloud-3d" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#75f0f5" />
@@ -211,7 +211,7 @@ export function Service3DIllustration({ type }) {
         )}
 
         {type === 'design' && (
-          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_14px_20px_rgba(8,127,140,0.22)]" aria-hidden="true">
+          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
             <defs>
               <linearGradient id="canvas-3d" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#ffffff" />
@@ -244,7 +244,7 @@ export function Service3DIllustration({ type }) {
         )}
 
         {type === 'security' && (
-          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_14px_20px_rgba(8,127,140,0.22)]" aria-hidden="true">
+          <svg viewBox="0 0 220 190" className="h-full w-full drop-shadow-[0_6px_10px_rgba(8,127,140,0.10)]" aria-hidden="true">
             <defs>
               <linearGradient id="shield-3d" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#75f0f5" />
