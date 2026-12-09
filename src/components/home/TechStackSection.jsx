@@ -11,76 +11,79 @@ function TechTile({ item, isDuplicate = false }) {
   const tooltipId = isDuplicate ? undefined : `tooltip-${slug}`;
 
   return (
-    <div
-      className="group/tile relative shrink-0"
-      aria-hidden={isDuplicate ? 'true' : undefined}
-    >
-      {/* Ambient outer halo glow on hover */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-1.5 rounded-3xl opacity-0 blur-lg transition-all duration-300 group-hover/tile:-translate-y-1 group-hover/tile:opacity-85 group-focus-within/tile:-translate-y-1 group-focus-within/tile:opacity-85"
-        style={{
-          background: `radial-gradient(circle at center, ${brandColor}55, transparent 72%)`,
-        }}
-      />
-
-      <button
-        type="button"
-        tabIndex={isDuplicate ? -1 : undefined}
-        aria-describedby={tooltipId}
-        className="relative flex min-h-[76px] items-center gap-4 rounded-2xl border border-border-subtle/80 bg-bg-card/80 px-7 py-4 text-left backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-transparent hover:bg-bg-elevated focus-visible:-translate-y-1 focus-visible:border-transparent focus-visible:bg-bg-elevated"
+    <>
+      <div
+        className="group/tile relative shrink-0"
+        aria-hidden={isDuplicate ? 'true' : undefined}
       >
-        {/* Multi-layered luminous brand glow + glowing rim on hover */}
+        {/* Ambient outer halo glow on hover */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100"
+         className="pointer-events-none absolute -inset-1 rounded-2xl opacity-0 blur-lg transition-all duration-300 group-hover/tile:-translate-y-1 group-hover/tile:opacity-85 group-focus-within/tile:-translate-y-1 group-focus-within/tile:opacity-85"
           style={{
-            boxShadow: `0 0 28px 0px ${brandColor}66, 0 10px 34px -4px ${brandColor}4d, inset 0 0 18px -4px ${brandColor}33, inset 0 0 0 1.5px ${brandColor}99`,
+            background: `radial-gradient(circle at center, ${brandColor}55, transparent 72%)`,
           }}
         />
 
-        {/* Brand logo with soft radial spotlight on hover */}
-        <span className="relative flex h-11 w-11 shrink-0 items-center justify-center transition-all duration-300 grayscale opacity-65 group-hover/tile:scale-110 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-within/tile:scale-110 group-focus-within/tile:grayscale-0 group-focus-within/tile:opacity-100">
+        <button
+          type="button"
+          tabIndex={isDuplicate ? -1 : undefined}
+          aria-describedby={tooltipId}
+          className="relative flex min-h-[52px] items-center gap-2.5 rounded-xl border border-border-subtle/80 bg-bg-card/80 px-4 py-2 text-left backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-transparent hover:bg-bg-elevated focus-visible:-translate-y-1 focus-visible:border-transparent focus-visible:bg-bg-elevated"
+        >
+          {/* Multi-layered luminous brand glow + glowing rim on hover */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full opacity-0 blur-md transition-opacity duration-300 group-hover/tile:opacity-90 group-focus-within/tile:opacity-90"
-            style={{ backgroundColor: `${brandColor}40` }}
+            className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100"
+            style={{
+              boxShadow: `0 0 28px 0px ${brandColor}66, 0 10px 34px -4px ${brandColor}4d, inset 0 0 18px -4px ${brandColor}33, inset 0 0 0 1.5px ${brandColor}99`,
+            }}
           />
-          <TechLogo name={item.name} className="relative h-10 w-10" />
-        </span>
 
-        {/* Tech name */}
-        <span className="relative whitespace-nowrap text-base font-semibold tracking-tight text-text-secondary transition-colors duration-300 group-hover/tile:text-text-primary group-focus-within/tile:text-text-primary sm:text-lg">
-          {item.name}
-        </span>
-      </button>
-
-      {/* Floating dark pill tooltip (matches reference aesthetic) */}
-      <div
-        id={tooltipId}
-        role={isDuplicate ? undefined : 'tooltip'}
-        className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-3 w-max max-w-[240px] -translate-x-1/2 translate-y-1 rounded-xl border border-white/10 bg-[#111419] px-3.5 py-2 text-xs text-[#f5f8fa] opacity-0 shadow-xl transition-all duration-200 ease-out group-hover/tile:visible group-hover/tile:translate-y-0 group-hover/tile:opacity-100 group-focus-within/tile:visible group-focus-within/tile:translate-y-0 group-focus-within/tile:opacity-100"
-      >
-        <div className="flex items-center gap-2 font-semibold">
-          <span
-            className="h-2 w-2 shrink-0 rounded-full"
-            style={{ backgroundColor: brandColor }}
-          />
-          <span>{item.name}</span>
-          <span className="ml-auto font-mono text-[10px] font-normal uppercase tracking-wider text-[#a6b2bd]">
-            {item.category}
+          {/* Brand logo with soft radial spotlight on hover */}
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center transition-all duration-300 grayscale opacity-65 group-hover/tile:scale-110 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-within/tile:scale-110 group-focus-within/tile:grayscale-0 group-focus-within/tile:opacity-100">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full opacity-0 blur-md transition-opacity duration-300 group-hover/tile:opacity-90 group-focus-within/tile:opacity-90"
+              style={{ backgroundColor: `${brandColor}40` }}
+            />
+            <TechLogo name={item.name} className="relative h-10 w-10" />
           </span>
+
+          {/* Tech name */}
+          <span className="relative whitespace-nowrap text-sm font-semibold tracking-tight text-text-secondary transition-colors duration-300 group-hover/tile:text-text-primary group-focus-within/tile:text-text-primary">
+            {item.name}
+          </span>
+        </button>
+
+        {/* Floating dark pill tooltip (matches reference aesthetic) */}
+        <div
+          id={tooltipId}
+          role={isDuplicate ? undefined : 'tooltip'}
+          className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-3 w-max max-w-[240px] -translate-x-1/2 translate-y-1 rounded-xl border border-white/10 bg-[#111419] px-3.5 py-2 text-xs text-[#f5f8fa] opacity-0 shadow-xl transition-all duration-200 ease-out group-hover/tile:visible group-hover/tile:translate-y-0 group-hover/tile:opacity-100 group-focus-within/tile:visible group-focus-within/tile:translate-y-0 group-focus-within/tile:opacity-100"
+        >
+          <div className="flex items-center gap-2 font-semibold">
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: brandColor }}
+            />
+            <span>{item.name}</span>
+            <span className="ml-auto font-mono text-[10px] font-normal uppercase tracking-wider text-[#a6b2bd]">
+              {item.category}
+            </span>
+          </div>
+          <p className="mt-1 text-[11px] leading-snug text-[#a6b2bd]">
+            {item.tooltip}
+          </p>
+          {/* Caret arrow */}
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-[#111419]"
+          />
         </div>
-        <p className="mt-1 text-[11px] leading-snug text-[#a6b2bd]">
-          {item.tooltip}
-        </p>
-        {/* Caret arrow */}
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-[#111419]"
-        />
       </div>
-    </div>
+    </>
+
   );
 }
 
@@ -147,11 +150,10 @@ export function TechStackSection() {
                 type="button"
                 aria-pressed={isPressed}
                 onClick={() => setSelectedCategory(category)}
-                className={`relative min-h-[40px] rounded-xl px-4 py-1.5 text-sm font-medium transition-colors ${
-                  isPressed
+                className={`relative min-h-[40px] rounded-xl px-4 py-1.5 text-sm font-medium transition-colors ${isPressed
                     ? 'text-brand-accessible'
                     : 'text-text-secondary hover:text-text-primary'
-                }`}
+                  }`}
               >
                 {isPressed && !prefersReducedMotion && (
                   <motion.span

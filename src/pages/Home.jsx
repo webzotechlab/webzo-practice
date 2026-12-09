@@ -7,6 +7,7 @@ import { HowWeWorkSection } from '../components/home/HowWeWorkSection';
 import { ProcessStepsSection } from '../components/home/ProcessStepsSection';
 import { Container } from '../components/ui/Container';
 import { ProjectCardSkeleton } from '../components/ui/Skeletons';
+import { StatsStripSection } from '../components/home/StatsStripSection';
 
 const ConceptProjectsSection = lazy(() =>
   import('../components/home/ConceptProjectsSection').then((m) => ({
@@ -44,6 +45,7 @@ function ProjectsFallback() {
 }
 
 export default function Home() {
+  
   return (
     <PageTransition>
       <Seo
@@ -52,6 +54,7 @@ export default function Home() {
       />
 
       <HeroSection />
+      <StatsStripSection/>
       <WhatWeDoSection />
       <HowWeWorkSection />
       <ProcessStepsSection />

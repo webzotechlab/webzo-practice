@@ -46,9 +46,42 @@ const QUICK_HELP_LINKS = [
 
 export function HelpWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showTeaser, setShowTeaser] = useState(false);
   const showBackToTop = useSelector(selectShowBackToTop);
   const location = useLocation();
   const containerRef = useRef(null);
+
+  // Show proactive popup teaser shortly after mount unless dismissed this session
+  useEffect(() => {
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem('webzo_help_teaser_dismissed') === '1';
+    } catch {
+      dismissed = false;
+    }
+    if (dismissed) return undefined;
+
+    const timer = window.setTimeout(() => {
+      setShowTeaser(true);
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const dismissTeaser = (event) => {
+    event.stopPropagation();
+    setShowTeaser(false);
+    try {
+      sessionStorage.setItem('webzo_help_teaser_dismissed', '1');
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  };
+
+  const openFromTeaser = () => {
+    setShowTeaser(false);
+    setIsOpen(true);
+  };
 
   // Close panel on route change
   useEffect(() => {
@@ -100,20 +133,25 @@ export function HelpWidget() {
             className="w-[calc(100vw-2.5rem)] max-w-xs overflow-hidden rounded-2xl border border-border-cyan bg-bg-card/95 shadow-card-elevated backdrop-blur-md sm:max-w-sm"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-border-subtle bg-bg-secondary/80 px-4 py-3.5">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2 w-2 rounded-full bg-status-success"
-                    aria-hidden="true"
-                  />
-                  <h2 className="text-sm font-semibold text-text-primary">
-                    May I help you?
-                  </h2>
+            <div className="flex items-start justify-between gap-3 border-b border-border-subtle bg-gradient-to-r from-brand-primary/15 via-brand-bright/10 to-bg-secondary/80 px-4 py-3.5">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-primary/20 text-brand-accessible ring-1 ring-border-cyan">
+                  <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-success opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-status-success" />
+                    </span>
+                    <h2 className="text-sm font-semibold text-text-primary">
+                      May I help you?
+                    </h2>
+                  </div>
+                  <p className="mt-0.5 text-xs text-text-secondary">
+                    {siteConfig.replyTimeText}
+                  </p>
                 </div>
-                <p className="mt-0.5 text-xs text-text-secondary">
-                  {siteConfig.replyTimeText}
-                </p>
               </div>
               <button
                 type="button"
@@ -192,6 +230,52 @@ export function HelpWidget() {
         )}
       </AnimatePresence>
 
+      {/* Proactive popup teaser bubble */}
+      <AnimatePresence>
+        {!isOpen && showTeaser && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+            className="relative max-w-[260px] rounded-2xl border border-border-cyan bg-bg-card/95 p-3 pr-8 shadow-[0_10px_30px_-6px_rgba(9,202,219,0.28)] backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={openFromTeaser}
+              className="block w-full text-left focus:outline-none"
+            >
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-success opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-status-success" />
+                </span>
+                <span className="text-xs font-semibold text-text-primary">
+                  Hi there! May I help you?
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] leading-snug text-text-secondary">
+                Explore services, check our process, or start your project.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={dismissTeaser}
+              aria-label="Dismiss help prompt"
+              className="absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-bg-elevated hover:text-text-primary"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-border-cyan bg-bg-card/95"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Utility buttons stack */}
       <div className="flex items-center gap-2.5">
         {siteConfig.whatsappNumber && (
@@ -217,28 +301,36 @@ export function HelpWidget() {
           </button>
         )}
 
-        <div className="group relative flex items-center">
-          {!isOpen && (
-            <span
-              role="tooltip"
-              className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg border border-border-cyan bg-bg-card/95 px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 shadow-card-elevated backdrop-blur-md transition-all duration-200 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
-            >
-              May I help you?
-            </span>
-          )}
-
+        <div className="relative flex items-center">
           <button
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
+            onClick={() => {
+              setShowTeaser(false);
+              setIsOpen((prev) => !prev);
+            }}
             aria-expanded={isOpen}
             aria-controls="may-i-help-you-panel"
             aria-label={isOpen ? 'Close May I help you menu' : 'May I help you?'}
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-brand-primary to-brand-bright text-[#111419] shadow-cyan-glow transition-all duration-200 hover:-translate-y-0.5 focus-visible:shadow-cyan-focus"
+            className={`relative inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-brand-primary to-brand-bright text-[#111419] shadow-cyan-glow ring-2 ring-brand-bright/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_0_rgba(9,202,219,0.55)] focus-visible:shadow-cyan-focus ${
+              isOpen
+                ? 'w-12 px-0'
+                : 'animate-pulse-soft gap-2 px-4 text-sm font-semibold'
+            }`}
           >
             {isOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <HelpCircle className="h-5 w-5" aria-hidden="true" />
+              <>
+                <HelpCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="whitespace-nowrap">May I help you?</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-0.5 -top-0.5 flex h-3 w-3"
+                >
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-success opacity-75" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-bg-main bg-status-success" />
+                </span>
+              </>
             )}
           </button>
         </div>
