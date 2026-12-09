@@ -2,7 +2,6 @@ import { forwardRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Moon, Phone, Sun } from 'lucide-react';
-import { siteConfig } from '../../data/siteConfig';
 import { selectThemeMode, toggleTheme } from '../../features/theme/themeSlice';
 import { openOverlay, selectIsOverlayOpen } from '../../features/navigation/navigationSlice';
 import { selectIsHeaderScrolled } from '../../features/ui/uiSlice';
@@ -70,27 +69,6 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
 
         {/* Right: Phone pill (if set), Theme toggle, Start a Project pill, Mobile menu */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {siteConfig.phone ? (
-            <a
-              href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
-              className="hidden min-h-[44px] items-center gap-2 rounded-full border border-border-subtle bg-bg-card/90 px-4 py-2 text-sm font-medium text-text-primary shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border-cyan lg:inline-flex"
-            >
-              <Phone className="h-3.5 w-3.5 text-brand-accessible" aria-hidden="true" />
-              <span>{siteConfig.phone}</span>
-            </a>
-          ) : (
-            <div
-              className="hidden items-center gap-2 rounded-full border border-border-subtle bg-bg-card/90 px-3.5 py-2 text-xs font-medium text-text-secondary lg:inline-flex"
-              aria-label={siteConfig.replyTimeText}
-            >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-status-success" />
-              </span>
-              <span>{siteConfig.replyTimeText}</span>
-            </div>
-          )}
-
           <button
             type="button"
             onClick={() => dispatch(toggleTheme())}

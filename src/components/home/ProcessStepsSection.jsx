@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -27,7 +28,7 @@ const DESKTOP_NODES = [
   },
   {
     iconPos: 'left-[36.42%] top-[56.87%]',
-    textPos: 'left-[26.5%] top-[4%] w-[23%]',
+    textPos: 'left-[26.5%] top-[33%] w-[23%]',
     watermarkPos: '-top-3 right-0',
   },
   {
@@ -37,7 +38,7 @@ const DESKTOP_NODES = [
   },
   {
     iconPos: 'left-[85.59%] top-[85.71%]',
-    textPos: 'left-[74.5%] top-[14%] w-[23%]',
+    textPos: 'left-[76.5%] top-[50%] w-[23%]',
     watermarkPos: '-top-3 right-0',
   },
 ];
@@ -46,6 +47,7 @@ export function ProcessStepsSection() {
   const waveRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
   const [hoveredIdx, setHoveredIdx] = useState(null);
+  const [expandedMobileIdx, setExpandedMobileIdx] = useState(null);
 
   const { scrollYProgress } = useScroll({
     target: waveRef,
@@ -182,7 +184,12 @@ export function ProcessStepsSection() {
                   delay: prefersReducedMotion ? 0 : idx * 0.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`absolute z-10 ${node.textPos}`}
+                tabIndex={0}
+                onFocus={() => setHoveredIdx(idx)}
+                onBlur={() => setHoveredIdx(null)}
+                className={`absolute cursor-pointer rounded-2xl p-3 transition-colors duration-300 focus:outline-none ${
+                  node.textPos
+                } ${isHovered ? 'z-30' : 'z-10'}`}
               >
                 <span
                   aria-hidden="true"
@@ -201,18 +208,51 @@ export function ProcessStepsSection() {
                   <p className="mb-1 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-accessible">
                     {item.duration}
                   </p>
-                  <h3 className="text-lg font-bold tracking-tight text-text-primary">
+                  <h3
+                    className={`text-xl font-bold leading-snug tracking-tight transition-colors duration-200 xl:text-2xl ${
+                      isHovered ? 'text-brand-accessible' : 'text-text-primary'
+                    }`}
+                  >
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
-                    {item.description}
-                  </p>
-                  <p className="mt-2 text-[11px] text-text-muted">
-                    <span className="font-semibold text-text-secondary">
-                      Deliverable:{' '}
-                    </span>
-                    {item.deliverable}
-                  </p>
+
+                  <AnimatePresence initial={false}>
+                    {isHovered && (
+                      <motion.div
+                        key="step-details"
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: isEven ? 8 : -8, scale: 0.97 }
+                        }
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, y: isEven ? 8 : -8, scale: 0.97 }
+                        }
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.24,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className={`absolute left-0 right-0 z-30 ${
+                          isEven ? 'bottom-full mb-2' : 'top-full mt-2'
+                        }`}
+                      >
+                        <div className="rounded-xl border border-border-cyan/60 bg-bg-card/95 p-3 shadow-card-elevated backdrop-blur-md">
+                          <p className="text-xs leading-relaxed text-text-secondary">
+                            {item.description}
+                          </p>
+                          <p className="mt-2 border-t border-border-subtle pt-2 text-[11px] text-text-muted">
+                            <span className="font-semibold text-text-secondary">
+                              Deliverable:{' '}
+                            </span>
+                            {item.deliverable}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </motion.div>
             </div>
@@ -225,6 +265,7 @@ export function ProcessStepsSection() {
         {processSteps.map((item, idx) => {
           const Icon = STEP_ICONS[idx % STEP_ICONS.length];
           const isEven = idx % 2 === 1;
+          const isExpanded = expandedMobileIdx === idx;
           return (
             <motion.div
               key={item.step}
@@ -242,11 +283,31 @@ export function ProcessStepsSection() {
                 delay: prefersReducedMotion ? 0 : idx * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-card p-6 shadow-sm"
+              onClick={() =>
+                setExpandedMobileIdx((prev) => (prev === idx ? null : idx))
+              }
+              onMouseEnter={() => setExpandedMobileIdx(idx)}
+              onMouseLeave={() => setExpandedMobileIdx(null)}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isExpanded}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setExpandedMobileIdx((prev) => (prev === idx ? null : idx));
+                }
+              }}
+              className={`relative cursor-pointer overflow-hidden rounded-2xl border bg-bg-card p-6 shadow-sm transition-colors duration-200 ${
+                isExpanded ? 'border-border-cyan shadow-card-elevated' : 'border-border-subtle'
+              }`}
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-2 select-none text-7xl font-black leading-none text-text-primary opacity-[0.07]"
+                className={`pointer-events-none absolute right-4 top-2 select-none text-7xl font-black leading-none transition-all duration-300 ${
+                  isExpanded
+                    ? 'text-brand-primary opacity-20'
+                    : 'text-text-primary opacity-[0.07]'
+                }`}
               >
                 {idx + 1}
               </span>
@@ -256,22 +317,47 @@ export function ProcessStepsSection() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
 
-                <div>
+                <div className="flex-1">
                   <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-brand-accessible">
                     {item.duration}
                   </p>
-                  <h3 className="mt-0.5 text-lg font-bold text-text-primary">
+                  <h3 className="mt-0.5 text-xl font-bold leading-snug text-text-primary">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
-                    {item.description}
-                  </p>
-                  <p className="mt-2.5 text-xs text-text-muted">
-                    <span className="font-semibold text-text-secondary">
-                      Deliverable:{' '}
-                    </span>
-                    {item.deliverable}
-                  </p>
+
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        key="mobile-step-details"
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, height: 0, y: -4 }
+                        }
+                        animate={{ opacity: 1, height: 'auto', y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, height: 0, y: -4 }
+                        }
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.28,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                          {item.description}
+                        </p>
+                        <p className="mt-2.5 text-xs text-text-muted">
+                          <span className="font-semibold text-text-secondary">
+                            Deliverable:{' '}
+                          </span>
+                          {item.deliverable}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
             </motion.div>
