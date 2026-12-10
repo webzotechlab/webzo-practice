@@ -1,20 +1,46 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  ChevronsDown,
+  ChevronsUp,
+  Home,
+} from 'lucide-react';
 import { projectCategories, projects } from '../data/projects';
 import { Seo } from '../components/common/Seo';
 import { PageTransition } from '../components/animations/PageTransition';
 import { Container } from '../components/ui/Container';
 import { Section } from '../components/ui/Section';
-import { ProjectCard } from '../components/common/ProjectCard';
+import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import { MistyLakeBackdrop } from '../components/process/ProcessVisuals';
+import { InteractiveLogoParticles } from '../components/home/InteractiveLogoParticles';
 
 export default function Work() {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activeId, setActiveId] = useState(projects[0]?.id);
+  const prefersReducedMotion = useReducedMotion();
 
   const filtered = useMemo(() => {
     if (selectedCategory === 'All') return projects;
     return projects.filter((p) => p.category === selectedCategory);
   }, [selectedCategory]);
+
+  const activeProject = useMemo(() => {
+    return filtered.find((p) => p.id === activeId) ?? filtered[0] ?? projects[0];
+  }, [filtered, activeId]);
+
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+    const nextList =
+      category === 'All' ? projects : projects.filter((p) => p.category === category);
+    if (nextList.length > 0 && !nextList.some((p) => p.id === activeId)) {
+      setActiveId(nextList[0].id);
+    }
+  };
 
   return (
     <PageTransition>
@@ -24,22 +50,102 @@ export default function Work() {
         description="Explore our concept project architectures across E-commerce, SaaS, and AI automation."
       />
 
-      <section className="border-b border-border-subtle bg-bg-secondary py-16 sm:py-24">
-        <Container>
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-brand-accessible">
-            Work &amp; Concepts
-          </p>
-          <h1 className="mt-3 max-w-3xl text-display-lg font-extrabold text-text-primary">
-            Concept architectures engineered for real-world constraints.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">
-            Each concept project below outlines a common technical bottleneck, our engineering approach, and measurable performance targets.
-          </p>
+      {/* Hero: Misty lake backdrop + tech grid + Webzo crystal particle logo */}
+      <section className="relative overflow-hidden border-b border-border-subtle pb-16 pt-10 sm:pb-20 sm:pt-14">
+        <div
+          className="pointer-events-none absolute inset-0 bg-tech-grid opacity-75"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -top-28 left-1/3 h-[420px] w-[680px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(9, 202, 219, 0.35) 0%, rgba(9, 202, 219, 0) 70%)',
+          }}
+          aria-hidden="true"
+        />
+        <MistyLakeBackdrop />
+
+        <Container className="relative z-10">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-text-muted">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-accessible"
+            >
+              <Home className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Home</span>
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="font-medium text-text-primary">Work</span>
+          </nav>
+
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
+                Concept Work.
+                <span className="block text-gradient-cyan">Real Impact.</span>
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+                We are a new studio, so we show our engineering thinking instead of borrowed logos. Explore how we turn slow, manual workflows into fast, scalable systems.
+              </p>
+
+              {/* Quick concept project pills */}
+              <div className="mt-7 flex flex-wrap gap-2">
+                {projects.map((project, idx) => {
+                  const isActive = project.id === activeProject.id;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory('All');
+                        setActiveId(project.id);
+                        const el = document.getElementById('work-showcase');
+                        if (el) {
+                          el.scrollIntoView({
+                            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                            block: 'center',
+                          });
+                        }
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 ${
+                        isActive
+                          ? 'border-brand-primary bg-brand-primary/15 text-brand-accessible shadow-sm'
+                          : 'border-border-cyan/50 bg-bg-card/75 text-text-secondary shadow-sm hover:border-brand-primary hover:text-brand-accessible'
+                      }`}
+                    >
+                      <span className="font-mono text-[11px] font-bold text-brand-accessible">
+                        0{idx + 1}
+                      </span>
+                      <span>{project.category}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-card/80 px-3.5 py-1.5 text-xs text-text-muted backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-brand-primary" aria-hidden="true" />
+                <span>These are concepts, not past client work. Figures are design targets.</span>
+              </div>
+            </div>
+
+            {/* Webzo crystal particle logo */}
+            <div className="flex items-center justify-center lg:col-span-5">
+              <InteractiveLogoParticles />
+            </div>
+          </div>
         </Container>
       </section>
 
-      <Section>
-        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+      {/* Split-panel Interactive Showcase */}
+      <Section id="work-showcase">
+        {/* Category Filter */}
+        <div
+          className="mb-10 flex flex-wrap items-center justify-center gap-2"
+          role="group"
+          aria-label="Filter projects by category"
+        >
           {projectCategories.map((category) => {
             const isPressed = selectedCategory === category;
             return (
@@ -47,8 +153,8 @@ export default function Work() {
                 key={category}
                 type="button"
                 aria-pressed={isPressed}
-                onClick={() => setSelectedCategory(category)}
-                className={`min-h-[44px] rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                onClick={() => handleCategoryChange(category)}
+                className={`min-h-[40px] rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors ${
                   isPressed
                     ? 'border-border-cyan bg-brand-primary/15 text-brand-accessible'
                     : 'border-border-subtle bg-bg-card text-text-secondary hover:border-border-cyan hover:text-text-primary'
@@ -60,22 +166,179 @@ export default function Work() {
           })}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
+        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Vertical Selector List + Quote */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div
+              role="tablist"
+              aria-label="Concept projects"
+              aria-orientation="vertical"
+              className="border-l border-border-subtle"
+            >
+              {filtered.map((project) => {
+                const isActive = project.id === activeProject.id;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveId(project.id)}
+                    className={`group relative -ml-px flex w-full flex-col items-start border-l-2 py-3.5 pl-5 pr-3 text-left transition-all ${
+                      isActive
+                        ? 'border-brand-primary text-text-primary'
+                        : 'border-transparent text-text-muted hover:border-border-cyan hover:text-text-secondary'
+                    }`}
+                  >
+                    <span
+                      className={`text-base sm:text-lg transition-colors ${
+                        isActive ? 'font-bold text-text-primary' : 'font-medium'
+                      }`}
+                    >
+                      {project.title}
+                    </span>
+                    <span className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                      {project.category}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Bottom Editorial Quote */}
+            <div className="mt-10 border-t border-border-subtle pt-6 lg:mt-12">
+              <p className="text-sm font-medium leading-relaxed text-text-primary sm:text-base">
+                {activeProject.quote}
+              </p>
+              <p className="mt-2 font-mono text-xs uppercase tracking-wider text-text-muted">
+                {activeProject.category} Architecture Target
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: Metrics + Problem / Solution Showcase Card */}
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                role="tabpanel"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
+                className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-card shadow-card-elevated"
+              >
+                {/* Top Metrics Strip */}
+                <div className="grid grid-cols-1 divide-y divide-border-subtle border-b border-border-subtle bg-bg-elevated/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                  {activeProject.metrics.map((metric) => {
+                    const TrendIcon = metric.trend === 'down' ? ChevronsDown : ChevronsUp;
+                    return (
+                      <div key={metric.label} className="px-6 py-5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-2xl font-bold tracking-tight text-text-primary">
+                            {metric.value}
+                          </span>
+                          <TrendIcon
+                            className="h-4 w-4 text-brand-accessible"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <p className="mt-1 text-xs font-medium text-text-muted">
+                          {metric.label}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Card Body */}
+                <div className="p-6 sm:p-8">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {activeProject.isConcept && (
+                      <Badge variant="concept">Concept Project</Badge>
+                    )}
+                    <Badge>{activeProject.category}</Badge>
+                  </div>
+
+                  <h2 className="mt-3 text-xl font-bold text-text-primary sm:text-2xl">
+                    {activeProject.title}
+                  </h2>
+                  <p className="mt-1.5 text-sm text-text-secondary">
+                    {activeProject.subtitle}
+                  </p>
+
+                  {/* Problem vs Solution Comparison Cards */}
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    {/* Problem Card */}
+                    <div className="flex flex-col justify-between rounded-xl border border-border-subtle bg-bg-secondary p-5">
+                      <div>
+                        <div className="flex items-center gap-2 text-text-primary">
+                          <AlertCircle className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                          <h3 className="text-sm font-bold">Problem</h3>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                          {activeProject.problem}
+                        </p>
+                      </div>
+                      <div className="mt-6">
+                        <span className="inline-block rounded-md border border-border-subtle bg-bg-card px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-text-secondary">
+                          {activeProject.problemTag}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Solution Card (High-contrast slate/navy matching reference) */}
+                    <div className="flex flex-col justify-between rounded-xl border border-brand-primary/30 bg-[#1c2a44] p-5 text-white dark:bg-[#132238]">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-brand-bright" aria-hidden="true" />
+                          <h3 className="text-sm font-bold text-white">Solution</h3>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-200">
+                          {activeProject.approach}
+                        </p>
+                      </div>
+                      <div className="mt-6">
+                        <span className="inline-block rounded-md border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-soft">
+                          {activeProject.solutionTag}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tech Stack Pills */}
+                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-5">
+                    <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                      Stack:
+                    </span>
+                    {activeProject.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-border-subtle bg-bg-secondary px-2.5 py-1 font-mono text-[11px] text-text-secondary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        <div className="mt-14 rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center">
-          <h2 className="text-xl font-bold text-text-primary sm:text-2xl">
-            Want to build something similar?
-          </h2>
-          <p className="mt-2 text-sm text-text-secondary sm:text-base">
-            Share your requirements and we will reply within 2 business hours.
-          </p>
-          <div className="mt-6">
+        {/* Bottom CTA Banner */}
+        <div className="mt-16 rounded-2xl border border-border-subtle bg-bg-secondary p-8 sm:flex sm:items-center sm:justify-between sm:gap-8">
+          <div>
+            <h2 className="text-xl font-bold text-text-primary sm:text-2xl">
+              Become our first featured case study
+            </h2>
+            <p className="mt-1.5 text-sm text-text-secondary sm:text-base">
+              Early clients get our full engineering attention. Share your requirements and we will reply within 2 business hours.
+            </p>
+          </div>
+          <div className="mt-6 shrink-0 sm:mt-0">
             <Button to="/start-project" size="lg">
-              <span>Start a Project</span>
+              <span>Let&apos;s talk</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>

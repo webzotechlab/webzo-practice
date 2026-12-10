@@ -41,22 +41,23 @@ export default function Process() {
   // Default to first FAQ ("How much does a project cost?") open
   const [openFaqId, setOpenFaqId] = useState(processFaqs[0]?.id || 'cost');
   const prefersReducedMotion = useReducedMotion();
-  const timelineRef = useRef(null);
+  const stepsListRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 72%', 'end 68%'],
+    target: stepsListRef,
+    offset: ['start 65%', 'end 78%'],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
+    stiffness: 240,
+    damping: 32,
+    mass: 0.25,
     restDelta: 0.001,
   });
 
-  const logoPathLength = useTransform(smoothProgress, [0, 1], [0.22, 1]);
-  const logoRingRotate = useTransform(smoothProgress, [0, 1], [-25, 110]);
-  const logoDotRotate = useTransform(smoothProgress, [0, 1], [0, 300]);
+  const logoPathLength = useTransform(smoothProgress, [0, 1], [0.25, 1]);
+  const logoRingRotate = useTransform(smoothProgress, [0, 1], [0, 360]);
+  const logoDotRotate = useTransform(smoothProgress, [0, 1], [0, 360]);
 
   const handleSelectStage = (idx) => {
     setActiveIndex(idx);
@@ -157,16 +158,23 @@ export default function Process() {
       {/* 4-Stage Sticky Scroll-Logo + Vertical Timeline */}
       <section
         id="process-stepper"
-        ref={timelineRef}
         className="relative py-16 sm:py-24"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full bg-brand-primary/10 blur-[110px]"
+          className="pointer-events-none absolute right-0 top-16 h-80 w-80 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(9, 202, 219, 0.12) 0%, rgba(9, 202, 219, 0) 70%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-16 left-0 h-80 w-80 rounded-full bg-brand-bright/10 blur-[110px]"
+          className="pointer-events-none absolute bottom-16 left-0 h-80 w-80 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(50, 229, 242, 0.1) 0%, rgba(9, 202, 219, 0) 70%)',
+          }}
         />
 
         <Container className="relative">
@@ -176,64 +184,87 @@ export default function Process() {
               {/* Scroll-Reactive Webzo Logo Ring + Orbiting Dot */}
               <div className="mb-10 flex items-center justify-center lg:justify-start">
                 <div className="relative flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
-                  {/* Soft radial cyan glow */}
+                  {/* Soft radial cyan glow (pure gradient, zero blur filter) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-4 rounded-full opacity-30 blur-3xl"
+                    className="pointer-events-none absolute inset-2 rounded-full"
                     style={{
                       background:
-                        'radial-gradient(circle, rgba(9, 202, 219, 0.4) 0%, rgba(9, 202, 219, 0) 70%)',
+                        'radial-gradient(circle, rgba(9, 202, 219, 0.18) 0%, rgba(9, 202, 219, 0) 68%)',
                     }}
                   />
 
-                  {/* Scroll-driven Webzo Outer Ring */}
-                  <motion.svg
+                  {/* Scroll-driven Webzo Logo: Step 1 start & Step 4 end match Webzo mark */}
+                  <svg
                     viewBox="0 0 240 240"
-                    className="h-full w-full overflow-visible"
-                    style={{ rotate: prefersReducedMotion ? 0 : logoRingRotate }}
+                    className="h-full w-full overflow-visible will-change-transform"
                     aria-hidden="true"
                   >
+                    <defs>
+                      <linearGradient id="process-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#32e5f2" />
+                        <stop offset="100%" stopColor="#087f8c" />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Subtle track ring */}
                     <circle
                       cx="120"
                       cy="120"
-                      r="96"
+                      r="90"
                       fill="none"
                       stroke="var(--border-subtle)"
-                      strokeWidth="2.5"
-                      strokeOpacity="0.65"
+                      strokeWidth="12"
+                      strokeOpacity="0.45"
                     />
-                    <motion.circle
-                      cx="120"
-                      cy="120"
-                      r="96"
-                      fill="none"
-                      stroke="#09cadb"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      style={{
-                        pathLength: prefersReducedMotion ? 1 : logoPathLength,
-                        filter: 'drop-shadow(0 0 10px rgba(9, 202, 219, 0.55))',
-                      }}
-                    />
-                  </motion.svg>
 
-                  {/* Scroll-driven Inner Webzo Dot */}
-                  <motion.div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{ rotate: prefersReducedMotion ? 0 : logoDotRotate }}
-                  >
-                    <span className="absolute left-[29%] top-[29%] h-8 w-8 rounded-full bg-gradient-to-br from-brand-bright to-brand-primary shadow-[0_0_24px_rgba(9,202,219,0.75)]" />
-                  </motion.div>
+                    {/* Outer ring: rotates 0 -> 360 and closes 0.25 -> 1 */}
+                    <motion.g
+                      style={{
+                        originX: '120px',
+                        originY: '120px',
+                        rotate: prefersReducedMotion ? 0 : logoRingRotate,
+                      }}
+                    >
+                      <motion.circle
+                        cx="120"
+                        cy="120"
+                        r="90"
+                        fill="none"
+                        stroke="url(#process-logo-grad)"
+                        strokeWidth="14"
+                        strokeLinecap="round"
+                        style={{
+                          pathLength: prefersReducedMotion ? 1 : logoPathLength,
+                        }}
+                      />
+                    </motion.g>
+
+                    {/* Inner dot: orbits 0 -> 360 back to upper-left Webzo position */}
+                    <motion.g
+                      style={{
+                        originX: '120px',
+                        originY: '120px',
+                        rotate: prefersReducedMotion ? 0 : logoDotRotate,
+                      }}
+                    >
+                      <circle
+                        cx="86.25"
+                        cy="86.25"
+                        r="22"
+                        fill="url(#process-logo-grad)"
+                      />
+                    </motion.g>
+                  </svg>
 
                   {/* Active stage pill in bottom-right of ring */}
-                  <div className="absolute -bottom-1 right-2 rounded-full border border-border-cyan/60 bg-bg-card/90 px-3 py-1 font-mono text-xs font-semibold text-brand-accessible shadow-sm backdrop-blur-md">
+                  <div className="absolute -bottom-1 right-2 rounded-full border border-border-cyan/60 bg-bg-card/95 px-3 py-1 font-mono text-xs font-semibold text-brand-accessible shadow-sm">
                     Stage {processSteps[activeIndex]?.step} / 04
                   </div>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-border-cyan/60 bg-bg-card/80 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-brand-accessible shadow-sm backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border-cyan/60 bg-bg-card/95 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-brand-accessible shadow-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
                 04 • Process
               </span>
@@ -250,6 +281,7 @@ export default function Process() {
 
             {/* Right Column: Vertical 4-Step Spine Timeline */}
             <div
+              ref={stepsListRef}
               role="tablist"
               aria-label="Process stages"
               className="relative pl-8 sm:pl-10 lg:col-span-7"
@@ -260,7 +292,7 @@ export default function Process() {
                 className="pointer-events-none absolute bottom-10 left-3 top-6 w-0.5 overflow-hidden bg-border-subtle sm:left-4"
               >
                 <motion.div
-                  className="h-full w-full origin-top rounded-full bg-gradient-to-b from-brand-bright via-brand-primary to-brand-dark shadow-[0_0_12px_rgba(9,202,219,0.55)]"
+                  className="h-full w-full origin-top rounded-full bg-gradient-to-b from-brand-bright via-brand-primary to-brand-dark will-change-transform"
                   style={{ scaleY: prefersReducedMotion ? 1 : smoothProgress }}
                 />
               </div>
@@ -303,12 +335,12 @@ export default function Process() {
                         )}
                       </span>
 
-                      {/* Frosted-Glass Stage Card */}
+                      {/* Stage Card (lightweight GPU compositing for 60fps scroll) */}
                       <div
-                        className={`relative overflow-hidden rounded-3xl border p-6 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+                        className={`relative overflow-hidden rounded-3xl border p-6 transition-[border-color,background-color,box-shadow] duration-200 sm:p-7 ${
                           isActive
-                            ? 'border-border-cyan/80 bg-bg-card/90 shadow-[0_16px_40px_-14px_rgba(9,202,219,0.24)]'
-                            : 'border-border-subtle/80 bg-bg-card/55 hover:border-border-cyan/50 hover:bg-bg-card/80'
+                            ? 'border-border-cyan/80 bg-bg-card/95 shadow-[0_14px_36px_-14px_rgba(9,202,219,0.22)]'
+                            : 'border-border-subtle/80 bg-bg-card/75 hover:border-border-cyan/50 hover:bg-bg-card/90'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
