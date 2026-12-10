@@ -45,24 +45,14 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `relative inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors lg:px-3.5 ${
+                `inline-flex min-h-[44px] items-center rounded-full border px-3.5 py-2 text-sm font-medium transition-[color,background-color,border-color,box-shadow,backdrop-filter] duration-200 lg:px-4 ${
                   isActive
-                    ? 'text-brand-accessible'
-                    : 'text-text-secondary hover:text-text-primary'
+                    ? 'nav-link-glass text-brand-accessible'
+                    : 'border-transparent text-text-secondary hover:text-text-primary'
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span
-                      className="absolute bottom-1.5 left-3 right-3 h-0.5 rounded-full bg-brand-primary"
-                      aria-hidden="true"
-                    />
-                  )}
-                </>
-              )}
+              {item.label}
             </NavLink>
           ))}
         </nav>

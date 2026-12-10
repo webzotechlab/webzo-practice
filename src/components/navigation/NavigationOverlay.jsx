@@ -173,10 +173,10 @@ export function NavigationOverlay({ triggerRef }) {
                       onClick={handleClose}
                       onKeyDown={(e) => handleLinkKeyDown(e, idx)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`group relative inline-flex min-h-[48px] items-center gap-4 rounded-xl px-3 py-2 text-3xl font-bold tracking-tight transition-colors sm:text-5xl ${
+                      className={`group relative inline-flex min-h-[48px] items-center gap-4 rounded-2xl border px-3 py-2 text-3xl font-bold tracking-tight transition-[color,background-color,border-color,box-shadow] duration-200 sm:text-5xl ${
                         isActive
-                          ? 'text-brand-accessible'
-                          : 'text-text-primary hover:text-brand-accessible'
+                          ? 'nav-link-glass text-brand-accessible'
+                          : 'border-transparent text-text-primary hover:text-brand-accessible'
                       }`}
                     >
                       <span className="font-mono text-sm font-normal text-text-muted">
