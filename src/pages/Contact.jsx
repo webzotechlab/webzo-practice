@@ -253,7 +253,7 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <Reveal delay={0.08}>
               <div className="rounded-2xl border border-border-subtle bg-bg-card p-6 shadow-card-elevated sm:p-8">
-                <ContactForm compact showExtendedFields />
+                <ContactForm compact showExtendedFields showBudgetRange={false} />
               </div>
             </Reveal>
           </div>

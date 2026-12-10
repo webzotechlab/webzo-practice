@@ -40,7 +40,11 @@ function validate(values) {
   return errors;
 }
 
-export function ContactForm({ compact = false, showExtendedFields = false }) {
+export function ContactForm({
+  compact = false,
+  showExtendedFields = false,
+  showBudgetRange = true,
+}) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -88,7 +92,7 @@ export function ContactForm({ compact = false, showExtendedFields = false }) {
       ...(values.phone.trim() ? { phone: values.phone.trim() } : {}),
       ...(values.company.trim() ? { company: values.company.trim() } : {}),
       projectType: values.projectType,
-      budgetRange: values.budgetRange,
+      ...(showBudgetRange ? { budgetRange: values.budgetRange } : {}),
       message: values.message.trim(),
     };
 
@@ -208,7 +212,7 @@ export function ContactForm({ compact = false, showExtendedFields = false }) {
         </div>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={showBudgetRange ? 'grid gap-5 sm:grid-cols-2' : 'grid gap-5'}>
         <div>
           <label htmlFor="contact-project-type" className="block text-sm font-medium text-text-primary">
             Project Type
@@ -229,24 +233,26 @@ export function ContactForm({ compact = false, showExtendedFields = false }) {
           </select>
         </div>
 
-        <div>
-          <label htmlFor="contact-budget" className="block text-sm font-medium text-text-primary">
-            Budget Range
-          </label>
-          <select
-            id="contact-budget"
-            name="budgetRange"
-            value={values.budgetRange}
-            onChange={handleChange}
-            className={`${inputBase} border-border-subtle`}
-          >
-            {BUDGET_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-        </div>
+        {showBudgetRange && (
+          <div>
+            <label htmlFor="contact-budget" className="block text-sm font-medium text-text-primary">
+              Budget Range
+            </label>
+            <select
+              id="contact-budget"
+              name="budgetRange"
+              value={values.budgetRange}
+              onChange={handleChange}
+              className={`${inputBase} border-border-subtle`}
+            >
+              {BUDGET_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       <div>
