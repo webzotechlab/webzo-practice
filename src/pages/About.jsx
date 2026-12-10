@@ -30,10 +30,6 @@ const PRINCIPLES = [
     title: 'Honest estimates',
     description: 'What it really takes, nothing hidden.',
     tag: 'Clarity',
-    metricValue: 100,
-    metricSuffix: '%',
-    metricHeadline: 'upfront scope & timeline clarity',
-    metricDetail: 'Every milestone is broken down before we write a single line of code, with zero surprise retainers.',
     highlights: ['Fixed-scope milestones', 'Zero hidden fees'],
     lightBackdrop:
       'radial-gradient(120% 90% at 15% 10%, rgba(9, 202, 219, 0.18) 0%, rgba(255, 255, 255, 0.92) 60%, #ffffff 100%)',
@@ -45,10 +41,6 @@ const PRINCIPLES = [
     title: 'Code you can own',
     description: 'Tested, documented and fully yours.',
     tag: 'Ownership',
-    metricValue: 100,
-    metricSuffix: '%',
-    metricHeadline: 'clean IP & repository handover',
-    metricDetail: 'Full Git history, deployment pipelines, and clear documentation belong to your team from day one.',
     highlights: ['Full Git history', 'Clean handoff docs'],
     lightBackdrop:
       'radial-gradient(120% 90% at 85% 15%, rgba(50, 229, 242, 0.16) 0%, rgba(246, 249, 251, 0.94) 58%, #ffffff 100%)',
@@ -60,10 +52,6 @@ const PRINCIPLES = [
     title: 'Radical transparency',
     description: 'Weekly reports and live demos.',
     tag: 'Cadence',
-    metricValue: 2,
-    metricSuffix: 'h',
-    metricHeadline: 'max reply time during business hours',
-    metricDetail: 'Async status updates, staging links every Friday, and direct access to the engineers building your product.',
     highlights: ['Weekly live demos', 'Direct engineer access'],
     lightBackdrop:
       'radial-gradient(120% 90% at 20% 80%, rgba(8, 127, 140, 0.16) 0%, rgba(246, 249, 251, 0.94) 60%, #ffffff 100%)',
@@ -75,10 +63,6 @@ const PRINCIPLES = [
     title: 'Speed by default',
     description: 'Fast pages, builds and replies.',
     tag: 'Performance',
-    metricValue: 98,
-    metricSuffix: '+',
-    metricHeadline: 'target Lighthouse performance score',
-    metricDetail: 'Lean bundles, accessible semantics, and snappy interactions engineered in from the first commit.',
     highlights: ['Sub-second loads', 'Lean bundle budget'],
     lightBackdrop:
       'radial-gradient(120% 90% at 80% 85%, rgba(9, 202, 219, 0.18) 0%, rgba(246, 249, 251, 0.94) 58%, #ffffff 100%)',

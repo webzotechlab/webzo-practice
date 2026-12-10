@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   Clock,
@@ -21,6 +22,7 @@ import { Reveal } from '../components/animations/Reveal';
 import { ContactForm } from '../components/common/ContactForm';
 import { MistyLakeBackdrop } from '../components/process/ProcessVisuals';
 import { InteractiveLogoParticles } from '../components/home/InteractiveLogoParticles';
+import { PrincipleCard } from '../components/about/PrinciplesStoryCard';
 
 const CONTACT_CHANNELS = [
   {
@@ -46,28 +48,66 @@ const CONTACT_CHANNELS = [
 
 const NEXT_STEPS = [
   {
+    icon: Clock,
     step: '01',
     title: 'We reply',
     description: 'Within 2 business hours.',
+    tag: 'Response',
+    metricValue: 2,
+    metricSuffix: 'h',
+    highlights: ['Direct engineer reply', 'Mon-Sat, 9 AM-6 PM'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 15% 10%, rgba(9, 202, 219, 0.18) 0%, rgba(255, 255, 255, 0.92) 60%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 15% 10%, rgba(9, 202, 219, 0.38) 0%, rgba(13, 22, 36, 0.92) 58%, #070d16 100%)',
   },
   {
+    icon: MessageCircle,
     step: '02',
     title: 'Discovery call',
     description: '30 minutes on video.',
+    tag: 'Discovery',
+    metricValue: 30,
+    metricSuffix: 'm',
+    highlights: ['Goals & constraints', 'Best-fit approach'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 85% 15%, rgba(50, 229, 242, 0.16) 0%, rgba(246, 249, 251, 0.94) 58%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 85% 15%, rgba(50, 229, 242, 0.34) 0%, rgba(14, 30, 46, 0.94) 55%, #070d16 100%)',
   },
   {
+    icon: ArrowRight,
     step: '03',
     title: 'Proposal',
     description: 'Scope and fixed estimate in 3 days.',
+    tag: 'Proposal',
+    metricValue: 3,
+    metricSuffix: 'd',
+    highlights: ['Clear scope', 'Fixed estimate'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 20% 80%, rgba(8, 127, 140, 0.16) 0%, rgba(246, 249, 251, 0.94) 60%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 20% 80%, rgba(8, 127, 140, 0.48) 0%, rgba(13, 22, 36, 0.92) 58%, #070d16 100%)',
   },
   {
+    icon: Phone,
     step: '04',
     title: 'Kick-off',
     description: 'The first sprint begins.',
+    tag: 'Delivery',
+    metricValue: 1,
+    metricSuffix: 'st',
+    highlights: ['Sprint plan', 'Live progress'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 82% 18%, rgba(9, 202, 219, 0.14) 0%, rgba(246, 249, 251, 0.94) 58%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 82% 18%, rgba(9, 202, 219, 0.34) 0%, rgba(12, 26, 42, 0.94) 58%, #070d16 100%)',
   },
 ];
 
 export default function Contact() {
+  const [activeStep, setActiveStep] = useState(0);
+
   return (
     <PageTransition>
       <Seo
@@ -231,16 +271,18 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          aria-label="Project process steps"
+          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {NEXT_STEPS.map((item, idx) => (
-            <Reveal key={item.step} delay={idx * 0.06}>
-              <div className="h-full rounded-2xl border border-border-subtle bg-bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-border-cyan hover:shadow-card-elevated">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-cyan bg-brand-primary/10 font-mono text-xs font-bold text-brand-accessible">
-                  {item.step}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-text-primary">{item.title}</h3>
-                <p className="mt-1.5 text-sm text-text-secondary">{item.description}</p>
-              </div>
+            <Reveal key={item.step} delay={idx * 0.06} className="h-full">
+              <PrincipleCard
+                item={item}
+                index={idx}
+                isActive={activeStep === idx}
+                onSelect={() => setActiveStep(idx)}
+              />
             </Reveal>
           ))}
         </div>

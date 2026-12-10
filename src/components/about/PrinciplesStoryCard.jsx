@@ -1,31 +1,30 @@
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { CountUp } from '../animations/CountUp';
 import { useDeviceCapabilities } from '../../hooks/useDeviceCapabilities';
 
 export function PrincipleCard({ item, index, isActive, onSelect }) {
-  const { prefersReducedMotion, canTilt } = useDeviceCapabilities();
+  const { prefersReducedMotion } = useDeviceCapabilities();
   const Icon = item.icon;
 
-  const mouseX = useMotionValue(-200);
-  const mouseY = useMotionValue(-200);
-  const spotlightBackground = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(9, 202, 219, 0.22), transparent 72%)`;
-
-  const handleMouseMove = (event) => {
-    if (!canTilt) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseX.set(event.clientX - rect.left);
-    mouseY.set(event.clientY - rect.top);
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onSelect();
+    }
   };
 
   return (
     <motion.article
+      role="button"
+      tabIndex={0}
+      aria-pressed={isActive}
       onClick={onSelect}
+      onKeyDown={handleKeyDown}
       onMouseEnter={onSelect}
-      onMouseMove={handleMouseMove}
-      whileHover={prefersReducedMotion ? undefined : { y: -8, scale: 1.015 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -10, scale: 1.012 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className={`group relative flex h-full min-h-[320px] w-full cursor-default flex-col justify-between overflow-hidden rounded-[26px] border bg-bg-card p-5 text-left text-text-primary transition-[border-color,box-shadow] duration-300 dark:bg-[#0b1320] dark:text-white ${
+      className={`group relative flex h-full min-h-[360px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] border bg-bg-card p-5 text-left text-text-primary transition-[border-color,box-shadow,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-4 focus-visible:ring-offset-bg-main dark:bg-[#0b1320] dark:text-white sm:min-h-[390px] sm:p-6 ${
         isActive
           ? 'border-brand-primary/70 shadow-cyan-glow'
           : 'border-border-subtle shadow-card-elevated hover:border-brand-primary/60 hover:shadow-cyan-glow dark:border-white/15'
@@ -49,15 +48,6 @@ export function PrincipleCard({ item, index, isActive, onSelect }) {
         style={{ background: item.backdrop }}
       />
 
-      {/* Cursor-following radial spotlight */}
-      {canTilt && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: spotlightBackground }}
-        />
-      )}
-
       {/* Sweeping diagonal glass shimmer on hover */}
       {!prefersReducedMotion && (
         <div
@@ -65,6 +55,18 @@ export function PrincipleCard({ item, index, isActive, onSelect }) {
           className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[200%] dark:via-white/10"
         />
       )}
+
+      {/* Oversized editorial index */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -bottom-8 right-1 font-mono text-[9rem] font-black leading-none transition-all duration-500 sm:text-[10rem] ${
+          isActive
+            ? 'translate-y-0 text-brand-primary/10 dark:text-brand-primary/15'
+            : 'translate-y-3 text-text-primary/[0.035] group-hover:translate-y-0 dark:text-white/[0.055]'
+        }`}
+      >
+        {String(index + 1).padStart(2, 'O')}
+      </span>
 
       {/* Ambient glow orb */}
       <div
@@ -78,7 +80,7 @@ export function PrincipleCard({ item, index, isActive, onSelect }) {
       <div className="relative z-10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
-            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${
               isActive
                 ? 'border-brand-primary/50 bg-brand-primary/15 text-brand-accessible dark:border-brand-bright/50 dark:bg-brand-primary/25 dark:text-white'
                 : 'border-border-subtle bg-bg-secondary/80 text-brand-accessible group-hover:border-brand-primary/50 group-hover:bg-brand-primary/15 dark:border-white/25 dark:bg-white/15 dark:text-white/90'
@@ -111,32 +113,34 @@ export function PrincipleCard({ item, index, isActive, onSelect }) {
         </div>
       </div>
 
-      {/* Middle animated metric & copy */}
-      <div className="relative z-10 my-5">
-        <div className="flex items-start gap-1">
-          <CountUp
-            end={item.metricValue}
-            suffix={item.metricSuffix}
-            duration={1150}
-            delay={index * 90}
-            className="text-4xl font-extrabold tracking-tight text-text-primary transition-transform duration-300 group-hover:translate-x-0.5 dark:text-white sm:text-5xl"
-          />
-          <ArrowUpRight
-            className="mt-1 h-5 w-5 text-brand-accessible transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-brand-bright"
-            aria-hidden="true"
-          />
-        </div>
+      {/* Middle metric & copy */}
+      <div className="relative z-10 flex flex-1 flex-col justify-start py-8">
+        {item.metricValue != null && (
+          <div className="flex items-start gap-1">
+            <CountUp
+              end={item.metricValue}
+              suffix={item.metricSuffix}
+              duration={1150}
+              delay={index * 90}
+              className="text-4xl font-extrabold tracking-tight text-text-primary transition-transform duration-300 group-hover:translate-x-0.5 dark:text-white sm:text-5xl"
+            />
+            <ArrowUpRight
+              className="mt-1 h-5 w-5 text-brand-accessible transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-brand-bright"
+              aria-hidden="true"
+            />
+          </div>
+        )}
 
-        <h3 className="mt-3 text-lg font-bold leading-snug text-text-primary dark:text-white">
+        <h3 className={`font-extrabold leading-[1.08] tracking-tight text-text-primary dark:text-white ${item.metricValue != null ? 'mt-3 text-2xl sm:text-[1.75rem]' : 'mt-1 max-w-[13rem] text-[2rem] sm:text-[2.25rem]'}`}>
           {item.title}
         </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-text-secondary dark:text-white/75">
+        <p className="mt-3 max-w-[16rem] text-sm leading-relaxed text-text-secondary dark:text-white/75 sm:text-[15px]">
           {item.description}
         </p>
       </div>
 
       {/* Bottom highlight chips */}
-      <div className="relative z-10 flex flex-wrap gap-1.5">
+      {/* <div className="relative z-10 flex flex-wrap gap-1.5">
         {item.highlights.map((chip) => (
           <span
             key={chip}
@@ -149,7 +153,7 @@ export function PrincipleCard({ item, index, isActive, onSelect }) {
             {chip}
           </span>
         ))}
-      </div>
+      </div> */}
     </motion.article>
   );
 }
