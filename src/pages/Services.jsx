@@ -27,6 +27,7 @@ import { Reveal } from '../components/animations/Reveal';
 import { CountUp } from '../components/animations/CountUp';
 import { InteractiveLogoParticles } from '../components/home/InteractiveLogoParticles';
 import { Service3DIllustration } from '../components/services/Service3DIllustration';
+import { EditorialCard } from '../components/common/EditorialCard';
 
 const SERVICE_NAV_ICONS = {
   Globe,
@@ -42,16 +43,19 @@ const ENGAGEMENT_MODELS = [
     title: 'Fixed-scope project',
     description: 'Fixed price and milestones. Best for MVPs and websites.',
     icon: Box,
+    tag: 'Milestones',
   },
   {
     title: 'Dedicated team',
     description: 'Engineers and a designer on your roadmap, month to month.',
     icon: Users,
+    tag: 'Flexible team',
   },
   {
     title: 'Annual maintenance',
     description: 'Monitoring, patches and small improvements for live products.',
     icon: Wrench,
+    tag: 'Ongoing care',
   },
 ];
 
@@ -414,23 +418,10 @@ export default function Services() {
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {ENGAGEMENT_MODELS.map(({ title, description, icon: Icon }) => (
-                <div
-                  key={title}
-                  className="h-full rounded-2xl border border-border-cyan/40 bg-bg-card/90 p-6 shadow-sm backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-cyan hover:shadow-md"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-cyan/50 bg-gradient-to-br from-brand-primary/20 to-brand-bright/10 text-brand-accessible shadow-sm">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="text-base font-bold text-text-primary">{title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
-                        {description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              {ENGAGEMENT_MODELS.map((item, index) => (
+                <Reveal key={item.title} delay={index * 0.06} className="h-full">
+                  <EditorialCard item={item} index={index} />
+                </Reveal>
               ))}
             </div>
 

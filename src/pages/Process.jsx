@@ -31,6 +31,7 @@ import { Button } from '../components/ui/Button';
 import { Reveal } from '../components/animations/Reveal';
 import { MistyLakeBackdrop } from '../components/process/ProcessVisuals';
 import { InteractiveLogoParticles } from '../components/home/InteractiveLogoParticles';
+import { EditorialCard } from '../components/common/EditorialCard';
 
 const SPRINT_ICONS = [CalendarCheck, RefreshCw, FileText, Play];
 const STAGE_ICONS = [Compass, Layers, Code2, Rocket];
@@ -418,29 +419,10 @@ export default function Process() {
               const Icon = SPRINT_ICONS[idx] || CalendarCheck;
               return (
                 <Reveal key={item.day} delay={idx * 0.06}>
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-cyan/45 bg-bg-card/80 p-6 shadow-sm backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-brand-primary/80 hover:shadow-cyan-glow">
-                    {/* Top cyan accent bar */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-primary/80 via-brand-bright to-brand-dark/60 opacity-75 transition-opacity group-hover:opacity-100"
-                    />
-
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-semibold text-brand-accessible">
-                        {item.day}
-                      </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-cyan/50 bg-brand-primary/10 text-brand-accessible transition-transform duration-200 group-hover:scale-105">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 text-lg font-bold text-text-primary">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                      {item.description}
-                    </p>
-                  </article>
+                  <EditorialCard
+                    item={{ ...item, tag: item.day, icon: Icon }}
+                    index={idx}
+                  />
                 </Reveal>
               );
             })}
