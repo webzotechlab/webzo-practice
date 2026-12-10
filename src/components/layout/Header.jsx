@@ -1,10 +1,9 @@
 import { forwardRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Moon, Phone, Sun } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { selectThemeMode, toggleTheme } from '../../features/theme/themeSlice';
 import { openOverlay, selectIsOverlayOpen } from '../../features/navigation/navigationSlice';
-import { selectIsHeaderScrolled } from '../../features/ui/uiSlice';
 import { LogoMark } from '../common/LogoMark';
 
 const HEADER_LINKS = [
@@ -19,36 +18,27 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
   const dispatch = useDispatch();
   const theme = useSelector(selectThemeMode);
   const isOverlayOpen = useSelector(selectIsOverlayOpen);
-  const isScrolled = useSelector(selectIsHeaderScrolled);
 
   return (
-    <header
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-        isScrolled
-          ? 'border-b border-border-subtle bg-[var(--header-scrolled-bg)] backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
-        {/* Left: Logo linking to Home */}
+    <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="navbar-glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full border px-2 sm:h-[3.75rem] sm:gap-3 sm:px-3.5">
         <Link
           to="/"
-          className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-1 py-1.5 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-full px-2 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
         >
           <LogoMark />
         </Link>
 
-        {/* Center: Clean horizontal nav links (desktop) */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex lg:gap-2">
+
+        <nav aria-label="Main navigation" className="hidden items-center md:flex">
           {HEADER_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `inline-flex min-h-[44px] items-center rounded-full border px-3.5 py-2 text-sm font-medium transition-[color,background-color,border-color,box-shadow,backdrop-filter] duration-200 lg:px-4 ${
-                  isActive
-                    ? 'nav-link-glass text-brand-accessible'
-                    : 'border-transparent text-text-secondary hover:text-text-primary'
+                `inline-flex h-9 items-center rounded-full border px-2.5 text-sm font-medium transition-[color,background-color,border-color,box-shadow,backdrop-filter] duration-200 lg:px-3.5 ${isActive
+                  ? 'navbar-link-glass text-text-primary'
+                  : 'border-transparent text-text-secondary hover:text-text-primary'
                 }`
               }
             >
@@ -57,13 +47,12 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
           ))}
         </nav>
 
-        {/* Right: Phone pill (if set), Theme toggle, Start a Project pill, Mobile menu */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => dispatch(toggleTheme())}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-bg-card/90 text-text-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-border-cyan hover:text-text-primary"
+            className="navbar-icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full border text-text-secondary transition-colors duration-200 hover:text-text-primary"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -74,13 +63,12 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
 
           <Link
             to="/start-project"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-gradient-to-r from-brand-primary to-brand-bright px-4 py-2 text-sm font-semibold text-[#111419] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-cyan-glow focus-visible:shadow-cyan-focus sm:px-5"
+            className="navbar-cta inline-flex min-h-9 items-center justify-center rounded-full border px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:px-4"
           >
             <span className="hidden sm:inline">Start a Project</span>
             <span className="sm:hidden">Start</span>
           </Link>
 
-          {/* Mobile menu button */}
           <button
             ref={menuButtonRef}
             type="button"
@@ -88,9 +76,9 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
             aria-expanded={isOverlayOpen}
             aria-controls="nav-overlay"
             aria-label="Open navigation menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-bg-card/90 text-text-primary transition-colors hover:border-border-cyan md:hidden"
+            className="navbar-icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full border text-text-primary transition-colors duration-200 md:hidden"
           >
-            <Menu className="h-5 w-5" aria-hidden="true" />
+            <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
