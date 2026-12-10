@@ -3,6 +3,7 @@ import { Seo } from '../components/common/Seo';
 import { PageTransition } from '../components/animations/PageTransition';
 import { HeroSection } from '../components/home/HeroSection';
 import { WhatWeDoSection } from '../components/home/WhatWeDoSection';
+import { WhyUsSection } from '../components/home/WhyUsSection';
 import { HowWeWorkSection } from '../components/home/HowWeWorkSection';
 import { ProcessStepsSection } from '../components/home/ProcessStepsSection';
 import { Container } from '../components/ui/Container';
@@ -56,6 +57,7 @@ export default function Home() {
       <HeroSection />
       <StatsStripSection/>
       <WhatWeDoSection />
+      <WhyUsSection />
       <HowWeWorkSection />
       <ProcessStepsSection />
 
