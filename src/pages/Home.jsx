@@ -10,11 +10,6 @@ import { Container } from '../components/ui/Container';
 import { ProjectCardSkeleton } from '../components/ui/Skeletons';
 import { StatsStripSection } from '../components/home/StatsStripSection';
 
-const ConceptProjectsSection = lazy(() =>
-  import('../components/home/ConceptProjectsSection').then((m) => ({
-    default: m.ConceptProjectsSection,
-  }))
-);
 const TechStackSection = lazy(() =>
   import('../components/home/TechStackSection').then((m) => ({
     default: m.TechStackSection,
@@ -61,9 +56,7 @@ export default function Home() {
       <HowWeWorkSection />
       <ProcessStepsSection />
 
-      <Suspense fallback={<ProjectsFallback />}>
-        <ConceptProjectsSection />
-      </Suspense>
+    
 
       {/*
         Testimonials section placeholder:

@@ -19,6 +19,14 @@ export function EditorialCard({ item, index, isActive = false, onSelect }) {
       ? 'radial-gradient(120% 90% at 15% 10%, rgba(9, 202, 219, 0.38) 0%, rgba(13, 22, 36, 0.92) 58%, #070d16 100%)'
       : 'radial-gradient(120% 90% at 85% 15%, rgba(50, 229, 242, 0.34) 0%, rgba(14, 30, 46, 0.94) 55%, #070d16 100%)');
 
+  const handlePointerMove = (event) => {
+    if (event.pointerType !== 'mouse' || prefersReducedMotion) return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--cursor-x', `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty('--cursor-y', `${event.clientY - bounds.top}px`);
+  };
+
   const handleKeyDown = (event) => {
     if (isInteractive && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
@@ -33,11 +41,12 @@ export function EditorialCard({ item, index, isActive = false, onSelect }) {
       aria-pressed={isInteractive ? isActive : undefined}
       onClick={onSelect}
       onKeyDown={handleKeyDown}
+      onPointerMove={handlePointerMove}
       onMouseEnter={isInteractive ? onSelect : undefined}
       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className={`group relative flex h-full min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-[22px] border bg-bg-card p-5 text-left text-text-primary shadow-card-elevated transition-[border-color,box-shadow,transform] duration-300 hover:border-brand-primary/60 hover:shadow-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-4 focus-visible:ring-offset-bg-main dark:border-white/15 dark:bg-[#0b1320] dark:text-white sm:min-h-[390px] sm:p-6 ${
-        isActive ? 'border-brand-primary/70 shadow-cyan-glow' : 'border-border-subtle'
+      className={`group relative flex h-full min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-[22px] border bg-bg-card p-5 text-left text-text-primary shadow-[0_16px_38px_-22px_rgba(8,127,140,0.4)] transition-[border-color,box-shadow,transform] duration-300 hover:border-brand-accessible/60 hover:shadow-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-4 focus-visible:ring-offset-bg-main dark:border-white/15 dark:bg-[#0b1320] dark:text-white dark:shadow-card-elevated dark:hover:border-brand-primary/60 sm:min-h-[390px] sm:p-6 ${
+        isActive ? 'border-brand-accessible/60 shadow-cyan-glow dark:border-brand-primary/70' : 'border-border-cyan/45 dark:border-white/15'
       } ${isInteractive ? 'cursor-pointer' : 'cursor-default'}`}
     >
       <div
@@ -46,6 +55,18 @@ export function EditorialCard({ item, index, isActive = false, onSelect }) {
           isActive ? 'opacity-100' : 'opacity-75 group-hover:opacity-100'
         }`}
         style={{ background: lightBackdrop }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(9,202,219,0.12)_0%,transparent_52%,rgba(50,229,242,0.1)_100%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100 dark:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:hidden"
+        style={{
+          background:
+            'radial-gradient(260px circle at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(9, 202, 219, 0.24), transparent 72%)',
+        }}
       />
       <div
         aria-hidden="true"
