@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertCircle, ArrowRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
 import { services } from '../../data/services';
 import { submitInquiry } from '../../utils/submitInquiry';
 import { Button } from '../ui/Button';
@@ -15,6 +16,8 @@ const BUDGET_OPTIONS = [
 const INITIAL_VALUES = {
   name: '',
   email: '',
+  phone: '',
+  company: '',
   projectType: services[0]?.title || 'Web & SaaS Development',
   budgetRange: BUDGET_OPTIONS[1],
   message: '',
@@ -37,7 +40,7 @@ function validate(values) {
   return errors;
 }
 
-export function ContactForm({ compact = false }) {
+export function ContactForm({ compact = false, showExtendedFields = false }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -82,6 +85,8 @@ export function ContactForm({ compact = false }) {
     const payload = {
       name: values.name.trim(),
       email: values.email.trim(),
+      ...(values.phone.trim() ? { phone: values.phone.trim() } : {}),
+      ...(values.company.trim() ? { company: values.company.trim() } : {}),
       projectType: values.projectType,
       budgetRange: values.budgetRange,
       message: values.message.trim(),
@@ -166,6 +171,42 @@ export function ContactForm({ compact = false }) {
           )}
         </div>
       </div>
+
+      {showExtendedFields && (
+        <div className={compact ? 'grid gap-4 sm:grid-cols-2' : 'grid gap-5 sm:grid-cols-2'}>
+          <div>
+            <label htmlFor="contact-phone" className="block text-sm font-medium text-text-primary">
+              Phone number
+            </label>
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={values.phone}
+              onChange={handleChange}
+              placeholder="+91 98765 43210"
+              className={`${inputBase} border-border-subtle`}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="contact-company" className="block text-sm font-medium text-text-primary">
+              Company name
+            </label>
+            <input
+              id="contact-company"
+              name="company"
+              type="text"
+              autoComplete="organization"
+              value={values.company}
+              onChange={handleChange}
+              placeholder="Your company"
+              className={`${inputBase} border-border-subtle`}
+            />
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -257,9 +298,28 @@ export function ContactForm({ compact = false }) {
         </div>
       )}
 
-      <Button type="submit" size="lg" loading={isSubmitting} disabled={isSubmitting}>
-        {isSubmitting ? 'Sending...' : 'Send Inquiry'}
-      </Button>
+      <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        <Button type="submit" size="lg" loading={isSubmitting} disabled={isSubmitting}>
+          <span>{isSubmitting ? 'Sending...' : 'Send Inquiry'}</span>
+          {!isSubmitting && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+        </Button>
+
+        {showExtendedFields && (
+          <p className="flex items-center gap-2 text-xs text-text-muted">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-brand-accessible" aria-hidden="true" />
+            <span>
+              By sending this form you agree to our{' '}
+              <Link
+                to="/privacy"
+                className="font-medium text-brand-accessible underline decoration-brand-primary/40 underline-offset-2 hover:text-brand-bright"
+              >
+                privacy policy
+              </Link>
+              .
+            </span>
+          </p>
+        )}
+      </div>
     </form>
   );
 }
