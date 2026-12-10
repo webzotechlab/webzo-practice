@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -21,27 +22,68 @@ import { Button } from '../components/ui/Button';
 import { Reveal } from '../components/animations/Reveal';
 import { MistyLakeBackdrop } from '../components/process/ProcessVisuals';
 import { InteractiveLogoParticles } from '../components/home/InteractiveLogoParticles';
+import { PrincipleCard } from '../components/about/PrinciplesStoryCard';
 
 const PRINCIPLES = [
   {
     icon: Calculator,
     title: 'Honest estimates',
     description: 'What it really takes, nothing hidden.',
+    tag: 'Clarity',
+    metricValue: 100,
+    metricSuffix: '%',
+    metricHeadline: 'upfront scope & timeline clarity',
+    metricDetail: 'Every milestone is broken down before we write a single line of code, with zero surprise retainers.',
+    highlights: ['Fixed-scope milestones', 'Zero hidden fees'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 15% 10%, rgba(9, 202, 219, 0.18) 0%, rgba(255, 255, 255, 0.92) 60%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 15% 10%, rgba(9, 202, 219, 0.38) 0%, rgba(13, 22, 36, 0.92) 58%, #070d16 100%)',
   },
   {
     icon: Code2,
     title: 'Code you can own',
     description: 'Tested, documented and fully yours.',
+    tag: 'Ownership',
+    metricValue: 100,
+    metricSuffix: '%',
+    metricHeadline: 'clean IP & repository handover',
+    metricDetail: 'Full Git history, deployment pipelines, and clear documentation belong to your team from day one.',
+    highlights: ['Full Git history', 'Clean handoff docs'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 85% 15%, rgba(50, 229, 242, 0.16) 0%, rgba(246, 249, 251, 0.94) 58%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 85% 15%, rgba(50, 229, 242, 0.34) 0%, rgba(14, 30, 46, 0.94) 55%, #070d16 100%)',
   },
   {
     icon: Eye,
     title: 'Radical transparency',
     description: 'Weekly reports and live demos.',
+    tag: 'Cadence',
+    metricValue: 2,
+    metricSuffix: 'h',
+    metricHeadline: 'max reply time during business hours',
+    metricDetail: 'Async status updates, staging links every Friday, and direct access to the engineers building your product.',
+    highlights: ['Weekly live demos', 'Direct engineer access'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 20% 80%, rgba(8, 127, 140, 0.16) 0%, rgba(246, 249, 251, 0.94) 60%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 20% 80%, rgba(8, 127, 140, 0.48) 0%, rgba(13, 22, 36, 0.92) 58%, #070d16 100%)',
   },
   {
     icon: Zap,
     title: 'Speed by default',
     description: 'Fast pages, builds and replies.',
+    tag: 'Performance',
+    metricValue: 98,
+    metricSuffix: '+',
+    metricHeadline: 'target Lighthouse performance score',
+    metricDetail: 'Lean bundles, accessible semantics, and snappy interactions engineered in from the first commit.',
+    highlights: ['Sub-second loads', 'Lean bundle budget'],
+    lightBackdrop:
+      'radial-gradient(120% 90% at 80% 85%, rgba(9, 202, 219, 0.18) 0%, rgba(246, 249, 251, 0.94) 58%, #ffffff 100%)',
+    backdrop:
+      'radial-gradient(120% 90% at 80% 85%, rgba(9, 202, 219, 0.36) 0%, rgba(16, 28, 44, 0.94) 56%, #070d16 100%)',
   },
 ];
 
@@ -59,6 +101,8 @@ const GLANCE_ITEMS = [
 ];
 
 export default function About() {
+  const [activePrinciple, setActivePrinciple] = useState(0);
+
   return (
     <PageTransition>
       <Seo
@@ -167,33 +211,20 @@ export default function About() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PRINCIPLES.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.title} delay={idx * 0.06}>
-                <div className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-border-cyan hover:shadow-card-elevated">
-                  <div>
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-cyan/60 bg-brand-primary/10 text-brand-accessible shadow-sm transition-colors group-hover:bg-brand-primary/20">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold text-text-primary">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                      {item.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex justify-end">
-                    <ArrowRight
-                      className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-accessible"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
+        <div
+          aria-label="Webzo principles"
+          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {PRINCIPLES.map((item, idx) => (
+            <Reveal key={item.title} delay={idx * 0.06} className="h-full">
+              <PrincipleCard
+                item={item}
+                index={idx}
+                isActive={activePrinciple === idx}
+                onSelect={() => setActivePrinciple(idx)}
+              />
+            </Reveal>
+          ))}
         </div>
       </Section>
 
