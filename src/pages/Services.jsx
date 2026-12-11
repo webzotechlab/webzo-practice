@@ -160,7 +160,7 @@ export default function Services() {
             </div>
 
             {/* Webzo interactive logo matching Home hero */}
-            <div className="flex items-center justify-center lg:col-span-5">
+            <div className="particle-logo-column flex items-center justify-center lg:col-span-5">
               <InteractiveLogoParticles />
             </div>
           </div>

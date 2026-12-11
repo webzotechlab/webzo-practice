@@ -144,7 +144,7 @@ export default function Process() {
             </div>
 
             {/* Webzo interactive particle logo matching Home & Services hero */}
-            <div className="flex items-center justify-center lg:col-span-5">
+            <div className="particle-logo-column flex items-center justify-center lg:col-span-5">
               <InteractiveLogoParticles />
             </div>
           </div>
@@ -353,7 +353,7 @@ export default function Process() {
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {sprintCadence.map((item, idx) => {
               const Icon = SPRINT_ICONS[idx] || CalendarCheck;
               return (
@@ -362,6 +362,7 @@ export default function Process() {
                     item={{ ...item, tag: item.day, icon: Icon }}
                     index={idx}
                     numberStyle="gradient"
+                    compact
                   />
                 </Reveal>
               );

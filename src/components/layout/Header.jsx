@@ -26,7 +26,7 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
           to="/"
           className="inline-flex min-h-11 shrink-0 items-center rounded-full px-2 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
         >
-          <LogoMark />
+          <LogoMark showMobileLogo />
         </Link>
 
 

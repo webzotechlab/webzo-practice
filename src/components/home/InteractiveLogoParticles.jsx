@@ -182,7 +182,7 @@ export function InteractiveLogoParticles({ className = '' }) {
   return (
     <div
       ref={containerRef}
-      className={`relative mx-auto flex w-full max-w-[380px] flex-col items-center justify-center tablet-hide-particle-logo ${className}`}
+      className={`relative mx-auto flex w-full max-w-[380px] flex-col items-center justify-center ${className}`}
     >
       {/* Subtle ambient glow behind the Webzo particle logo */}
       <div

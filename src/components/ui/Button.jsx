@@ -16,7 +16,7 @@ const VARIANT_CLASSES = {
 const SIZE_CLASSES = {
   sm: 'min-h-[44px] px-4 py-2 text-sm',
   md: 'min-h-[44px] px-5 py-2.5 text-sm sm:text-base',
-  lg: 'min-h-[48px] px-6 py-3 text-base',
+  lg: 'min-h-[48px] px-6 py-3 text-base max-sm:min-h-[44px] max-sm:px-4 max-sm:py-2.5 max-sm:text-sm',
 };
 
 export const Button = forwardRef(function Button(

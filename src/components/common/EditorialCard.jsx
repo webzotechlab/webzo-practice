@@ -37,6 +37,7 @@ export function EditorialCard({
   isActive = false,
   onSelect,
   numberStyle = 'default',
+  compact = false,
 }) {
   const { prefersReducedMotion } = useDeviceCapabilities();
   const Icon = item.icon;
@@ -82,7 +83,9 @@ export function EditorialCard({
       onMouseEnter={isInteractive ? onSelect : undefined}
       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className={`group relative flex h-full min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-[22px] border bg-bg-card p-5 text-left text-text-primary shadow-[0_16px_38px_-22px_rgba(8,127,140,0.4)] transition-[border-color,box-shadow,transform] duration-300 hover:border-brand-accessible/60 hover:shadow-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-4 focus-visible:ring-offset-bg-main dark:border-white/15 dark:bg-[#0b1320] dark:text-white dark:shadow-card-elevated dark:hover:border-brand-primary/60 sm:min-h-[390px] sm:p-6 ${
+      className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[22px] border bg-bg-card text-left text-text-primary shadow-[0_16px_38px_-22px_rgba(8,127,140,0.4)] transition-[border-color,box-shadow,transform] duration-300 hover:border-brand-accessible/60 hover:shadow-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-4 focus-visible:ring-offset-bg-main dark:border-white/15 dark:bg-[#0b1320] dark:text-white dark:shadow-card-elevated dark:hover:border-brand-primary/60 ${
+        compact ? 'min-h-[280px] p-4 sm:min-h-[390px] sm:p-6' : 'min-h-[360px] p-5 sm:min-h-[390px] sm:p-6'
+      } ${
         isActive ? 'border-brand-accessible/60 shadow-cyan-glow dark:border-brand-primary/70' : 'border-border-cyan/45 dark:border-white/15'
       } ${isInteractive ? 'cursor-pointer' : 'cursor-default'}`}
     >
@@ -180,7 +183,7 @@ export function EditorialCard({
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-1 flex-col justify-start py-8">
+      <div className={`relative z-10 flex flex-1 flex-col justify-start ${compact ? 'py-5 sm:py-8' : 'py-8'}`}>
         {item.metricValue != null && (
           <div className="flex items-start gap-1">
             <CountUp

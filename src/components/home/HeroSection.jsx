@@ -114,7 +114,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: Interactive Webzo particle logo */}
-          <div className="flex items-center justify-center md:col-span-1 lg:col-span-5">
+          <div className="particle-logo-column flex items-center justify-center md:col-span-1 lg:col-span-5">
             <InteractiveLogoParticles />
           </div>
         </div>
