@@ -126,7 +126,7 @@ export default function About() {
           </nav>
 
           <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="md:col-span-7 lg:col-span-7">
+            <div className="md:col-span-1 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 A remote-first
                 <span className="block">

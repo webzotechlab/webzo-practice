@@ -119,7 +119,7 @@ export function HelpWidget() {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3 hidden sm:block"
+      className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5"
     >
       <AnimatePresence>
         {isOpen && (
@@ -130,7 +130,7 @@ export function HelpWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="w-[calc(100vw-2.5rem)] max-w-xs overflow-hidden rounded-2xl border border-border-cyan bg-bg-card/95 shadow-card-elevated backdrop-blur-md sm:max-w-sm"
+            className="w-[calc(100vw-2rem)] max-w-xs overflow-hidden rounded-2xl border border-border-cyan bg-bg-card/95 shadow-card-elevated backdrop-blur-md sm:max-w-sm"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3 border-b border-border-subtle bg-gradient-to-r from-brand-primary/15 via-brand-bright/10 to-bg-secondary/80 px-4 py-3.5">
@@ -176,11 +176,11 @@ export function HelpWidget() {
                       onClick={() => setIsOpen(false)}
                       className="group flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-transparent px-2.5 py-2 transition-all duration-150 hover:border-border-cyan hover:bg-bg-elevated/80"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
                         <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-accessible">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <div>
+                        <div className="min-w-0">
                           <div className="text-sm font-medium text-text-primary group-hover:text-brand-accessible">
                             {title}
                           </div>

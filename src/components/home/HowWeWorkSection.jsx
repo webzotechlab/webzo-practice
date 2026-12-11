@@ -84,8 +84,8 @@ const VISUAL_ICONS = { gauge: Gauge, bars: TrendingUp, sprint: Layers, clock: Cl
 function VisualFrame({ tag, type, children }) {
   const Icon = VISUAL_ICONS[type] || Gauge;
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-brand-primary/70 via-border-subtle to-brand-primary/10 p-px shadow-[0_24px_60px_-16px_rgba(0,0,0,0.35)]">
-      <div className="relative overflow-hidden rounded-[15px] bg-bg-card p-4">
+    <div className="min-w-0 rounded-2xl bg-gradient-to-br from-brand-primary/70 via-border-subtle to-brand-primary/10 p-px shadow-[0_24px_60px_-16px_rgba(0,0,0,0.35)]">
+      <div className="relative overflow-hidden rounded-[15px] bg-bg-card p-3 sm:p-4">
         {/* glow + dot grid */}
         <div
           className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-primary/25 blur-3xl"
@@ -96,8 +96,8 @@ function VisualFrame({ tag, type, children }) {
           aria-hidden="true"
         />
         <div className="relative">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold text-text-primary">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex min-w-0 items-center gap-2 text-xs font-semibold text-text-primary">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-accessible">
                 <Icon className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -126,7 +126,7 @@ function TabVisual({ type, tag, reducedMotion }) {
       <VisualFrame tag={tag} type={type}>
         <div className="flex flex-col items-center">
           <div className="relative">
-            <svg viewBox="0 0 160 100" className="w-52" aria-hidden="true">
+            <svg viewBox="0 0 160 100" className="h-auto w-full max-w-52" aria-hidden="true">
               <defs>
                 <linearGradient id="howWeWorkGauge" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="var(--brand-dark)" />
@@ -232,7 +232,7 @@ function TabVisual({ type, tag, reducedMotion }) {
             ))}
           </div>
         </div>
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-border-subtle bg-bg-secondary/70 px-3 py-2">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-subtle bg-bg-secondary/70 px-3 py-2">
           <span className="text-[11px] font-medium text-text-muted">Modular throughput</span>
           <span className="rounded-full bg-brand-primary/15 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-accessible">
             zero bottlenecks
@@ -356,12 +356,12 @@ function Row({ tab, index, isActive, hoverCapable, reduced, onEnter, onFocusRow,
         onMouseEnter={hoverCapable ? () => onEnter(index) : undefined}
         onFocus={hoverCapable ? (e) => onFocusRow(index, e.currentTarget) : undefined}
         onClick={hoverCapable ? undefined : () => onToggle(index)}
-        className="grid w-full grid-cols-[2rem_1fr] items-center gap-x-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible sm:grid-cols-[3rem_1fr_15rem] sm:py-7"
+        className="grid w-full grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible sm:grid-cols-[3rem_minmax(0,1fr)_minmax(8rem,0.9fr)] sm:items-center sm:gap-x-4 sm:py-6 lg:py-7"
       >
         <span className="font-mono text-xs text-text-muted">{tab.step}</span>
 
         {/* Label with a left-to-right colour fill on hover */}
-        <span className="relative block text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+        <span className="relative block min-w-0 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl md:text-4xl xl:text-5xl">
           <span className="block text-text-primary">{tab.label}</span>
           <motion.span
             aria-hidden="true"
@@ -378,7 +378,7 @@ function Row({ tab, index, isActive, hoverCapable, reduced, onEnter, onFocusRow,
           </motion.span>
         </span>
 
-        <span className="hidden text-right text-sm leading-relaxed text-text-secondary sm:block">
+        <span className="col-start-2 mt-1 text-xs leading-relaxed text-text-secondary sm:col-auto sm:mt-0 sm:text-right lg:text-sm">
           {tab.heading}
         </span>
       </button>
@@ -393,7 +393,7 @@ function Row({ tab, index, isActive, hoverCapable, reduced, onEnter, onFocusRow,
             transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="space-y-5 pb-6 pl-12">
+            <div className="min-w-0 space-y-5 pb-6 pl-10 sm:pl-12">
               <p className="text-sm leading-relaxed text-text-secondary">{tab.description}</p>
               <ul className="space-y-2.5">
                 {tab.bullets.map((b) => (
@@ -470,7 +470,7 @@ export function HowWeWorkSection() {
         onBlur={(e) => {
           if (hoverCapable && !e.currentTarget.contains(e.relatedTarget)) setActive(null);
         }}
-        className="relative rounded-3xl border border-border-subtle bg-bg-card px-5 shadow-card sm:px-8 lg:px-10"
+        className="relative min-w-0 rounded-3xl border border-border-subtle bg-bg-card px-4 shadow-card sm:px-6 lg:px-10"
       >
         <ul>
           {TABS.map((tab, index) => (

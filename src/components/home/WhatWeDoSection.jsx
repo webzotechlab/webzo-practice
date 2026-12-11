@@ -41,7 +41,7 @@ function ServiceCard({ service, index, total, cardRefs, prefersReducedMotion }) 
         event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
         event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
       }}
-      className={`group relative h-[26rem] rounded-3xl border border-border-subtle bg-bg-card p-6 shadow-card sm:h-[23rem] sm:p-8 md:h-[21rem] lg:h-[20rem] lg:p-8 ${stackClasses}`}
+      className={`group relative h-[23rem] rounded-3xl border border-border-subtle bg-bg-card p-6 shadow-card sm:h-[20rem] sm:p-8 md:h-[18rem] lg:h-[17rem] lg:p-8 ${stackClasses}`}
       style={{ zIndex: index + 1 }}
     >
       <div

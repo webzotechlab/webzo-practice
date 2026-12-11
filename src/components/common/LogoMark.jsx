@@ -23,11 +23,16 @@ export function LogoMark({ className = '' }) {
       </svg>
 
       {siteConfig.logoUrl ? (
-        <img
-          src={siteConfig.logoUrl}
-          alt={siteConfig.companyName}
-          className="h-4 w-auto object-contain dark:brightness-0 dark:invert sm:h-[18px]"
-        />
+        <>
+          <span className="text-base font-extrabold uppercase tracking-[0.14em] text-text-primary sm:hidden">
+            {siteConfig.companyName}
+          </span>
+          <img
+            src={siteConfig.logoUrl}
+            alt={siteConfig.companyName}
+            className="hidden h-[18px] w-auto object-contain dark:brightness-0 dark:invert sm:inline"
+          />
+        </>
       ) : (
         <span className="text-base font-extrabold uppercase tracking-[0.14em] text-text-primary sm:text-lg">
           {siteConfig.companyName}

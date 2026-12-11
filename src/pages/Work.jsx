@@ -1,13 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronsDown,
   ChevronsUp,
   Home,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { projectCategories, projects } from '../data/projects';
 import { Seo } from '../components/common/Seo';
@@ -22,6 +25,8 @@ import { InteractiveLogoParticles } from '../components/home/InteractiveLogoPart
 export default function Work() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeId, setActiveId] = useState(projects[0]?.id);
+  const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const filtered = useMemo(() => {
@@ -40,6 +45,29 @@ export default function Work() {
     if (nextList.length > 0 && !nextList.some((p) => p.id === activeId)) {
       setActiveId(nextList[0].id);
     }
+  };
+
+  useEffect(() => {
+    if (prefersReducedMotion || isAutoplayPaused || isHoverPaused || filtered.length < 2) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveId((currentId) => {
+        const currentIndex = filtered.findIndex((project) => project.id === currentId);
+        const nextIndex = (currentIndex + 1 + filtered.length) % filtered.length;
+        return filtered[nextIndex].id;
+      });
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [filtered, prefersReducedMotion, isAutoplayPaused, isHoverPaused]);
+
+  const moveProject = (direction) => {
+    if (filtered.length < 2) return;
+    const currentIndex = filtered.findIndex((project) => project.id === activeProject.id);
+    const nextIndex = (currentIndex + direction + filtered.length) % filtered.length;
+    setActiveId(filtered[nextIndex].id);
   };
 
   return (
@@ -81,7 +109,7 @@ export default function Work() {
           </nav>
 
           <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="md:col-span-7 lg:col-span-7">
+            <div className="md:col-span-1 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 Concept Work.
                 <span className="block text-gradient-cyan">Real Impact.</span>
@@ -138,7 +166,7 @@ export default function Work() {
         </Container>
       </section>
 
-      {/* Split-panel Interactive Showcase */}
+      {/* Interactive Project Carousel */}
       <Section id="work-showcase">
         {/* Category Filter */}
         <div
@@ -166,67 +194,74 @@ export default function Work() {
           })}
         </div>
 
-        <div className="grid items-stretch gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Vertical Selector List + Quote */}
-          <div className="flex flex-col justify-between md:col-span-5 lg:col-span-5">
-            <div
-              role="tablist"
-              aria-label="Concept projects"
-              aria-orientation="vertical"
-              className="border-l border-border-subtle"
-            >
-              {filtered.map((project) => {
-                const isActive = project.id === activeProject.id;
-                return (
-                  <button
-                    key={project.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveId(project.id)}
-                    className={`group relative -ml-px flex w-full flex-col items-start border-l-2 py-3.5 pl-5 pr-3 text-left transition-all ${
-                      isActive
-                        ? 'border-brand-primary text-text-primary'
-                        : 'border-transparent text-text-muted hover:border-border-cyan hover:text-text-secondary'
-                    }`}
-                  >
-                    <span
-                      className={`text-base sm:text-lg transition-colors ${
-                        isActive ? 'font-bold text-text-primary' : 'font-medium'
-                      }`}
-                    >
-                      {project.title}
-                    </span>
-                    <span className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                      {project.category}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Bottom Editorial Quote */}
-            <div className="mt-10 border-t border-border-subtle pt-6 lg:mt-12">
-              <p className="text-sm font-medium leading-relaxed text-text-primary sm:text-base">
-                {activeProject.quote}
-              </p>
-              <p className="mt-2 font-mono text-xs uppercase tracking-wider text-text-muted">
-                {activeProject.category} Architecture Target
-              </p>
+        <div
+          className="mx-auto max-w-5xl"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Concept projects"
+          onMouseEnter={() => setIsHoverPaused(true)}
+          onMouseLeave={() => setIsHoverPaused(false)}
+          onFocusCapture={(event) => {
+            if (!event.target.closest('[data-autoplay-toggle]')) {
+              setIsAutoplayPaused(true);
+            }
+          }}
+        >
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-xs uppercase tracking-wider text-text-muted" aria-live="off">
+              Project {String(filtered.findIndex((project) => project.id === activeProject.id) + 1).padStart(2, '0')}
+              {' / '}
+              {String(filtered.length).padStart(2, '0')}
+            </p>
+            <div className="flex items-center gap-2" role="group" aria-label="Project carousel controls">
+              <button
+                type="button"
+                onClick={() => moveProject(-1)}
+                disabled={filtered.length < 2}
+                aria-label="Previous project"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-bg-card text-text-secondary transition-colors hover:border-border-cyan hover:text-brand-accessible disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              {!prefersReducedMotion && filtered.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setIsAutoplayPaused((paused) => !paused)}
+                  data-autoplay-toggle
+                  aria-label={isAutoplayPaused ? 'Resume automatic project rotation' : 'Pause automatic project rotation'}
+                  aria-pressed={isAutoplayPaused}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-bg-card text-text-secondary transition-colors hover:border-border-cyan hover:text-brand-accessible"
+                >
+                  {isAutoplayPaused ? (
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => moveProject(1)}
+                disabled={filtered.length < 2}
+                aria-label="Next project"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-bg-card text-text-secondary transition-colors hover:border-border-cyan hover:text-brand-accessible disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
-
-          {/* Right Column: Metrics + Problem / Solution Showcase Card */}
-          <div className="md:col-span-7 lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.id}
-                role="tabpanel"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Project ${filtered.findIndex((project) => project.id === activeProject.id) + 1} of ${filtered.length}: ${activeProject.title}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -16 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
                 className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-card shadow-card-elevated"
+                aria-live="off"
               >
                 {/* Top Metrics Strip */}
                 <div className="grid grid-cols-1 divide-y divide-border-subtle border-b border-border-subtle bg-bg-elevated/60 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
@@ -323,6 +358,14 @@ export default function Work() {
                 </div>
               </motion.div>
             </AnimatePresence>
+
+          <div className="mt-5 border-t border-border-subtle pt-5">
+            <p className="text-sm font-medium leading-relaxed text-text-primary sm:text-base">
+              {activeProject.quote}
+            </p>
+            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-text-muted">
+              {activeProject.category} Architecture Target
+            </p>
           </div>
         </div>
 

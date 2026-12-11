@@ -204,7 +204,7 @@ export function WhyUsSection() {
             <Link
               to="/about"
               aria-label="Learn more about WEBZO"
-              className="group relative hidden h-24 w-24 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-bg-card shadow-sm transition-colors hover:border-border-cyan sm:flex"
+              className="group relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-bg-card shadow-sm transition-colors hover:border-border-cyan sm:h-24 sm:w-24"
             >
               <motion.svg
                 viewBox="0 0 100 100"
@@ -289,10 +289,6 @@ export function WhyUsSection() {
             whileHover={cardHover}
             className="group flex h-full min-h-[240px] flex-col justify-between rounded-3xl border border-border-cyan/40 bg-gradient-to-b from-brand-primary/15 via-bg-card to-bg-card p-5 transition-colors duration-300 hover:border-border-cyan hover:shadow-card-elevated"
           >
-            <span className="inline-flex w-fit items-center rounded-full border border-border-subtle bg-bg-secondary px-2.5 py-1 font-mono text-[10px] font-medium text-text-muted">
-              #standards
-            </span>
-
             <div className="my-4 grid grid-cols-2 gap-2.5">
               {PILLAR_ICONS.map((item, idx) => {
                 const Icon = item.icon;

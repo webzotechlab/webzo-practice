@@ -87,8 +87,8 @@ Inside `<BrowserRouter>`, `<Layout />` renders the persistent `<Header />`, `<Na
    - `navigationSlice` controls `isOverlayOpen` for `<NavigationOverlay />` (see `src/features/navigation/navigationSlice.js`, `src/components/navigation/NavigationOverlay.jsx`).
 
 3. **Interactive Concept Work Showcase (`/work`):**
-   - `Work` renders category filter pills (`All`, `E-commerce`, `SaaS`, `AI`) and a split-panel selector list backed by `src/data/projects.js` (see `src/pages/Work.jsx`, `src/data/projects.js`).
-   - Selecting a project updates the KPI metrics strip, Problem vs. Solution comparison cards, tech stack pills, and editorial quote with `framer-motion` transitions respecting `useReducedMotion()` (see `src/pages/Work.jsx`).
+   - `Work` renders category filter pills (`All`, `E-commerce`, `SaaS`, `AI`) and an auto-advancing project carousel backed by `src/data/projects.js` (see `src/pages/Work.jsx`, `src/data/projects.js`).
+   - Carousel controls allow manual navigation and pausing; rotation pauses during interaction and respects `useReducedMotion()`. Each slide presents KPI metrics, Problem vs. Solution cards, tech stack pills, and an editorial quote (see `src/pages/Work.jsx`).
 
 4. **Inquiry & Contact Forms (`/contact`, `/start-project`):**
    - `ContactForm` validates `name`, `email` (regex), and `message` (minimum 10 characters), ignores submissions if the hidden `website` honeypot field is filled, and supports optional `phone` and `company` fields via `showExtendedFields` (see `src/components/common/ContactForm.jsx`).

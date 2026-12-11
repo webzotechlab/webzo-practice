@@ -1,9 +1,9 @@
 import { forwardRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { selectThemeMode, toggleTheme } from '../../features/theme/themeSlice';
-import { openOverlay, selectIsOverlayOpen } from '../../features/navigation/navigationSlice';
+import { toggleOverlay, selectIsOverlayOpen } from '../../features/navigation/navigationSlice';
 import { LogoMark } from '../common/LogoMark';
 
 const HEADER_LINKS = [
@@ -30,7 +30,7 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
         </Link>
 
 
-        <nav aria-label="Main navigation" className="hidden items-center md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center min-[851px]:flex">
           {HEADER_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -63,22 +63,25 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
 
           <Link
             to="/start-project"
-            className="navbar-cta inline-flex min-h-9 items-center justify-center rounded-full border px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:px-4"
+            className="navbar-cta hidden min-h-9 items-center justify-center rounded-full border px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:inline-flex sm:px-4"
           >
-            <span className="hidden sm:inline">Start a Project</span>
-            <span className="sm:hidden">Start</span>
+            Start a Project
           </Link>
 
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => dispatch(openOverlay())}
+            onClick={() => dispatch(toggleOverlay())}
             aria-expanded={isOverlayOpen}
             aria-controls="nav-overlay"
-            aria-label="Open navigation menu"
-            className="navbar-icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full border text-text-primary transition-colors duration-200 md:hidden"
+            aria-label={isOverlayOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="navbar-icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full border text-text-primary transition-colors duration-200 min-[851px]:hidden"
           >
-            <Menu className="h-4 w-4" aria-hidden="true" />
+            {isOverlayOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>

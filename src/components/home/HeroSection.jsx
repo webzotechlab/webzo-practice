@@ -73,7 +73,7 @@ export function HeroSection() {
       <Container className="relative">
         <div className="grid items-center gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Left column: Copy & CTAs */}
-          <div className="md:col-span-7 lg:col-span-7">
+          <div className="md:col-span-1 lg:col-span-7">
             <h1 className="text-display-xl font-extrabold text-text-primary">
               <span className="sr-only">
                 We build websites, mobile apps, SaaS platforms, and AI tools, engineered to last.
@@ -114,7 +114,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: Interactive Webzo particle logo */}
-          <div className="flex items-center justify-center md:col-span-5 lg:col-span-5">
+          <div className="flex items-center justify-center md:col-span-1 lg:col-span-5">
             <InteractiveLogoParticles />
           </div>
         </div>

@@ -373,6 +373,12 @@
   }
 }
 
+@media (min-width: 640px) and (max-width: 850px) {
+  .tablet-hide-particle-logo {
+    display: none;
+  }
+}
+
 [data-theme='light'] .text-gradient-cyan {
   background: linear-gradient(135deg, #06636d 0%, #087f8c 100%);
   -webkit-background-clip: text;

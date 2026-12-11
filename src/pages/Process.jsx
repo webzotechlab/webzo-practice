@@ -6,7 +6,6 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from 'framer-motion';
 import {
   ArrowRight,
@@ -55,10 +54,6 @@ export default function Process() {
     mass: 0.25,
     restDelta: 0.001,
   });
-
-  const logoPathLength = useTransform(smoothProgress, [0, 1], [0.25, 1]);
-  const logoRingRotate = useTransform(smoothProgress, [0, 1], [0, 360]);
-  const logoDotRotate = useTransform(smoothProgress, [0, 1], [0, 360]);
 
   const handleSelectStage = (idx) => {
     setActiveIndex(idx);
@@ -114,7 +109,7 @@ export default function Process() {
           </nav>
 
           <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="md:col-span-7 lg:col-span-7">
+            <div className="md:col-span-1 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 From idea to
                 <span className="block text-gradient-cyan">production</span>
@@ -180,101 +175,8 @@ export default function Process() {
 
         <Container className="relative">
           <div className="grid items-start gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
-            {/* Left Sticky Column: Scroll-Driven Webzo Logo on top + Heading below */}
-            <div className="md:sticky md:top-28 lg:sticky lg:top-28 md:col-span-5 lg:col-span-5">
-              {/* Scroll-Reactive Webzo Logo Ring + Orbiting Dot */}
-              <div className="mb-10 flex items-center justify-center lg:justify-start">
-                <div className="relative flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
-                  {/* Soft radial cyan glow (pure gradient, zero blur filter) */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-2 rounded-full"
-                    style={{
-                      background:
-                        'radial-gradient(circle, rgba(9, 202, 219, 0.18) 0%, rgba(9, 202, 219, 0) 68%)',
-                    }}
-                  />
-                  <motion.div
-                    aria-hidden="true"
-                    animate={
-                      prefersReducedMotion
-                        ? undefined
-                        : { scale: [0.9, 1.08, 0.9], opacity: [0.2, 0.45, 0.2] }
-                    }
-                    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                    className="pointer-events-none absolute inset-10 rounded-full bg-brand-primary/25 blur-2xl"
-                  />
-
-                  {/* Scroll-driven Webzo Logo: Step 1 start & Step 4 end match Webzo mark */}
-                  <svg
-                    viewBox="0 0 240 240"
-                    className="h-full w-full overflow-visible will-change-transform"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="process-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#32e5f2" />
-                        <stop offset="100%" stopColor="#087f8c" />
-                      </linearGradient>
-                    </defs>
-
-                    {/* Subtle track ring */}
-                    <circle
-                      cx="120"
-                      cy="120"
-                      r="90"
-                      fill="none"
-                      stroke="var(--border-subtle)"
-                      strokeWidth="12"
-                      strokeOpacity="0.45"
-                    />
-
-                    {/* Outer ring: rotates 0 -> 360 and closes 0.25 -> 1 */}
-                    <motion.g
-                      style={{
-                        originX: '120px',
-                        originY: '120px',
-                        rotate: prefersReducedMotion ? 0 : logoRingRotate,
-                      }}
-                    >
-                      <motion.circle
-                        cx="120"
-                        cy="120"
-                        r="90"
-                        fill="none"
-                        stroke="url(#process-logo-grad)"
-                        strokeWidth="14"
-                        strokeLinecap="round"
-                        style={{
-                          pathLength: prefersReducedMotion ? 1 : logoPathLength,
-                        }}
-                      />
-                    </motion.g>
-
-                    {/* Inner dot: orbits 0 -> 360 back to upper-left Webzo position */}
-                    <motion.g
-                      style={{
-                        originX: '120px',
-                        originY: '120px',
-                        rotate: prefersReducedMotion ? 0 : logoDotRotate,
-                      }}
-                    >
-                      <circle
-                        cx="86.25"
-                        cy="86.25"
-                        r="22"
-                        fill="url(#process-logo-grad)"
-                      />
-                    </motion.g>
-                  </svg>
-
-                  {/* Active stage pill in bottom-right of ring */}
-                  <div className="absolute -bottom-1 right-2 rounded-full border border-border-cyan/60 bg-bg-card/95 px-3 py-1 font-mono text-xs font-semibold text-brand-accessible shadow-sm">
-                    Stage {processSteps[activeIndex]?.step} / 04
-                  </div>
-                </div>
-              </div>
-
+            {/* Left Sticky Column: Process overview */}
+            <div className="md:sticky md:top-28 lg:sticky lg:top-28 md:col-span-1 lg:col-span-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-border-cyan/60 bg-bg-card/95 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-brand-accessible shadow-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
                 04 • Process
@@ -295,7 +197,7 @@ export default function Process() {
               ref={stepsListRef}
               role="tablist"
               aria-label="Process stages"
-              className="relative pl-8 sm:pl-10 md:col-span-7 lg:col-span-7"
+              className="relative pl-8 sm:pl-10 md:col-span-1 lg:col-span-7"
             >
               {/* Vertical base track + scroll-driven cyan fill */}
               <div
@@ -478,7 +380,7 @@ export default function Process() {
         <Container className="relative">
           <div className="grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
             {/* Left heading column */}
-            <div className="md:col-span-4 lg:col-span-4">
+            <div className="md:col-span-1 lg:col-span-4">
               <Reveal>
                 <h2 className="text-display-md font-bold tracking-tight text-text-primary">
                   Common questions
@@ -500,7 +402,7 @@ export default function Process() {
             </div>
 
             {/* Right FAQ accordion */}
-            <div className="space-y-3 md:col-span-8 lg:col-span-8">
+            <div className="space-y-3 md:col-span-1 lg:col-span-8">
               {processFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 const btnId = `process-faq-btn-${faq.id}`;
