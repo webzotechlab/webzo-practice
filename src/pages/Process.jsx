@@ -194,6 +194,16 @@ export default function Process() {
                         'radial-gradient(circle, rgba(9, 202, 219, 0.18) 0%, rgba(9, 202, 219, 0) 68%)',
                     }}
                   />
+                  <motion.div
+                    aria-hidden="true"
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : { scale: [0.9, 1.08, 0.9], opacity: [0.2, 0.45, 0.2] }
+                    }
+                    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-10 rounded-full bg-brand-primary/25 blur-2xl"
+                  />
 
                   {/* Scroll-driven Webzo Logo: Step 1 start & Step 4 end match Webzo mark */}
                   <svg
@@ -313,6 +323,8 @@ export default function Process() {
                       onClick={() => handleSelectStage(idx)}
                       initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                       whileInView={{ opacity: 1, y: 0 }}
+                      whileHover={prefersReducedMotion ? undefined : { y: -4, scale: 1.01 }}
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.995 }}
                       viewport={{ once: true, amount: 0.3 }}
                       transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeOut' }}
                       onViewportEnter={() => {
@@ -323,17 +335,29 @@ export default function Process() {
                       {/* Timeline node dot on the left spine */}
                       <span
                         aria-hidden="true"
-                        className={`absolute -left-[25px] top-8 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 sm:-left-[30px] ${
-                          isActive
-                            ? 'scale-125 border-brand-bright bg-[#0b1014] shadow-[0_0_14px_rgba(9,202,219,0.8)]'
-                            : isPassed
+                        className="absolute -left-[25px] top-8 z-10 flex h-4 w-4 items-center justify-center sm:-left-[30px]"
+                      >
+                        <span
+                          className={`relative flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                            isActive
+                              ? 'scale-125 border-brand-bright bg-[#0b1014] shadow-[0_0_14px_rgba(9,202,219,0.8)]'
+                              : isPassed
                               ? 'border-brand-primary bg-brand-primary/35'
                               : 'border-border-subtle bg-bg-card group-hover:border-brand-primary/70'
-                        }`}
-                      >
-                        {isActive && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
-                        )}
+                          }`}
+                        >
+                          {isActive && !prefersReducedMotion && (
+                            <motion.span
+                              aria-hidden="true"
+                              animate={{ scale: [0.8, 1.8], opacity: [0.65, 0] }}
+                              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+                              className="absolute inset-[-4px] rounded-full border border-brand-bright"
+                            />
+                          )}
+                          {isActive && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
+                          )}
+                        </span>
                       </span>
 
                       {/* Stage Card (lightweight GPU compositing for 60fps scroll) */}
@@ -344,6 +368,19 @@ export default function Process() {
                             : 'border-border-subtle/80 bg-bg-card/75 hover:border-border-cyan/50 hover:bg-bg-card/90'
                         }`}
                       >
+                        {isActive && !prefersReducedMotion && (
+                          <motion.div
+                            aria-hidden="true"
+                            animate={{ x: ['-120%', '320%'] }}
+                            transition={{
+                              duration: 3.2,
+                              repeat: Infinity,
+                              repeatDelay: 1.6,
+                              ease: 'easeInOut',
+                            }}
+                            className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-brand-primary/[0.08] to-transparent"
+                          />
+                        )}
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
                             <span
@@ -422,6 +459,7 @@ export default function Process() {
                   <EditorialCard
                     item={{ ...item, tag: item.day, icon: Icon }}
                     index={idx}
+                    numberStyle="gradient"
                   />
                 </Reveal>
               );

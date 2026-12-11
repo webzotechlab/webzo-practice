@@ -3,11 +3,48 @@ import { ArrowUpRight } from 'lucide-react';
 import { CountUp } from '../animations/CountUp';
 import { useDeviceCapabilities } from '../../hooks/useDeviceCapabilities';
 
-export function EditorialCard({ item, index, isActive = false, onSelect }) {
+const NUMBER_STYLES = {
+  default: {
+    inactive: 'text-text-primary/[0.035] dark:text-white/[0.055]',
+    active: 'text-brand-primary/10 dark:text-brand-primary/15',
+  },
+  aqua: {
+    inactive:
+      'text-brand-accessible/15 group-hover:text-brand-accessible/25 dark:text-brand-primary/10 dark:group-hover:text-brand-primary/20',
+    active: 'text-brand-accessible/25 dark:text-brand-primary/25',
+  },
+  outline: {
+    inactive: 'text-transparent',
+    active: 'text-transparent',
+  },
+  gradient: {
+    inactive:
+      'bg-gradient-to-b from-brand-dark/25 via-brand-primary/20 to-brand-bright/10 bg-clip-text text-transparent',
+    active:
+      'bg-gradient-to-b from-brand-dark/45 via-brand-primary/35 to-brand-bright/20 bg-clip-text text-transparent',
+  },
+  glow: {
+    inactive:
+      'text-brand-accessible/10 drop-shadow-[0_0_14px_rgba(9,202,219,0.18)] group-hover:text-brand-accessible/20',
+    active:
+      'text-brand-accessible/25 drop-shadow-[0_0_20px_rgba(9,202,219,0.3)]',
+  },
+};
+
+export function EditorialCard({
+  item,
+  index,
+  isActive = false,
+  onSelect,
+  numberStyle = 'default',
+}) {
   const { prefersReducedMotion } = useDeviceCapabilities();
   const Icon = item.icon;
   const isInteractive = typeof onSelect === 'function';
   const ordinal = String(index + 1).padStart(2, 'O');
+  const numberClass =
+    NUMBER_STYLES[numberStyle]?.[isActive ? 'active' : 'inactive'] ||
+    NUMBER_STYLES.default[isActive ? 'active' : 'inactive'];
   const lightBackdrop =
     item.lightBackdrop ||
     (index % 2 === 0
@@ -86,10 +123,17 @@ export function EditorialCard({ item, index, isActive = false, onSelect }) {
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute -bottom-8 right-1 font-mono text-[9rem] font-black leading-none transition-all duration-500 sm:text-[10rem] ${
-          isActive
-            ? 'translate-y-0 text-brand-primary/10 dark:text-brand-primary/15'
-            : 'translate-y-3 text-text-primary/[0.035] group-hover:translate-y-0 dark:text-white/[0.055]'
-        }`}
+          isActive ? 'translate-y-0' : 'translate-y-3 group-hover:translate-y-0'
+        } ${numberClass}`}
+        style={
+          numberStyle === 'outline'
+            ? {
+                WebkitTextStroke: isActive
+                  ? '1.5px color-mix(in srgb, var(--brand-accessible) 65%, transparent)'
+                  : '1px color-mix(in srgb, var(--text-secondary) 40%, transparent)',
+              }
+            : undefined
+        }
       >
         {ordinal}
       </span>

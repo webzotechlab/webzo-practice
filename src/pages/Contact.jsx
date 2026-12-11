@@ -280,6 +280,7 @@ export default function Contact() {
               <PrincipleCard
                 item={item}
                 index={idx}
+                numberStyle="outline"
                 isActive={activeStep === idx}
                 onSelect={() => setActiveStep(idx)}
               />

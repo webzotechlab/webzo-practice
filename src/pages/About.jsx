@@ -204,6 +204,7 @@ export default function About() {
               <PrincipleCard
                 item={item}
                 index={idx}
+                numberStyle="aqua"
                 isActive={activePrinciple === idx}
                 onSelect={() => setActivePrinciple(idx)}
               />

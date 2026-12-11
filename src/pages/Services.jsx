@@ -420,7 +420,7 @@ export default function Services() {
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {ENGAGEMENT_MODELS.map((item, index) => (
                 <Reveal key={item.title} delay={index * 0.06} className="h-full">
-                  <EditorialCard item={item} index={index} />
+                  <EditorialCard item={item} index={index} numberStyle="glow" />
                 </Reveal>
               ))}
             </div>

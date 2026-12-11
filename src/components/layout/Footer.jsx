@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Github, Linkedin, Mail, Phone, Twitter } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { services } from '../../data/services';
@@ -20,7 +21,7 @@ export function Footer() {
   ].filter((item) => Boolean(item.url));
 
   return (
-    <footer className="border-t border-border-subtle bg-bg-secondary">
+    <footer className="border-t-2 border-brand-primary/80 bg-bg-secondary">
       <Container className="pb-24 pt-14 sm:pb-16 lg:pt-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
@@ -126,15 +127,33 @@ export function Footer() {
           </div>
         </div>
 
+        <div aria-hidden="true" className="mt-16  overflow-hidden sm:mt-20">
+          <p className="whitespace-nowrap text-center text-[clamp(6rem,23vw,22rem)] font-black leading-[1.05] tracking-tighter pb-[0.08em] text-text-primary/[0.035]">
+            <span className="bg-gradient-to-r from-brand-dark via-brand-primary to-brand-bright  bg-clip-text text-transparent">
+              WEB
+            </span>
+            <span
+              className="text-transparent "
+              style={{
+                WebkitTextStroke:
+                  '1px color-mix(in srgb, var(--text-secondary) 28%, transparent)',
+              }}
+            >
+              ZO
+            </span>
+          </p>
+        </div>
+
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-4 border-t border-border-subtle pt-8 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-3">
             <Link to="/privacy" className="py-1 transition-colors hover:text-text-primary">
               Privacy Policy
             </Link>
+            <span aria-hidden="true">·</span>
             <Link to="/terms" className="py-1 transition-colors hover:text-text-primary">
               Terms &amp; Conditions
             </Link>
