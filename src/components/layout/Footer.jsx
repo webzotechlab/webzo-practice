@@ -23,7 +23,7 @@ export function Footer() {
   return (
     <footer className="border-t-2 border-brand-primary/80 bg-bg-secondary">
       <Container className="pb-24 pt-14 sm:pb-16 lg:pt-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 xl:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex min-h-[44px] items-center">
@@ -127,12 +127,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="mt-14 overflow-hidden sm:mt-16">
-          <p className="whitespace-nowrap pb-[0.06em] text-center text-[clamp(3.25rem,22vw,19rem)] font-extrabold uppercase leading-[0.9] ">
-            <span className="footer-wordmark-web pr-2 tracking-[-0.06em]">WEB</span>
-            <span className="footer-wordmark-zo tracking-[-0.08em]">ZO</span>
-          </p>
-        </div>
+        
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-4 border-t border-border-subtle pt-8 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">

@@ -44,9 +44,9 @@ export function FaqSection() {
         />
 
         {/* Structure like Image 2: Left CTA card + Right stacked FAQ accordions */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left Column: Frosted-Glass CTA Card */}
-          <aside className="relative flex flex-col items-center justify-between overflow-hidden rounded-3xl border border-border-cyan/50 bg-bg-card/50 p-8 text-center backdrop-blur-xl shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] lg:col-span-4">
+          <aside className="relative flex flex-col items-center justify-between overflow-hidden rounded-3xl border border-border-cyan/50 bg-bg-card/50 p-8 text-center backdrop-blur-xl shadow-[0_16px_48px_-12px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] md:col-span-4 lg:col-span-4">
             {/* Subtle internal glass sheen */}
             <div
               aria-hidden="true"
@@ -96,7 +96,7 @@ export function FaqSection() {
           </aside>
 
           {/* Right Column: Frosted-Glass Stacked Accordion Bars (Style like Image 1) */}
-          <div className="flex flex-col justify-center space-y-3.5 lg:col-span-8">
+          <div className="flex flex-col justify-center space-y-3.5 md:col-span-8 lg:col-span-8">
             {faqItems.map((item, index) => {
               const isOpen = openId === item.id;
               const buttonId = `faq-btn-${item.id}`;

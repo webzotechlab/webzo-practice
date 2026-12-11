@@ -146,8 +146,8 @@ export default function Contact() {
             <span className="font-medium text-text-primary">Contact</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="md:col-span-7 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 Let&apos;s build
                 <span className="block">
@@ -169,9 +169,9 @@ export default function Contact() {
 
       {/* Main Contact Split Section */}
       <Section className="pb-10 sm:pb-14">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-start gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Info & Direct Contact Cards */}
-          <div className="lg:col-span-5">
+          <div className="md:col-span-5 lg:col-span-5">
             <Reveal>
               <h2 className="text-display-md font-extrabold tracking-tight text-text-primary">
                 Tell us what you are building
@@ -250,7 +250,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Elevated Form Card */}
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7 lg:col-span-7">
             <Reveal delay={0.08}>
               <div className="rounded-2xl border border-border-subtle bg-bg-card p-6 shadow-card-elevated sm:p-8">
                 <ContactForm compact showExtendedFields showBudgetRange={false} />
@@ -273,7 +273,7 @@ export default function Contact() {
 
         <div
           aria-label="Project process steps"
-          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         >
           {NEXT_STEPS.map((item, idx) => (
             <Reveal key={item.step} delay={idx * 0.06} className="h-full">
@@ -291,8 +291,8 @@ export default function Contact() {
 
       {/* Our Office / Remote Studio Card */}
       <Section className="py-10 sm:py-14">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-5">
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="md:col-span-5 lg:col-span-5">
             <span className="inline-block h-1 w-8 rounded-full bg-brand-primary" aria-hidden="true" />
             <h2 className="mt-3 text-display-md font-extrabold tracking-tight text-text-primary">
               Our Office
@@ -324,7 +324,7 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-7">
+          <Reveal delay={0.08} className="md:col-span-7 lg:col-span-7">
             <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary p-6 shadow-card-elevated">
               <div
                 aria-hidden="true"

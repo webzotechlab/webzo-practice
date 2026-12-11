@@ -184,7 +184,7 @@ export function TechStackSection() {
             <MarqueeRow items={filteredTech} rowKey={`cat-${selectedCategory}`} />
           </div>
         ) : (
-          <div className="relative flex flex-wrap items-center justify-center gap-5 px-6 pb-10 pt-20 sm:px-10">
+          <div className="relative flex flex-wrap items-center justify-center gap-5 px-6 pb-10 pt-20 md:px-8 sm:px-10">
             {filteredTech.map((item) => (
               <TechTile key={item.name} item={item} />
             ))}

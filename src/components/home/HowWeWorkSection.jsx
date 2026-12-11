@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from 'framer-motion';
 import { Check, Clock, Gauge, Layers, TrendingUp } from 'lucide-react';
 import { Section } from '../ui/Section';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -71,69 +79,111 @@ const TABS = [
   },
 ];
 
-const AUTO_ROTATE_MS = 5000;
+const VISUAL_ICONS = { gauge: Gauge, bars: TrendingUp, sprint: Layers, clock: Clock };
 
-function VisualFrame({ tag, children }) {
+function VisualFrame({ tag, type, children }) {
+  const Icon = VISUAL_ICONS[type] || Gauge;
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-br from-bg-secondary via-bg-secondary to-brand-primary/5 p-5 shadow-inner sm:p-6">
-      <div className="mb-4 flex items-center justify-between border-b border-border-subtle/70 pb-3">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-          {tag}
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-brand-accessible">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-primary" />
-          Active
-        </span>
+    <div className="rounded-2xl bg-gradient-to-br from-brand-primary/70 via-border-subtle to-brand-primary/10 p-px shadow-[0_24px_60px_-16px_rgba(0,0,0,0.35)]">
+      <div className="relative overflow-hidden rounded-[15px] bg-bg-card p-4">
+        {/* glow + dot grid */}
+        <div
+          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-primary/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(var(--border-subtle)_1px,transparent_1px)] [background-size:14px_14px]"
+          aria-hidden="true"
+        />
+        <div className="relative">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-text-primary">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-accessible">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              {tag}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 px-2 py-0.5 text-[11px] font-semibold text-brand-accessible">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-primary" />
+              Live
+            </span>
+          </div>
+          {children}
+        </div>
       </div>
-      {children}
     </div>
   );
 }
 
 function TabVisual({ type, tag, reducedMotion }) {
   if (type === 'gauge') {
+    const metrics = [
+      { k: 'FCP', v: '< 0.8s', w: 92 },
+      { k: 'LCP', v: '< 1.2s', w: 88 },
+      { k: 'CLS', v: '0.00', w: 100 },
+    ];
     return (
-      <VisualFrame tag={tag}>
+      <VisualFrame tag={tag} type={type}>
         <div className="flex flex-col items-center">
-          <svg viewBox="0 0 160 100" className="w-44 drop-shadow-sm" aria-hidden="true">
-            <defs>
-              <linearGradient id="howWeWorkGauge" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="var(--brand-dark)" />
-                <stop offset="100%" stopColor="var(--brand-primary)" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M 20 85 A 60 60 0 0 1 140 85"
-              fill="none"
-              stroke="var(--border-subtle)"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <motion.path
-              d="M 20 85 A 60 60 0 0 1 140 85"
-              fill="none"
-              stroke="url(#howWeWorkGauge)"
-              strokeWidth="12"
-              strokeLinecap="round"
-              initial={{ pathLength: reducedMotion ? 0.94 : 0.1 }}
-              animate={{ pathLength: 0.94 }}
-              transition={{ duration: reducedMotion ? 0 : 0.8, ease: 'easeOut' }}
-            />
-          </svg>
-          <p className="-mt-2 font-mono text-3xl font-extrabold text-text-primary">95+</p>
-          <p className="mt-0.5 font-mono text-xs text-text-muted">Lighthouse performance target</p>
+          <div className="relative">
+            <svg viewBox="0 0 160 100" className="w-52" aria-hidden="true">
+              <defs>
+                <linearGradient id="howWeWorkGauge" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="var(--brand-dark)" />
+                  <stop offset="100%" stopColor="var(--brand-primary)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 8 85 A 72 72 0 0 1 152 85"
+                fill="none"
+                stroke="var(--border-subtle)"
+                strokeWidth="2"
+                strokeDasharray="1.5 5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 22 85 A 58 58 0 0 1 138 85"
+                fill="none"
+                stroke="var(--border-subtle)"
+                strokeWidth="11"
+                strokeLinecap="round"
+              />
+              <motion.path
+                d="M 22 85 A 58 58 0 0 1 138 85"
+                fill="none"
+                stroke="url(#howWeWorkGauge)"
+                strokeWidth="11"
+                strokeLinecap="round"
+                style={{ filter: 'drop-shadow(0 0 5px var(--brand-primary))' }}
+                initial={{ pathLength: reducedMotion ? 0.95 : 0.1 }}
+                animate={{ pathLength: 0.95 }}
+                transition={{ duration: reducedMotion ? 0 : 0.9, ease: 'easeOut' }}
+              />
+            </svg>
+            <div className="absolute inset-x-0 bottom-0 text-center">
+              <p className="text-4xl font-extrabold leading-none tracking-tight text-text-primary">
+                95<span className="text-brand-primary">+</span>
+              </p>
+              <p className="mt-1 text-[11px] font-medium text-text-muted">Lighthouse score</p>
+            </div>
+          </div>
+
           <div className="mt-4 grid w-full grid-cols-3 gap-2">
-            {[
-              { k: 'FCP', v: '< 0.8s' },
-              { k: 'LCP', v: '< 1.2s' },
-              { k: 'CLS', v: '0.00' },
-            ].map((m) => (
+            {metrics.map((m, i) => (
               <div
                 key={m.k}
-                className="rounded-lg border border-border-subtle bg-bg-card px-2 py-1.5 text-center"
+                className="rounded-xl border border-border-subtle bg-bg-secondary/70 px-2.5 py-2"
               >
-                <p className="font-mono text-[10px] text-text-muted">{m.k}</p>
-                <p className="font-mono text-xs font-bold text-text-primary">{m.v}</p>
+                <p className="text-[10px] font-semibold text-text-muted">{m.k}</p>
+                <p className="mt-0.5 font-mono text-xs font-bold text-text-primary">{m.v}</p>
+                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-border-subtle">
+                  <motion.div
+                    className="h-full rounded-full bg-brand-primary"
+                    initial={{ width: reducedMotion ? `${m.w}%` : 0 }}
+                    animate={{ width: `${m.w}%` }}
+                    transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.15 + i * 0.1 }}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -144,82 +194,135 @@ function TabVisual({ type, tag, reducedMotion }) {
 
   if (type === 'bars') {
     const bars = [
-      { h: 42, label: 'API' },
-      { h: 60, label: 'UI' },
-      { h: 78, label: 'CI' },
-      { h: 94, label: 'Scale' },
+      { h: 38, label: 'API', v: '1×' },
+      { h: 56, label: 'UI', v: '2×' },
+      { h: 76, label: 'CI', v: '3×' },
+      { h: 96, label: 'Scale', v: '5×' },
     ];
     return (
-      <VisualFrame tag={tag}>
-        <div className="flex h-32 items-end justify-center gap-4 pt-2">
-          {bars.map((bar, i) => (
-            <div key={bar.label} className="flex h-full flex-col items-center justify-end gap-2">
-              <motion.div
-                initial={{ height: reducedMotion ? `${bar.h}%` : '15%' }}
-                animate={{ height: `${bar.h}%` }}
-                transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : i * 0.08 }}
-                className="w-9 rounded-t-lg bg-gradient-to-t from-brand-dark/80 via-brand-primary/80 to-brand-primary shadow-sm"
+      <VisualFrame tag={tag} type={type}>
+        <div className="relative">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28" aria-hidden="true">
+            {[0, 33, 66, 100].map((p) => (
+              <div
+                key={p}
+                className="absolute inset-x-0 border-t border-dashed border-border-subtle"
+                style={{ top: `${p}%` }}
               />
-              <span className="font-mono text-[11px] font-medium text-text-muted">
+            ))}
+          </div>
+          <div className="relative flex h-28 items-end justify-between gap-3 px-1">
+            {bars.map((bar, i) => (
+              <div key={bar.label} className="flex h-full flex-1 flex-col items-center justify-end">
+                <span className="mb-1 font-mono text-[10px] font-bold text-brand-accessible">{bar.v}</span>
+                <motion.div
+                  initial={{ height: reducedMotion ? `${bar.h}%` : '8%' }}
+                  animate={{ height: `${bar.h}%` }}
+                  transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full max-w-[34px] rounded-t-lg bg-gradient-to-t from-brand-dark/70 to-brand-primary shadow-[0_0_14px_-2px_var(--brand-primary)]"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-1.5 flex justify-between gap-3 px-1">
+            {bars.map((bar) => (
+              <span key={bar.label} className="flex-1 text-center text-[11px] font-medium text-text-muted">
                 {bar.label}
               </span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-        <p className="mt-4 text-center font-mono text-xs text-text-muted">
-          Modular throughput &bull; zero bottlenecks
-        </p>
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-border-subtle bg-bg-secondary/70 px-3 py-2">
+          <span className="text-[11px] font-medium text-text-muted">Modular throughput</span>
+          <span className="rounded-full bg-brand-primary/15 px-2 py-0.5 font-mono text-[11px] font-bold text-brand-accessible">
+            zero bottlenecks
+          </span>
+        </div>
       </VisualFrame>
     );
   }
 
   if (type === 'sprint') {
     const items = [
-      { label: 'Auth & Roles', state: 'Done', dot: 'bg-emerald-500' },
-      { label: 'Billing API', state: 'In Review', dot: 'bg-amber-500' },
-      { label: 'Staging Deploy', state: 'Live', dot: 'bg-brand-primary' },
+      { label: 'Auth & Roles', state: 'Done', p: 100, dot: 'bg-emerald-500', ring: 'ring-emerald-500/25' },
+      { label: 'Billing API', state: 'In review', p: 70, dot: 'bg-amber-500', ring: 'ring-amber-500/25' },
+      { label: 'Staging deploy', state: 'Live', p: 100, dot: 'bg-brand-primary', ring: 'ring-brand-primary/25' },
     ];
     return (
-      <VisualFrame tag={tag}>
-        <div className="space-y-2.5">
+      <VisualFrame tag={tag} type={type}>
+        <div className="relative space-y-2.5 pl-5">
+          <div className="absolute bottom-3 left-[7px] top-3 w-px bg-border-subtle" aria-hidden="true" />
           {items.map((item, i) => (
             <motion.div
               key={item.label}
-              initial={reducedMotion ? false : { opacity: 0, x: -8 }}
+              initial={reducedMotion ? false : { opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.3, delay: reducedMotion ? 0 : i * 0.08 }}
-              className="flex items-center justify-between rounded-xl border border-border-subtle bg-bg-card px-3.5 py-2.5 text-xs shadow-sm"
+              transition={{ duration: reducedMotion ? 0 : 0.3, delay: reducedMotion ? 0 : i * 0.1 }}
+              className="relative rounded-xl border border-border-subtle bg-bg-secondary/70 px-3 py-2.5"
             >
-              <span className="flex items-center gap-2.5 font-medium text-text-primary">
-                <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                {item.label}
-              </span>
-              <span className="rounded-full border border-border-cyan/50 bg-brand-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-brand-accessible">
-                {item.state}
-              </span>
+              <span
+                className={`absolute -left-[19px] top-4 h-2.5 w-2.5 rounded-full ring-4 ${item.dot} ${item.ring}`}
+                aria-hidden="true"
+              />
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-text-primary">{item.label}</span>
+                <span className="rounded-full border border-brand-primary/30 bg-brand-primary/10 px-2 py-0.5 text-[11px] font-semibold text-brand-accessible">
+                  {item.state}
+                </span>
+              </div>
+              <div className="mt-2 h-1 overflow-hidden rounded-full bg-border-subtle">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-brand-dark to-brand-primary"
+                  initial={{ width: reducedMotion ? `${item.p}%` : 0 }}
+                  animate={{ width: `${item.p}%` }}
+                  transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.2 + i * 0.1 }}
+                />
+              </div>
             </motion.div>
           ))}
         </div>
+        <p className="mt-3 text-center text-[11px] font-medium text-text-muted">New staging link every week</p>
       </VisualFrame>
     );
   }
 
   // clock
   return (
-    <VisualFrame tag={tag}>
-      <div className="flex flex-col items-center justify-center py-2">
-        <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-brand-accessible/70 bg-bg-card shadow-sm">
-          <div className="absolute inset-1.5 rounded-full border border-dashed border-border-subtle" />
+    <VisualFrame tag={tag} type={type}>
+      <div className="flex flex-col items-center">
+        <div className="relative h-28 w-28 rounded-full border border-border-subtle bg-bg-secondary/70 shadow-[inset_0_2px_8px_rgba(0,0,0,0.08),0_0_24px_-6px_var(--brand-primary)]">
+          <div className="absolute inset-2" aria-hidden="true">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute left-1/2 top-0 h-full w-px"
+                style={{ transform: `translateX(-50%) rotate(${i * 30}deg)` }}
+              >
+                <span
+                  className={`mx-auto block ${
+                    i % 3 === 0 ? 'h-2 w-0.5 bg-brand-accessible' : 'h-1.5 w-px bg-text-muted/50'
+                  }`}
+                />
+              </span>
+            ))}
+          </div>
           <motion.div
+            className="absolute inset-0"
             animate={reducedMotion ? undefined : { rotate: 360 }}
             transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-            className="absolute h-8 w-0.5 origin-bottom -translate-y-4 rounded bg-brand-accessible"
-          />
-          <span className="h-2.5 w-2.5 rounded-full bg-brand-primary shadow-sm" />
+            aria-hidden="true"
+          >
+            <span className="absolute left-1/2 top-[16%] h-[34%] w-0.5 -translate-x-1/2 rounded-full bg-brand-primary shadow-[0_0_6px_var(--brand-primary)]" />
+          </motion.div>
+          <span className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg-card bg-brand-primary" />
         </div>
-        <p className="mt-3 font-mono text-xl font-extrabold text-text-primary">&le; 2 hrs</p>
-        <p className="font-mono text-xs text-text-muted">Business-hours reply</p>
-        <span className="mt-3 rounded-full border border-border-cyan/50 bg-brand-primary/10 px-3 py-1 font-mono text-[11px] font-medium text-brand-accessible">
+
+        <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight text-text-primary">
+          &le; 2 hrs
+        </p>
+        <p className="mt-1 text-[11px] font-medium text-text-muted">Business-hours reply</p>
+        <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1 text-[11px] font-semibold text-brand-accessible">
+          <Check className="h-3 w-3" aria-hidden="true" />
           30 days free post-launch fixes
         </span>
       </div>
@@ -227,49 +330,125 @@ function TabVisual({ type, tag, reducedMotion }) {
   );
 }
 
-export function HowWeWorkSection() {
-  const prefersReducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPausedPermanently, setIsAutoPausedPermanently] = useState(false);
-  const [isHoveredOrFocused, setIsHoveredOrFocused] = useState(false);
-  const tabRefs = useRef([]);
+const CARD_W = 288;
+const CARD_H = 330;
+const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
-  const shouldAutoRotate =
-    !prefersReducedMotion && !isAutoPausedPermanently && !isHoveredOrFocused;
-
+// true on mouse/trackpad devices, false on phones/tablets
+function useHoverCapable() {
+  const [capable, setCapable] = useState(true);
   useEffect(() => {
-    if (!shouldAutoRotate) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % TABS.length);
-    }, AUTO_ROTATE_MS);
-    return () => window.clearInterval(timer);
-  }, [shouldAutoRotate]);
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setCapable(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return capable;
+}
 
-  const handleSelectTab = (index) => {
-    setIsAutoPausedPermanently(true);
-    setActiveIndex(index);
+function Row({ tab, index, isActive, hoverCapable, reduced, onEnter, onFocusRow, onToggle }) {
+  return (
+    <li className="border-b border-border-subtle last:border-b-0">
+      <button
+        type="button"
+        aria-expanded={hoverCapable ? undefined : isActive}
+        onMouseEnter={hoverCapable ? () => onEnter(index) : undefined}
+        onFocus={hoverCapable ? (e) => onFocusRow(index, e.currentTarget) : undefined}
+        onClick={hoverCapable ? undefined : () => onToggle(index)}
+        className="grid w-full grid-cols-[2rem_1fr] items-center gap-x-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible sm:grid-cols-[3rem_1fr_15rem] sm:py-7"
+      >
+        <span className="font-mono text-xs text-text-muted">{tab.step}</span>
+
+        {/* Label with a left-to-right colour fill on hover */}
+        <span className="relative block text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <span className="block text-text-primary">{tab.label}</span>
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-0 block text-brand-primary"
+            initial={false}
+            animate={{
+              clipPath: isActive
+                ? 'inset(-0.3em 0% -0.4em 0)'
+                : 'inset(-0.3em 100% -0.4em 0)',
+            }}
+            transition={{ duration: reduced ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {tab.label}
+          </motion.span>
+        </span>
+
+        <span className="hidden text-right text-sm leading-relaxed text-text-secondary sm:block">
+          {tab.heading}
+        </span>
+      </button>
+
+      {/* Phones: tap a row to open its details inline */}
+      <AnimatePresence initial={false}>
+        {!hoverCapable && isActive && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-5 pb-6 pl-12">
+              <p className="text-sm leading-relaxed text-text-secondary">{tab.description}</p>
+              <ul className="space-y-2.5">
+                {tab.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-3 text-sm text-text-primary">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-primary/15 text-brand-accessible">
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <TabVisual type={tab.visual} tag={tab.visualTag} reducedMotion={reduced} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+export function HowWeWorkSection() {
+  const reduced = useReducedMotion();
+  const hoverCapable = useHoverCapable();
+  const [active, setActive] = useState(null);
+  const listRef = useRef(null);
+
+  // Floating card: follows the cursor with a spring and leans with its speed
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 180, damping: 28, mass: 0.65 });
+  const sy = useSpring(my, { stiffness: 180, damping: 28, mass: 0.65 });
+  const lean = useSpring(
+    useTransform(useVelocity(sx), [-1200, 1200], [-8, 8], { clamp: true }),
+    { stiffness: 180, damping: 24, mass: 0.7 }
+  );
+
+  const place = (clientX, clientY) => {
+    const rect = listRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mx.set(clamp(clientX - rect.left + 24, 0, Math.max(0, rect.width - CARD_W)));
+    my.set(clamp(clientY - rect.top - CARD_H / 2, 0, Math.max(0, rect.height - CARD_H)));
   };
 
-  const handleKeyDown = (e, index) => {
-    let nextIndex = null;
-    if (e.key === 'ArrowRight') {
-      nextIndex = (index + 1) % TABS.length;
-    } else if (e.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + TABS.length) % TABS.length;
-    } else if (e.key === 'Home') {
-      nextIndex = 0;
-    } else if (e.key === 'End') {
-      nextIndex = TABS.length - 1;
-    }
-
-    if (nextIndex !== null) {
-      e.preventDefault();
-      handleSelectTab(nextIndex);
-      tabRefs.current[nextIndex]?.focus();
-    }
+  const handleMove = (e) => {
+    if (hoverCapable) place(e.clientX, e.clientY);
   };
 
-  const activeTab = TABS[activeIndex];
+  // Keyboard focus: park the card beside the focused row
+  const handleFocusRow = (index, el) => {
+    const rect = el.getBoundingClientRect();
+    place(rect.left + rect.width * 0.55, rect.top + rect.height / 2);
+    setActive(index);
+  };
+
+  const handleToggle = (index) => setActive((prev) => (prev === index ? null : index));
 
   return (
     <Section id="how-we-work" ariaLabelledBy="how-we-work-heading">
@@ -280,140 +459,69 @@ export function HowWeWorkSection() {
         description="Predictable delivery, clean architecture, and direct communication from day one."
       />
 
+      <p className="mb-4 font-mono text-xs text-text-muted">
+        {hoverCapable ? 'Hover a row to preview it' : 'Tap a row to open it'}
+      </p>
+
       <div
-        onMouseEnter={() => setIsHoveredOrFocused(true)}
-        onMouseLeave={() => setIsHoveredOrFocused(false)}
-        onFocus={() => setIsHoveredOrFocused(true)}
+        ref={listRef}
+        onMouseMove={handleMove}
+        onMouseLeave={() => hoverCapable && setActive(null)}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) {
-            setIsHoveredOrFocused(false);
-          }
+          if (hoverCapable && !e.currentTarget.contains(e.relatedTarget)) setActive(null);
         }}
-        className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-5 shadow-card sm:p-8 lg:p-10"
+        className="relative rounded-3xl border border-border-subtle bg-bg-card px-5 shadow-card sm:px-8 lg:px-10"
       >
-        {/* Subtle ambient glow */}
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-primary/10 blur-3xl"
-          aria-hidden="true"
-        />
+        <ul>
+          {TABS.map((tab, index) => (
+            <Row
+              key={tab.id}
+              tab={tab}
+              index={index}
+              isActive={active === index}
+              hoverCapable={hoverCapable}
+              reduced={reduced}
+              onEnter={setActive}
+              onFocusRow={handleFocusRow}
+              onToggle={handleToggle}
+            />
+          ))}
+        </ul>
 
-        {/* Segmented pill tablist */}
-        <div
-          role="tablist"
-          aria-label="How we work principles"
-          className="relative z-10 grid grid-cols-2 gap-1.5 rounded-2xl border border-border-subtle bg-bg-secondary/80 p-1.5 sm:grid-cols-4"
-        >
-          {TABS.map((tab, index) => {
-            const Icon = tab.icon;
-            const isSelected = index === activeIndex;
-            return (
-              <button
-                key={tab.id}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
+        {/* Desktop: live preview card that tracks the cursor */}
+        {hoverCapable && (
+          <AnimatePresence>
+            {active !== null && (
+              <motion.div
+                key="preview"
+                aria-hidden="true"
+                style={{
+                  x: reduced ? mx : sx,
+                  y: reduced ? my : sy,
+                  rotate: reduced ? 0 : lean,
+                  width: CARD_W,
                 }}
-                id={`tab-${tab.id}`}
-                role="tab"
-                type="button"
-                aria-selected={isSelected}
-                aria-controls={`panel-${tab.id}`}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => handleSelectTab(index)}
-                onKeyDown={(e) => handleKeyDown(e, index)}
-                className={`relative flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible ${
-                  isSelected
-                    ? 'text-brand-accessible'
-                    : 'text-text-secondary hover:text-text-primary'
-                }`}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{
+                  opacity: { duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] },
+                  scale: reduced
+                    ? { duration: 0 }
+                    : { type: 'spring', stiffness: 260, damping: 25, mass: 0.75 },
+                }}
+                className="pointer-events-none absolute left-0 top-0 z-20"
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId="how-we-work-active-tab"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 380,
-                      damping: 32,
-                      duration: prefersReducedMotion ? 0 : undefined,
-                    }}
-                    className="absolute inset-0 rounded-xl border border-border-cyan/70 bg-bg-card shadow-sm"
-                    aria-hidden="true"
-                  />
-                )}
-
-                <span className="relative z-10 flex items-center gap-2 truncate">
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{tab.label}</span>
-                </span>
-
-                {isSelected && shouldAutoRotate && (
-                  <motion.span
-                    key={`progress-${activeIndex}`}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: AUTO_ROTATE_MS / 1000, ease: 'linear' }}
-                    style={{ transformOrigin: 'left' }}
-                    className="absolute bottom-0 left-2 right-2 z-10 h-0.5 rounded-full bg-brand-primary"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Smoothly animated tabpanel */}
-        <div
-          id={`panel-${activeTab.id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${activeTab.id}`}
-          tabIndex={0}
-          className="relative z-10 mt-7 focus:outline-none sm:mt-8"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="grid min-h-[360px] items-center gap-8 sm:min-h-[300px] lg:min-h-[260px] lg:grid-cols-12"
-            >
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-2 rounded-full border border-border-cyan/60 bg-brand-primary/10 px-3 py-1 font-mono text-xs font-semibold text-brand-accessible">
-                  <span>{activeTab.step}</span>
-                  <span aria-hidden="true">/</span>
-                  <span>{activeTab.label}</span>
-                </span>
-
-                <h3 className="mt-4 text-xl font-bold tracking-tight text-text-primary sm:text-2xl">
-                  {activeTab.heading}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-                  {activeTab.description}
-                </p>
-
-                <ul className="mt-5 space-y-3">
-                  {activeTab.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3 text-sm text-text-primary">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-primary/15 text-brand-accessible">
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="lg:col-span-5">
                 <TabVisual
-                  type={activeTab.visual}
-                  tag={activeTab.visualTag}
-                  reducedMotion={prefersReducedMotion}
+                  key={TABS[active].id}
+                  type={TABS[active].visual}
+                  tag={TABS[active].visualTag}
+                  reducedMotion={reduced}
                 />
-              </div>
-            </motion.div>
+              </motion.div>
+            )}
           </AnimatePresence>
-        </div>
+        )}
       </div>
     </Section>
   );

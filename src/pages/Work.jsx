@@ -80,8 +80,8 @@ export default function Work() {
             <span className="font-medium text-text-primary">Work</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="md:col-span-7 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 Concept Work.
                 <span className="block text-gradient-cyan">Real Impact.</span>
@@ -166,9 +166,9 @@ export default function Work() {
           })}
         </div>
 
-        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-stretch gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Vertical Selector List + Quote */}
-          <div className="flex flex-col justify-between lg:col-span-5">
+          <div className="flex flex-col justify-between md:col-span-5 lg:col-span-5">
             <div
               role="tablist"
               aria-label="Concept projects"
@@ -217,7 +217,7 @@ export default function Work() {
           </div>
 
           {/* Right Column: Metrics + Problem / Solution Showcase Card */}
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7 lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.id}
@@ -229,7 +229,7 @@ export default function Work() {
                 className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-card shadow-card-elevated"
               >
                 {/* Top Metrics Strip */}
-                <div className="grid grid-cols-1 divide-y divide-border-subtle border-b border-border-subtle bg-bg-elevated/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="grid grid-cols-1 divide-y divide-border-subtle border-b border-border-subtle bg-bg-elevated/60 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                   {activeProject.metrics.map((metric) => {
                     const TrendIcon = metric.trend === 'down' ? ChevronsDown : ChevronsUp;
                     return (
@@ -268,7 +268,7 @@ export default function Work() {
                   </p>
 
                   {/* Problem vs Solution Comparison Cards */}
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-6 grid gap-4 md:grid-cols-2">
                     {/* Problem Card */}
                     <div className="flex flex-col justify-between rounded-xl border border-border-subtle bg-bg-secondary p-5">
                       <div>

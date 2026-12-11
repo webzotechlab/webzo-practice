@@ -127,8 +127,8 @@ export default function Services() {
             <span className="font-medium text-text-primary">Services</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="md:col-span-7 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 Six services,
                 <span className="block text-gradient-cyan">one team</span>
@@ -244,10 +244,10 @@ export default function Services() {
               </span>
 
               {/* Main row */}
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="relative z-10 grid items-center gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
                 {/* Text side */}
                 <div
-                  className={`flex flex-col lg:col-span-7 ${
+                  className={`flex flex-col md:col-span-7 lg:col-span-7 ${
                     isEven ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
@@ -306,7 +306,7 @@ export default function Services() {
 
                 {/* Illustration side */}
                 <div
-                  className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
+                  className={`md:col-span-5 lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
                 >
                   <div className="relative mx-auto w-full max-w-sm">
                     <div className="relative rounded-3xl border border-border-cyan/30 bg-gradient-to-br from-brand-primary/[0.1] via-bg-elevated/40 to-brand-bright/[0.06] p-4 shadow-inner transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.03] group-hover:-rotate-1">

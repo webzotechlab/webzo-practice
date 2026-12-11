@@ -121,7 +121,7 @@ export function NavigationOverlay({ triggerRef }) {
           className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-bg-main/95 backdrop-blur-xl"
         >
           {/* Top bar */}
-          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:h-20 md:px-6 lg:h-20 lg:px-8">
             <Link
               to="/"
               onClick={handleClose}
@@ -145,7 +145,7 @@ export function NavigationOverlay({ triggerRef }) {
           {/* Center navigation links */}
           <nav
             aria-label="Primary"
-            className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-8 sm:px-6 lg:px-8"
+            className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-8 md:px-6 lg:px-8"
           >
             <ul className="grid gap-2 sm:gap-3">
               {NAV_ITEMS.map((item, idx) => {

@@ -125,8 +125,8 @@ export default function About() {
             <span className="font-medium text-text-primary">About</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="md:col-span-7 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 A remote-first
                 <span className="block">
@@ -197,7 +197,7 @@ export default function About() {
 
         <div
           aria-label="Webzo principles"
-          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         >
           {PRINCIPLES.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 0.06} className="h-full">
@@ -215,7 +215,7 @@ export default function About() {
 
       {/* WEBZO at a glance */}
       <Section className="py-10 sm:py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
           {/* Left Visual Showcase Card */}
           <Reveal className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-2xl border border-border-cyan/40 bg-[#0d1624] p-8 text-white shadow-card-elevated">

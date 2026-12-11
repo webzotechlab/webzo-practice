@@ -57,7 +57,7 @@ function ServiceCard({ service, index, total, cardRefs, prefersReducedMotion }) 
         }}
       />
 
-      <div className="relative z-10 grid h-full grid-cols-1 items-stretch gap-4 sm:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)] sm:items-center sm:gap-8">
+      <div className="relative z-10 grid h-full grid-cols-1 items-stretch gap-4 md:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)] md:items-center md:gap-8 sm:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)] sm:items-center sm:gap-8">
         <div className="flex h-full flex-col items-start">
           <div className="flex w-full items-center justify-between">
             <span className="font-mono text-sm font-semibold tracking-[0.16em] text-brand-accessible">

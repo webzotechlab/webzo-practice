@@ -113,8 +113,8 @@ export default function Process() {
             <span className="font-medium text-text-primary">Process</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="md:col-span-7 lg:col-span-7">
               <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
                 From idea to
                 <span className="block text-gradient-cyan">production</span>
@@ -179,9 +179,9 @@ export default function Process() {
         />
 
         <Container className="relative">
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="grid items-start gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
             {/* Left Sticky Column: Scroll-Driven Webzo Logo on top + Heading below */}
-            <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="md:sticky md:top-28 lg:sticky lg:top-28 md:col-span-5 lg:col-span-5">
               {/* Scroll-Reactive Webzo Logo Ring + Orbiting Dot */}
               <div className="mb-10 flex items-center justify-center lg:justify-start">
                 <div className="relative flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
@@ -295,7 +295,7 @@ export default function Process() {
               ref={stepsListRef}
               role="tablist"
               aria-label="Process stages"
-              className="relative pl-8 sm:pl-10 lg:col-span-7"
+              className="relative pl-8 sm:pl-10 md:col-span-7 lg:col-span-7"
             >
               {/* Vertical base track + scroll-driven cyan fill */}
               <div
@@ -451,7 +451,7 @@ export default function Process() {
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {sprintCadence.map((item, idx) => {
               const Icon = SPRINT_ICONS[idx] || CalendarCheck;
               return (
@@ -476,9 +476,9 @@ export default function Process() {
         />
 
         <Container className="relative">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-12">
             {/* Left heading column */}
-            <div className="lg:col-span-4">
+            <div className="md:col-span-4 lg:col-span-4">
               <Reveal>
                 <h2 className="text-display-md font-bold tracking-tight text-text-primary">
                   Common questions
@@ -500,7 +500,7 @@ export default function Process() {
             </div>
 
             {/* Right FAQ accordion */}
-            <div className="space-y-3 lg:col-span-8">
+            <div className="space-y-3 md:col-span-8 lg:col-span-8">
               {processFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 const btnId = `process-faq-btn-${faq.id}`;

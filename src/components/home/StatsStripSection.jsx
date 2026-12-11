@@ -50,7 +50,7 @@ export function StatsStripSection() {
   return (
     <section className="relative pb-16 mt-2 sm:pb-20">
       <Container>
-        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+        <dl className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 lg:grid-cols-4 lg:gap-5">
           {HERO_STATS.map((stat, idx) => {
             const Icon = stat.icon;
             return (

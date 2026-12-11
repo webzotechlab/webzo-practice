@@ -119,7 +119,7 @@ export function HelpWidget() {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3"
+      className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3 hidden sm:block"
     >
       <AnimatePresence>
         {isOpen && (

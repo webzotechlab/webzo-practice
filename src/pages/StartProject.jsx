@@ -37,13 +37,13 @@ export default function StartProject() {
       </section>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="rounded-2xl border border-border-subtle bg-bg-card p-6 sm:p-8 lg:col-span-8">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12">
+          <div className="rounded-2xl border border-border-subtle bg-bg-card p-6 sm:p-8 md:col-span-8 lg:col-span-8">
             <h2 className="mb-6 text-xl font-bold text-text-primary">Project Brief</h2>
             <ContactForm />
           </div>
 
-          <aside className="space-y-6 lg:col-span-4">
+          <aside className="space-y-6 md:col-span-4 lg:col-span-4">
             <div className="rounded-2xl border border-border-subtle bg-bg-card p-6">
               <h2 className="text-lg font-bold text-text-primary">What Happens Next</h2>
               <ul className="mt-4 space-y-3.5">
