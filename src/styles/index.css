@@ -234,6 +234,30 @@
   color: transparent;
 }
 
+.footer-wordmark-web {
+  display: inline-block;
+  background-image: linear-gradient(100deg, #082b69 0%, #0878e8 38%, #08c5eb 70%, #116bc7 100%);
+  background-size: 220% 100%;
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  animation: footer-wordmark-shift 8s ease-in-out infinite alternate;
+}
+
+.footer-wordmark-zo {
+  margin-left: 0.06em;
+  color: var(--text-primary);
+}
+
+@keyframes footer-wordmark-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
 [data-theme='light'] .text-gradient-cyan {
   background: linear-gradient(135deg, #06636d 0%, #087f8c 100%);
   -webkit-background-clip: text;

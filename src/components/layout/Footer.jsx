@@ -127,20 +127,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="mt-16  overflow-hidden sm:mt-20">
-          <p className="whitespace-nowrap text-center text-[clamp(6rem,23vw,22rem)] font-black leading-[1.05] tracking-tighter pb-[0.08em] text-text-primary/[0.035]">
-            <span className="bg-gradient-to-r from-brand-dark via-brand-primary to-brand-bright  bg-clip-text text-transparent">
-              WEB
-            </span>
-            <span
-              className="text-transparent "
-              style={{
-                WebkitTextStroke:
-                  '1px color-mix(in srgb, var(--text-secondary) 28%, transparent)',
-              }}
-            >
-              ZO
-            </span>
+        <div aria-hidden="true" className="mt-14 overflow-hidden sm:mt-16">
+          <p className="whitespace-nowrap pb-[0.06em] text-center text-[clamp(3.25rem,22vw,19rem)] font-extrabold uppercase leading-[0.9] ">
+            <span className="footer-wordmark-web pr-2 tracking-[-0.06em]">WEB</span>
+            <span className="footer-wordmark-zo tracking-[-0.08em]">ZO</span>
           </p>
         </div>
 
