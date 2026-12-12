@@ -424,9 +424,15 @@
   }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 768px) {
   .particle-logo-column {
     display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 850px) {
+  .particle-logo-column > div {
+    max-width: clamp(190px, 28vw, 260px);
   }
 }
 
@@ -706,7 +712,7 @@
 }
 .spotlight-wordmark__outline {
   color: transparent;
-  -webkit-text-stroke: 1px var(--border-cyan);
+  -webkit-text-stroke: 1.5px var(--border-cyan);
   transition: -webkit-text-stroke-color 0.6s ease;
 }
 .spotlight-wordmark[data-active='true'] .spotlight-wordmark__outline {
