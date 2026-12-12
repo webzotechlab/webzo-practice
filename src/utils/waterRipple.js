@@ -30,9 +30,9 @@ const BRUSH_SIGMA = 17; // px, cursor brush softness
 const BRUSH_STRENGTH = 0.2; // cursor wake strength
 const DROP_SIGMA = 10; // px, raindrop size
 const DROP_AMP = 1.35; // raindrop strength
-const RAIN_FIRST_MS = 500;
-const RAIN_MIN_MS = 700;
-const RAIN_MAX_MS = 1900;
+const RAIN_FIRST_MS = 1000;
+const RAIN_MIN_MS = 1000;
+const RAIN_MAX_MS = 1000;
 const ACTIVE_ON = 0.03; // wave height that switches to the refracted-text mode
 const ACTIVE_OFF = 0.012;
 const MAX_H = 2;
@@ -549,7 +549,6 @@ export function createWaterRipple({ canvas, host }) {
 
   const rain = () => {
     // occasionally a second drop lands at the same time for a livelier surface
-    if (Math.random() < 0.35) rain1();
     rain1();
   };
   const rain1 = () => {
