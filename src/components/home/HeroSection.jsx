@@ -6,6 +6,7 @@ import {
 import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { InteractiveLogoParticles } from './InteractiveLogoParticles';
+import { HeroBackdrop } from './HeroBackdrop';
 
 const ROTATING_WORDS = ['websites', 'mobile apps', 'SaaS platforms', 'AI tools'];
 
@@ -48,33 +49,13 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
-      {/* Subtle radial glow & technical grid */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-tech-grid opacity-80"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-36 left-1/3 h-[480px] w-[760px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(9, 202, 219, 0.35) 0%, rgba(9, 202, 219, 0) 70%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute right-0 top-24 hidden h-[360px] w-[420px] rounded-full opacity-20 blur-3xl lg:block"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(50, 229, 242, 0.28) 0%, rgba(9, 202, 219, 0) 70%)',
-        }}
-        aria-hidden="true"
-      />
+      <HeroBackdrop />
 
-      <Container className="relative">
+      <Container className="relative z-10">
         <div className="grid items-center gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Left column: Copy & CTAs */}
           <div className="md:col-span-1 lg:col-span-7">
-            <h1 className="text-display-xl font-extrabold text-text-primary">
+            <h1 data-water-text className="text-display-xl font-extrabold text-text-primary">
               <span className="sr-only">
                 We build websites, mobile apps, SaaS platforms, and AI tools, engineered to last.
               </span>
@@ -98,7 +79,10 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+            <p
+              data-water-text
+              className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
+            >
               Web platforms, SaaS, mobile apps and AI automation. Fast, reliable and yours to own.
             </p>
 

@@ -230,6 +230,48 @@
   color: transparent;
 }
 
+.hero-glass-title {
+  position: relative;
+  --hero-lens-x: -12rem;
+  --hero-lens-y: -12rem;
+}
+
+.hero-copy-layer {
+  display: block;
+}
+
+.hero-copy-base {
+  filter: grayscale(1);
+  transition: filter 240ms ease;
+}
+
+.hero-copy-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle 5.25rem at var(--hero-lens-x) var(--hero-lens-y),
+    #000 0,
+    rgba(0, 0, 0, 0.92) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 5.25rem at var(--hero-lens-x) var(--hero-lens-y),
+    #000 0,
+    rgba(0, 0, 0, 0.92) 58%,
+    transparent 100%
+  );
+  transition:
+    opacity 180ms ease,
+    filter 240ms ease;
+}
+
+.hero-glass-title[data-glass-hover='true'] .hero-copy-reveal {
+  opacity: 1;
+}
+
 .footer-wordmark {
   --spotlight-x: -999px;
   --spotlight-y: -999px;
@@ -369,6 +411,14 @@
 }
 
 @media (hover: none), (pointer: coarse) {
+  .hero-copy-base {
+    filter: none;
+  }
+
+  .hero-copy-reveal {
+    display: none;
+  }
+
   .footer-wordmark-fill {
     animation: footer-wordmark-spotlight-drift 14s ease-in-out infinite;
   }
@@ -503,4 +553,36 @@
       transparent 78%
     );
   }
+}
+/* ---------- Hero water ripple (see utils/waterRipple.js) ---------- */
+.hero-backdrop__css {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-water-canvas {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Once the WebGL water is drawing, it replaces the CSS glows/grid. */
+[data-water-on] .hero-backdrop__css {
+  display: none;
+}
+
+[data-water-on] .hero-water-canvas {
+  display: block;
+}
+
+/* While ripples are alive, the same text is drawn (refracted) by the canvas. */
+[data-water-active] [data-water-text] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+[data-water-active] [data-water-text] .text-gradient-cyan {
+  background: none !important;
 }

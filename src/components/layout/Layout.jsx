@@ -15,7 +15,7 @@ export function Layout({ children }) {
   const menuButtonRef = useRef(null);
   const mainRef = useRef(null);
   const isFirstRender = useRef(true);
-  const elasticY = useElasticOverscroll();
+  const { y: elasticY, willChange: elasticWillChange } = useElasticOverscroll();
 
   // Track scroll for sticky header blur and Back-to-Top visibility
   useEffect(() => {
@@ -64,7 +64,10 @@ export function Layout({ children }) {
       <Header ref={menuButtonRef} />
       <NavigationOverlay triggerRef={menuButtonRef} />
 
-      <motion.div style={{ y: elasticY }} className="flex flex-1 flex-col">
+      <motion.div
+        style={{ y: elasticY, willChange: elasticWillChange }}
+        className="flex flex-1 flex-col"
+      >
         <main
           id="main-content"
           ref={mainRef}
