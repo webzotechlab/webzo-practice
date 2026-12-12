@@ -1,26 +1,26 @@
 import { Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '../ui/Container';
-import { MistyLakeBackdrop } from '../process/ProcessVisuals';
 import { InteractiveLogoParticles } from '../home/InteractiveLogoParticles';
+import { HeroBackdrop } from '../home/HeroBackdrop';
 
+/**
+ * Shared hero for inner pages. Mirrors the home hero (HeroSection):
+ * same water-ripple/aurora backdrop, spacing, headline styling and particle logo.
+ * `withLake` is kept for backwards compatibility with existing callers but is no longer used.
+ */
 export function PageHero({
   breadcrumb,
   title,
   accent,
   description,
   children,
+  // eslint-disable-next-line no-unused-vars
   withLake = false,
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border-subtle pb-16 pt-10 sm:pb-20 sm:pt-14">
-      <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-75" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-28 left-1/3 h-[420px] w-[680px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(9, 202, 219, 0.35) 0%, rgba(9, 202, 219, 0) 70%)' }}
-        aria-hidden="true"
-      />
-      {withLake && <MistyLakeBackdrop />}
+    <section className="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
+      <HeroBackdrop />
 
       <Container className="relative z-10">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-text-muted">
@@ -32,18 +32,21 @@ export function PageHero({
           <span className="font-medium text-text-primary">{breadcrumb}</span>
         </nav>
 
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="md:col-span-1 lg:col-span-7">
-            <h1 className="text-display-xl font-extrabold tracking-tight text-text-primary">
+            <h1 data-water-text className="text-display-xl font-extrabold text-text-primary">
               {title}
               {accent && <span className="block text-gradient-cyan">{accent}</span>}
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+            <p
+              data-water-text
+              className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
+            >
               {description}
             </p>
             {children}
           </div>
-          <div className="particle-logo-column flex items-center justify-center lg:col-span-5">
+          <div className="particle-logo-column flex items-center justify-center md:col-span-1 lg:col-span-5">
             <InteractiveLogoParticles />
           </div>
         </div>

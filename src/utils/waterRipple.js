@@ -22,20 +22,20 @@ const MAX_PIXELS = 4.2e6; // cap on canvas pixels (keeps big/4K screens smooth)
 const CELL_MIN = 4; // px per simulation cell
 const MAX_GRID_W = 380;
 const WAVE_SPEED = 320; // px/s ripple travel speed
-const DECAY = 1.5; // amplitude e-folding rate (1/s). Higher = ripples die faster
-const REFRACT = 42; // px of image shift per unit of wave slope
+const DECAY = 1.1; // amplitude e-folding rate (1/s). Higher = ripples die faster
+const REFRACT = 60; // px of image shift per unit of wave slope
 const NORMAL_GAIN = 4; // how strongly slopes tilt the lighting normal
 const CREST_GAIN = 0.35; // crests focus light, troughs darken
 const BRUSH_SIGMA = 17; // px, cursor brush softness
 const BRUSH_STRENGTH = 0.2; // cursor wake strength
-const DROP_SIGMA = 9; // px, raindrop size
-const DROP_AMP = 0.85; // raindrop strength
-const RAIN_FIRST_MS = 900;
-const RAIN_MIN_MS = 2200;
-const RAIN_MAX_MS = 5200;
+const DROP_SIGMA = 10; // px, raindrop size
+const DROP_AMP = 1.35; // raindrop strength
+const RAIN_FIRST_MS = 500;
+const RAIN_MIN_MS = 700;
+const RAIN_MAX_MS = 1900;
 const ACTIVE_ON = 0.03; // wave height that switches to the refracted-text mode
 const ACTIVE_OFF = 0.012;
-const MAX_H = 1.5;
+const MAX_H = 2;
 const REM = 16;
 // false: text floats above the water, crisp and undistorted (ripples only move the
 // background). true: the headline/paragraph are refracted by the water too.
@@ -548,6 +548,11 @@ export function createWaterRipple({ canvas, host }) {
   };
 
   const rain = () => {
+    // occasionally a second drop lands at the same time for a livelier surface
+    if (Math.random() < 0.35) rain1();
+    rain1();
+  };
+  const rain1 = () => {
     stamp(
       W * (0.06 + Math.random() * 0.88),
       H * (0.08 + Math.random() * 0.74),
