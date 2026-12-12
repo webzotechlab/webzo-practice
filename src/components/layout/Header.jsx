@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { flushSync } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -18,6 +19,20 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
   const dispatch = useDispatch();
   const theme = useSelector(selectThemeMode);
   const isOverlayOpen = useSelector(selectIsOverlayOpen);
+
+  const handleThemeToggle = () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Fallback: no View Transitions support or reduced motion -> instant switch
+    if (!document.startViewTransition || reduceMotion) {
+      dispatch(toggleTheme());
+      return;
+    }
+
+    document.startViewTransition(() => {
+      flushSync(() => dispatch(toggleTheme()));
+    });
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-5 sm:pt-4">
@@ -50,7 +65,7 @@ export const Header = forwardRef(function Header(_, menuButtonRef) {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
-            onClick={() => dispatch(toggleTheme())}
+            onClick={handleThemeToggle}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             className="navbar-icon-btn inline-flex h-9 w-9 items-center justify-center rounded-full border text-text-secondary transition-colors duration-200 hover:text-text-primary"
           >

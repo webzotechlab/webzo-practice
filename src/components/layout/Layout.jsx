@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useElasticOverscroll } from '../../hooks/useElasticOverscroll';
 import { setHeaderScrolled, setShowBackToTop } from '../../features/ui/uiSlice';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -13,6 +15,7 @@ export function Layout({ children }) {
   const menuButtonRef = useRef(null);
   const mainRef = useRef(null);
   const isFirstRender = useRef(true);
+  const elasticY = useElasticOverscroll();
 
   // Track scroll for sticky header blur and Back-to-Top visibility
   useEffect(() => {
@@ -61,16 +64,18 @@ export function Layout({ children }) {
       <Header ref={menuButtonRef} />
       <NavigationOverlay triggerRef={menuButtonRef} />
 
-      <main
-        id="main-content"
-        ref={mainRef}
-        tabIndex={-1}
-        className="flex-1 focus:outline-none"
-      >
-        {children}
-      </main>
+      <motion.div style={{ y: elasticY }} className="flex flex-1 flex-col">
+        <main
+          id="main-content"
+          ref={mainRef}
+          tabIndex={-1}
+          className="flex-1 focus:outline-none"
+        >
+          {children}
+        </main>
 
-      <Footer />
+        <Footer />
+      </motion.div>
       <HelpWidget />
     </div>
   );
