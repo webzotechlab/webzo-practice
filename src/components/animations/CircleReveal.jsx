@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom';
 import { siteConfig } from '../../data/siteConfig';
 
 const STORAGE_KEY = 'webzo-intro-seen';
-const INTRO_MS = 400; // logo draws / fades in on the cover
+const INTRO_MS = 550; // logo draws / fades in on the cover
 const HOLD_MS = 450; // brief rest before the circle starts to open
 const EXPAND_MS = 700; // tiny circle -> full screen
-const START_RADIUS = 0; // px, the tiny starting circle
+const START_RADIUS = 0; // px, the opening starts from nothing (no dot while the logo shows)
 const MARK_RADIUS = 18; // px, radius of the logo ring
 const MARK_LENGTH = 2 * Math.PI * MARK_RADIUS;
 const LOGO_ASPECT = 44 / 422; // webzo-logo.png height / width
@@ -47,7 +47,11 @@ export function CircleReveal() {
 
   // Lock scroll while the reveal plays.
   useLayoutEffect(() => {
-    if (!active) return undefined;
+    if (!active) {
+      // Not playing (already seen / reduced motion): drop the pre-paint cover from index.html.
+      document.documentElement.classList.remove('webzo-intro');
+      return undefined;
+    }
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = 'hidden';
@@ -127,6 +131,7 @@ export function CircleReveal() {
       logo.setAttribute('opacity', 1 - clamp01((expand - 0.25) / 0.45));
 
       // Glowing edge that follows the opening, then fades out.
+      // The glowing edge only exists once the circle starts opening (no dot before that).
       const edge = clamp01(expand * 12) * 0.9 * (1 - clamp01((expand - 0.04) / 0.8));
       for (const el of [glow, ring]) {
         el.setAttribute('cx', cx);
@@ -155,6 +160,8 @@ export function CircleReveal() {
     };
 
     render(0);
+    // The SVG cover is now in place, so hand over from the index.html pre-cover in the same paint.
+    document.documentElement.classList.remove('webzo-intro');
     frameId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frameId);
   }, [active]);

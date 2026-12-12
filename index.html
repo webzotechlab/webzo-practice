@@ -25,6 +25,42 @@
         }
       })();
     </script>
+    <!-- Entrance reveal: cover the page from the very first paint so the homepage never flashes
+         before the animation starts. CircleReveal.jsx removes this class once it takes over. -->
+    <style>
+      html.webzo-intro {
+        overflow: hidden;
+      }
+      html.webzo-intro body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 199;
+        background: #f6f9fb;
+      }
+      html.webzo-intro[data-theme='dark'] body::before {
+        background: #111419;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var reduce =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var seen = window.sessionStorage.getItem('webzo-intro-seen') === '1';
+          if (window.location.pathname === '/' && !reduce && !seen) {
+            var root = document.documentElement;
+            root.classList.add('webzo-intro');
+            // Safety net: never leave the page covered if the animation fails to start.
+            window.setTimeout(function () {
+              root.classList.remove('webzo-intro');
+            }, 8000);
+          }
+        } catch (e) {
+          /* storage blocked: skip the pre-cover, the animation still handles itself */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
