@@ -690,7 +690,7 @@
 .spotlight-wordmark {
   --mx: 50%;
   --my: 50%;
-  --spot-size: clamp(110px, 16vw, 230px);
+  --spot-size: clamp(120px, 18vw, 260px);
   position: relative;
   width: 100%;
   overflow: hidden;
@@ -700,8 +700,8 @@
   text-align: center;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(3.5rem, 19vw, 17rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(3.75rem, 22vw, 18rem);
+  letter-spacing: 0.015em;
   text-transform: uppercase;
   white-space: nowrap;
   padding: 0.04em 0 0.02em;
