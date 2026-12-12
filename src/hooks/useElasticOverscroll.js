@@ -4,7 +4,7 @@ import { useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 const MAX_PULL = 50; // max stretch in px
 const WHEEL_STEP_MAX = 80; // clamp one wheel notch so a mouse wheel does not jump the page
 const WHEEL_RESISTANCE = 0.6; // how much of the wheel delta turns into pull
-const RELEASE_DELAY = 30; // ms without input before the page springs back
+const RELEASE_DELAY = 20; // ms without input before the page springs back
 const EDGE_ZONE = 320; // px from an edge where the layer is pre-promoted for the GPU
 
 // Soft, critically-damped-ish spring: follows input smoothly and settles without wobble.
