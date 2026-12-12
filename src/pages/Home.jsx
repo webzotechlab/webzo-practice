@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Seo } from '../components/common/Seo';
 import { PageTransition } from '../components/animations/PageTransition';
+import { CircleReveal } from '../components/animations/CircleReveal';
 import { HeroSection } from '../components/home/HeroSection';
 import { WhatWeDoSection } from '../components/home/WhatWeDoSection';
 import { WhyUsSection } from '../components/home/WhyUsSection';
@@ -41,8 +42,9 @@ function ProjectsFallback() {
 }
 
 export default function Home() {
-  
   return (
+    <>
+    <CircleReveal />
     <PageTransition>
       <Seo
         path="/"
@@ -70,5 +72,6 @@ export default function Home() {
         <FaqSection />
       </Suspense>
     </PageTransition>
+    </>
   );
 }
