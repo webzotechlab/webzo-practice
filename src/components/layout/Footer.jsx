@@ -5,6 +5,8 @@ import { siteConfig } from '../../data/siteConfig';
 import { services } from '../../data/services';
 import { LogoMark } from '../common/LogoMark';
 import { Container } from '../ui/Container';
+import { SpotlightLink } from '../common/SpotlightLink';
+import { SpotlightWordmark } from '../common/SpotlightWordmark';
 
 const COMPANY_LINKS = [
   { label: 'About', to: '/about' },
@@ -129,19 +131,18 @@ export function Footer() {
 
         
 
+        {/* Interactive WEBZO wordmark: spotlight follows the cursor */}
+        <SpotlightWordmark className="mt-10" />
+
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-4 border-t border-border-subtle pt-8 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link to="/privacy" className="py-1 transition-colors hover:text-text-primary">
-              Privacy Policy
-            </Link>
+            <SpotlightLink to="/privacy">Privacy Policy</SpotlightLink>
             <span aria-hidden="true">·</span>
-            <Link to="/terms" className="py-1 transition-colors hover:text-text-primary">
-              Terms &amp; Conditions
-            </Link>
+            <SpotlightLink to="/terms">Terms &amp; Conditions</SpotlightLink>
           </div>
         </div>
       </Container>
