@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F9FB" />
+    <title>WEBZO — Digital Product &amp; Software Engineering Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('studio_theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F9FB' : '#111419');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <!-- Entrance reveal: cover the page from the very first paint so the homepage never flashes
+         before the animation starts. CircleReveal.jsx removes this class once it takes over. -->
+    <style>
+      html.webzo-intro {
+        overflow: hidden;
+      }
+      html.webzo-intro body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 199;
+        background: #f6f9fb;
+      }
+      html.webzo-intro[data-theme='dark'] body::before {
+        background: #111419;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var reduce =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var seen = window.sessionStorage.getItem('webzo-intro-seen') === '1';
+          if (window.location.pathname === '/' && !reduce && !seen) {
+            var root = document.documentElement;
+            root.classList.add('webzo-intro');
+            // Safety net: never leave the page covered if the animation fails to start.
+            window.setTimeout(function () {
+              root.classList.remove('webzo-intro');
+            }, 8000);
+          }
+        } catch (e) {
+          /* storage blocked: skip the pre-cover, the animation still handles itself */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
